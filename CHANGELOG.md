@@ -14,3 +14,4 @@
 - Swift 6 toolchains with an older macOS SDK can build the same controls without the macOS 26 scroll edge API.
 - The paste tests release their private pasteboards on the main actor across Swift 6 toolchains.
 - Sample charts use relative range labels. The catalog links to settings and searchable menus.
+- Apps can configure their own mention links and preview launch arguments.
