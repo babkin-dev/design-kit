@@ -1,3 +1,7 @@
+---
+area: personal
+purpose: Reusable SwiftUI interface components and a theme playground.
+---
 # DesignKit
 
 A shared collection of application views grew out of efforts to align window margins, keyboard handling and neutral controls across multiple products. Styling the entire app with one accent affected unrelated menus. Apply a theme locally and let the system supply native interactions. Existing views keep their defaults.
