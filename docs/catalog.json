@@ -1,0 +1,1889 @@
+{
+  "package": "DesignKit",
+  "repository": "https://github.com/babkin-dev/design-kit.git",
+  "license": "MIT",
+  "platforms": [
+    {
+      "options": [],
+      "platformName": "macos",
+      "version": "14.0"
+    },
+    {
+      "options": [],
+      "platformName": "ios",
+      "version": "17.0"
+    }
+  ],
+  "products": [
+    "DesignKit",
+    "DesignKitPreview"
+  ],
+  "symbols": [
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AccentSwitchToggleStyle",
+      "source": "native/Sources/DesignKit/QuietButtonStyle.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AccentSwitchToggleStyle.makeBody",
+      "source": "native/Sources/DesignKit/QuietButtonStyle.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentAccount",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentAccount.card",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentAccount.open",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentLimit",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentLimit.name",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentLimit.warning",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentMark",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentMeter",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageBuckets",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "AgentUsageBuckets.Unit",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageCards",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageDay",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageDetail",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageHistory",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageHour",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "AgentUsageModel",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "AgentUsagePeriod",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsagePeriod.days",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "AgentUsageRules",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageRules.accountTitle",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageRules.accounts",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageRules.merged",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageRules.provider",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageRules.providerName",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageRules.rows",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "AgentUsageText",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageText.age",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageText.moment",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageText.money",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageText.soon",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AgentUsageText.tokens",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "AppAppearance",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "AppAppearance.apply",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "BarList",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "BarList.Item",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "BaselineRow",
+      "source": "native/Sources/DesignKit/ReadingRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "Button.nativeDateButtonShape",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "CardGridSizing",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "CardSection",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ChoiceGroup",
+      "source": "native/Sources/DesignKit/Primitives.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ChooserRow",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ChooserSearchField",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "ChooserSearchField.Coordinator",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ChooserSearchField.makeCoordinator",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ChooserSearchField.makeNSView",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ChooserSearchField.updateNSView",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "ChooserStyle",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ChooserValueLabel",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "CircleCheckboxStyle",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "CircleCheckboxStyle.makeBody",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "ClockTime",
+      "source": "native/Sources/DesignKit/DateTimeField.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ClockTime.applying",
+      "source": "native/Sources/DesignKit/DateTimeField.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ClockTime.parse",
+      "source": "native/Sources/DesignKit/DateTimeField.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ClosesOnOutsideClick",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "ClosesOnOutsideClick.Watcher",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ClosesOnOutsideClick.makeNSView",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "ClosesOnOutsideClick.updateNSView",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "CompactLabelStyle",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "CompactLabelStyle.makeBody",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "ControlMetrics",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DayButton",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DayNavigator",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignColour",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DesignColour.adaptive",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DesignColour.fixed",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DesignColour.platform",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DesignColour.stored",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignMotion",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DesignMotion.respecting",
+      "source": "native/Sources/DesignKit/DesignColour.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.Colour",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.Duration",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.FontSize",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.Radius",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.Size",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.Space",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DesignTokens.Workspace",
+      "source": "native/Sources/DesignKit/DesignTokens.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DetailFieldRow",
+      "source": "native/Sources/DesignKit/DetailFields.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceAvailability",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceCard",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceCards",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceChartPoint",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DeviceChartScale",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceChartScale.maximum",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceChartScale.value",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceCondition",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceDetail",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DeviceFreshness",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceFreshness.isStale",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceHeading",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceHistoryChart",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceHistoryChart.prepare",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceHistoryChart.refresh",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceHistoryGrid",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceLiveSample",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceLiveSample.adding",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DevicePressure",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceQuietInterval",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceSparks",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceSparks.column",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceStorageSample",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceStripRun",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DeviceStripRun.Kind",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceSummary",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceSummary.needsLook",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "DeviceText",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.age",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.bytes",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.capacity",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.count",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.gigabytes",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.lastReport",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.moment",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.percent",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.platform",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.temperature",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceText.watts",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DeviceVitals",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceVitals.condition",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceVitals.needsLook",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "DeviceVitals.pressure",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "DotBars",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "EditorSheet",
+      "source": "native/Sources/DesignKit/EditorSheet.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "EyebrowText",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FactStrip",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FactStrip.Fact",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FactStrip.Status",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "FactStrip.split",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FeedHeading",
+      "source": "native/Sources/DesignKit/FeedRow.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "FeedMetrics",
+      "source": "native/Sources/DesignKit/FeedRow.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FeedRow",
+      "source": "native/Sources/DesignKit/FeedRow.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FeedRowAction",
+      "source": "native/Sources/DesignKit/FeedRow.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FilterMenu",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "HistoryRangePicker",
+      "source": "native/Sources/DesignKit/PageFeedback.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "HistoryRangePicker.title",
+      "source": "native/Sources/DesignKit/PageFeedback.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "HoverLinkText",
+      "source": "native/Sources/DesignKit/HoverLinks.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "KeyboardFocusEffect",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "KeyboardFocusEffect.body",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "KitSurface",
+      "source": "native/Sources/DesignKit/Primitives.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "KitTheme",
+      "source": "native/Sources/DesignKit/Primitives.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "LevelBar",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MacOSReading",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MacOSReading.Battery",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MacOSReading.MemoryPressure",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MacOSReading.ThermalState",
+      "source": "native/Sources/DesignKit/DeviceViews.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MainWindowChrome",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MainWindowChrome.body",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownChecklistButton",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MarkdownCommand",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownCommand.send",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownEditor",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "MarkdownEditor.Coordinator",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownEditor.dismantleNSView",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownEditor.makeCoordinator",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownEditor.makeNSView",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownEditor.updateNSView",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownField",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownFormatMenu",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MarkdownPaste",
+      "source": "native/Sources/DesignKit/MarkdownPaste.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownPaste.canRead",
+      "source": "native/Sources/DesignKit/MarkdownPasteboard.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownPaste.fitted",
+      "source": "native/Sources/DesignKit/MarkdownPaste.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownPaste.markdown",
+      "source": "native/Sources/DesignKit/MarkdownPaste.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownPaste.markdown",
+      "source": "native/Sources/DesignKit/MarkdownPasteboard.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownPictures",
+      "source": "native/Sources/DesignKit/MarkdownPictures.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MarkdownText",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownText.HiddenMark",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MarkdownText.LineStyle",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownText.Span",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "MarkdownText.Style",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MarkdownText.TypedRun",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.caretStop",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.indentList",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.isMention",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.lineStyle",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.link",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.listItem",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.mention",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.mentionQuery",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.nextMarker",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.openRun",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.openRun",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.picture",
+      "source": "native/Sources/DesignKit/MarkdownPictures.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.pictures",
+      "source": "native/Sources/DesignKit/MarkdownPictures.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.plain",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.removeLineMarker",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.renumbered",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.setLineStyle",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.spans",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.tidiedRun",
+      "source": "native/Sources/DesignKit/MarkdownLists.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.toggle",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.toggleCheckbox",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownText.toggleList",
+      "source": "native/Sources/DesignKit/MarkdownText.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "MarkdownTextView",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MarkdownTextView.layoutManager",
+      "source": "native/Sources/DesignKit/MarkdownEditor.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "MentionCandidate",
+      "source": "native/Sources/DesignKit/MarkdownMentions.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MentionCandidate.parse",
+      "source": "native/Sources/DesignKit/MarkdownMentions.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "MentionCandidate.url",
+      "source": "native/Sources/DesignKit/MarkdownMentions.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "NativeDateText",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "NativeDateText.weekdayDay",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "NativePalette",
+      "source": "native/Sources/DesignKit/NativePalette.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "PageStatus",
+      "source": "native/Sources/DesignKit/PageFeedback.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "PageStatus.Kind",
+      "source": "native/Sources/DesignKit/PageFeedback.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "PageToolbarEdge",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "PageToolbarEdge.body",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "PeriodStepper",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "PlainDateTimeValue",
+      "source": "native/Sources/DesignKit/DateTimeField.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "PlainDateValue",
+      "source": "native/Sources/DesignKit/DetailFields.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "PlainValueMenu",
+      "source": "native/Sources/DesignKit/DetailFields.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ProportionBar",
+      "source": "native/Sources/DesignKit/ReadingRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "QuietButtonStyle",
+      "source": "native/Sources/DesignKit/QuietButtonStyle.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "QuietButtonStyle.Kind",
+      "source": "native/Sources/DesignKit/QuietButtonStyle.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "QuietButtonStyle.makeBody",
+      "source": "native/Sources/DesignKit/QuietButtonStyle.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "RecordGroup",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "RecordGroup.byYear",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "RecordList",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "RecordMetrics",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "RecordMetrics.textLeading",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "RecordRow",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "Reveal",
+      "source": "native/Sources/DesignKit/Primitives.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SearchChooser",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "SearchChooserStatus",
+      "source": "native/Sources/DesignKit/SearchChooser.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsGroup",
+      "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsPage",
+      "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "protocol",
+      "name": "SettingsPanelPane",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsPanelSection",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsPanelShell",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SettingsPanelShell.size",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsRow",
+      "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsRowControls",
+      "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsRowText",
+      "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ShareRow",
+      "source": "native/Sources/DesignKit/ReadingRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SidebarFooterRow",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SidebarUpdateCard",
+      "source": "native/Sources/DesignKit/SidebarUpdateCard.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "SidebarUpdateCard.State",
+      "source": "native/Sources/DesignKit/SidebarUpdateCard.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SidebarUpdateCard.installsAfter",
+      "source": "native/Sources/DesignKit/SidebarUpdateCard.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "Sparkline",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "StatusLabel",
+      "source": "native/Sources/DesignKit/PageFeedback.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "StatusTone",
+      "source": "native/Sources/DesignKit/PageFeedback.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SymbolTile",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SystemsCardGrid",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SystemsCardGrid.placeSubviews",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SystemsCardGrid.sizeThatFits",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "SystemsDesign",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "SystemsDesign.BodyColour",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SystemsDesign.agentTint",
+      "source": "native/Sources/DesignKit/AgentUsage.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SystemsDesign.nestedRadius",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SystemsDesign.series",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SystemsHairline",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "ToolbarSegments",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "TranscriptColumn",
+      "source": "native/Sources/DesignKit/WorkspaceLayout.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "TranscriptColumn.widest",
+      "source": "native/Sources/DesignKit/WorkspaceLayout.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "TranscriptColumn.width",
+      "source": "native/Sources/DesignKit/WorkspaceLayout.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.kitSurface",
+      "source": "native/Sources/DesignKit/Primitives.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.kitTheme",
+      "source": "native/Sources/DesignKit/Primitives.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.neutralListRow",
+      "source": "native/Sources/DesignKit/ListSelection.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.neutralProminentActions",
+      "source": "native/Sources/DesignKit/QuietButtonStyle.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.plainMenuSymbols",
+      "source": "native/Sources/DesignKit/DetailFields.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.settingsNote",
+      "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.systemsCard",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.systemsPageLayout",
+      "source": "native/Sources/DesignKit/SystemsDesign.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.toolbarPill",
+      "source": "native/Sources/DesignKit/PickerControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspaceField",
+      "source": "native/Sources/DesignKit/EditorSheet.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspaceFocusAndScrollRule",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspaceHeadingMargins",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspacePanel",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspacePopover",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspaceSheet",
+      "source": "native/Sources/DesignKit/MainWindowChrome.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "View.workspaceWindow",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WarningMark",
+      "source": "native/Sources/DesignKit/ContentComponents.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WhatsNew",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WhatsNew.Release",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WhatsNew.bundled",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WhatsNew.load",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WhatsNew.release",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WhatsNew.releases",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WhatsNewEntry",
+      "source": "native/Sources/DesignKit/WhatsNew.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WhatsNewView",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceAppFooter",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceBackButton",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceHeading",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceHeadingKey",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceHeadingKey.reduce",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "WorkspaceInstall",
+      "source": "native/Sources/DesignKit/WorkspaceUpdates.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceInstall.cancelForQuit",
+      "source": "native/Sources/DesignKit/WorkspaceUpdates.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceInstall.clear",
+      "source": "native/Sources/DesignKit/WorkspaceUpdates.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceInstall.respond",
+      "source": "native/Sources/DesignKit/WorkspaceUpdates.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceInstall.stage",
+      "source": "native/Sources/DesignKit/WorkspaceUpdates.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "WorkspaceMetrics",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceMetrics.headingInset",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceMetrics.sidebarTop",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "WorkspacePane",
+      "source": "native/Sources/DesignKit/WorkspaceLayout.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspacePane.collapseWidth",
+      "source": "native/Sources/DesignKit/WorkspaceLayout.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspacePane.collapses",
+      "source": "native/Sources/DesignKit/WorkspaceLayout.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceRow",
+      "source": "native/Sources/DesignKit/AppFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "WorkspaceRows",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.actions",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.identity",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.moreSymbol",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.note",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.row",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.section",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.switchRow",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.symbolMark",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceRows.working",
+      "source": "native/Sources/DesignKit/WorkspaceRows.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceSidebarFrame",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "enum",
+      "name": "WorkspaceSnapshot",
+      "source": "native/Sources/DesignKit/WorkspaceCapture.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceSnapshot.run",
+      "source": "native/Sources/DesignKit/WorkspaceCapture.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceUpdateRow",
+      "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspaceUpdateSettings",
+      "source": "native/Sources/DesignKit/WorkspaceUpdates.swift"
+    }
+  ]
+}

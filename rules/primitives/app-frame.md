@@ -1,0 +1,62 @@
+# App frame
+
+The window frame keeps navigation, settings and content aligned across Mac apps.
+Change them here, never in an app.
+
+- `MainWindowChrome` hides automatic focus outlines on launch and during pointer use. Tab or Shift-Tab restores the system focus indicator. `workspaceSheet` and `workspacePopover` apply the same `KeyboardFocusEffect` inside each presentation, because a presentation does not inherit it. A surface the kit does not present (a stock `.sheet`, a menu-bar panel, a separate window) calls `.workspaceFocusAndScrollRule()`. Keyboard events pass through unchanged.
+- `MainWindowChrome` hides horizontal and vertical scrollbars on Mac. Use `workspaceSheet` and `workspacePopover` for presentations. They reapply the window rule [inside each presentation](../../docs/lessons.md#swiftui-sheets-reset-scroll-indicator-visibility). Keep scrolling enabled. Apply the same rule to separate menu windows and native editors. Only `WhatsNewView` shows a vertical scrollbar for its release list, following the Mac’s scrollbar preference. Verify with Show scroll bars set to Always and enough content to overflow.
+- The update card underlines its What’s New action in the neutral tint. A window that opts back into the accent (`neutralProminentActions(false)`) uses the system link style. Its filled action is `QuietButtonStyle(.prominent)`, its other actions quiet, on a faint well with a 1 pt outline.
+
+## Mac workspace
+
+The Swift source is `WorkspaceFrame.swift`. Edit the native workspace dimensions in
+`tokens/tokens.json`, run the generator and sync the kit to all three apps. Keep the
+window controls in the unified toolbar in windowed mode. Every app uses
+`workspaceWindow(sidebarShown:)`. It [hides the toolbar](../../docs/lessons.md#inspect-the-toolbar-as-well-as-the-window)
+after full-screen entry and restores it on exit. Use View → Show/Hide Sidebar (⌃⌘S).
+
+| Window state | Panel origin | Heading origin | Body left | First row origin |
+| --- | --- | --- | --- | --- |
+| Sidebar shown | 220, 8 | 248, 24 | 244 | 8, 52 |
+| Sidebar hidden | 8, 8 | 108, 24 | 32 | — |
+| Full screen, shown | 220, 8 | 248, 24 | 244 | 8, 16 |
+| Full screen, hidden | 8, 8 | 36, 24 | 32 | — |
+
+All coordinates are points from the top left of the window, for a root page at rest.
+Verify the first button’s frame and the heading’s text frame separately.
+
+- `workspaceWindow` supplies the full-screen state and window button clearance.
+  `workspacePanel` leaves 8 pt around every exposed edge, with an 8 pt radius.
+  When the sidebar is hidden, a pinned heading clears the window buttons by shifting
+  72 pt. A scrolling detail without a pinned heading reserves 52 pt inside the panel.
+- `WorkspaceHeading` pins the 26 pt bold title and 12 pt secondary text above the
+  scroll view. Allow 28 pt on each side, 16 pt above and 8 pt below. Actions wrap
+  under a narrow title. `systemsPageLayout()` adds 24 pt on all sides of the body.
+  Use 16 pt between cards. Details may put `WorkspaceBackButton` before the title.
+- `WorkspaceSidebarFrame` keeps the sidebar 220 pt wide with 8 pt insets.
+  `WorkspaceRow` uses a 204 × 30 pt page target, 4 pt between rows, a 20 pt symbol
+  column, an 8 pt gap and 13 pt text. Nested compact rows are 26 pt high.
+- `WorkspaceAppFooter` keeps the app icon, name and 12 pt version below a divider.
+  Clicking the identity opens Settings. Sparkles opens What’s New on demand.
+  The appearance icon cycles System, Light and Dark. `WorkspaceUpdateRow` shows
+  the install action above the app identity. The app owns update checks, progress
+  and safe installation.
+
+## Overlays
+
+- **Settings** is `SettingsPanelShell`, a sheet over the window and never a window of its own:
+  "Settings" and its close button on top, the panes on the left under small group headings (an
+  optional lead row above them, such as your account), the chosen pane beside them. The X, Esc or a
+  click on the window beside it closes it (`ClosesOnOutsideClick`). It is sized to the window it sits
+  on, full size (1000 × 700) when that fits. A pane is a `SettingsPage` of `SettingsGroup`s.
+  A row with more than one thing on its right (a value, a spinner, a field, its buttons) holds them in
+  `SettingsRowControls`. A problem or a command under a group, which the group's text footer cannot
+  hold, takes `.settingsNote()`. Work under way reads as `WorkspaceRows.working("Pairing…")`.
+- **What's New** is `WhatsNewView` over the window: the newest release first, each its day and
+  version, then its notes under New, Improved, Fixed and To try. The notes are the app's
+  `WhatsNew.json` (`WhatsNew`), written at release from the plain-language notes each change adds; an
+  app names its own component ("macos").
+
+## Software updates
+
+Show one WorkspaceUpdateRow above the app identity only after verification. Use WorkspaceUpdateSettings in the Updates pane. Automatic checks may fetch a release but only an explicit Install choice consumes WorkspaceInstall. Each product keeps its feed, signing validation, work-in-progress checks and previous copy. Reveal that copy in Finder for recovery. What’s New opens from the footer on request. Keep credentials in a separate section.
