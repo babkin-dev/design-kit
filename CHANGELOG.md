@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- The website compares four themes, copies Swift examples and links search results to the source.
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
