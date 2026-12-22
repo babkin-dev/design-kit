@@ -30,7 +30,7 @@ In Xcode, choose **File → Add Package Dependencies** and paste `https://github
 For a Swift package, add this dependency to `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/babkin-dev/design-kit.git", exact: "0.1.0")
+.package(url: "https://github.com/babkin-dev/design-kit.git", exact: "0.2.0")
 ```
 
 Add `.product(name: "DesignKit", package: "design-kit")` to your target’s dependencies.

@@ -3,8 +3,9 @@
 Map a device’s readings into `DeviceSummary`, `DeviceVitals`, `DeviceSparks` and `DeviceHistoryGrid`.
 The host supplies the device list, folders and icons. The library draws the cards and history charts.
 
-- **Cards.** One fixed-width card per machine (`DeviceCard.width`, 340 pt, never stretched; a resize
-  changes how many fit a row). The machine's icon on the neutral tile, its name and platform, then on the
+- **Cards.** Each machine fills a column. Use a minimum of 320 pt and share the
+  remaining width equally. A single card keeps one column on wide screens.
+  The machine's icon on the neutral tile, its name and platform, then on the
   right either "Seen just now" or one triangle for a problem, and the chevron that opens it. The problem is
   offline in the failed tone, pressure in its tone, or an old report in grey; its words are the tooltip,
   so every card is one size. Then CPU, Memory and Temp, each a `meterFont` figure beside a `Sparkline` of

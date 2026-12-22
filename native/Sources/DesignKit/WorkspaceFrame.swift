@@ -269,21 +269,45 @@ public struct WorkspaceUpdateRow: View {
     let app: String
     let version: String
     let detail: String?
+    let notes: String?
+    let skip: (() -> Void)?
+    let canInstall: Bool
     let install: () -> Void
+    @State private var showsNotes = false
 
-    public init(app: String, version: String, detail: String? = nil, install: @escaping () -> Void) {
+    public init(app: String, version: String, detail: String? = nil, notes: String? = nil,
+                skip: (() -> Void)? = nil, canInstall: Bool = true, install: @escaping () -> Void) {
         self.app = app
         self.version = version
         self.detail = detail
+        self.notes = notes
+        self.skip = skip
+        self.canInstall = canInstall
         self.install = install
     }
 
     public var body: some View {
         let title = "Install \(app) \(version)"
-        WorkspaceRow(title: title, symbol: "arrow.down.circle.fill", count: nil, selected: false, action: install)
-            .help(detail ?? title)
-            .accessibilityHint(detail ?? title)
-            .accessibilityIdentifier("workspace.update")
+        VStack(alignment: .leading, spacing: DesignTokens.Space.tight) {
+            WorkspaceRow(title: title, symbol: "arrow.down.circle.fill", count: nil, selected: false, action: install)
+                .disabled(!canInstall)
+                .help(detail ?? title)
+                .accessibilityHint(detail ?? title)
+                .accessibilityIdentifier("workspace.update")
+            if let detail {
+                Text(detail).font(SystemsDesign.captionFont).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, DesignTokens.Space.row)
+            }
+        }
+        .contextMenu {
+            if let notes, !notes.isEmpty { Button("What’s New") { showsNotes = true } }
+            if let skip { Button("Skip This Version", action: skip) }
+        }
+        .workspacePopover(isPresented: $showsNotes) {
+            ScrollView { Text(notes ?? "").padding() }
+                .frame(width: DesignTokens.Size.menuWidth, height: DesignTokens.Size.chartHeight)
+        }
     }
 }
 #endif

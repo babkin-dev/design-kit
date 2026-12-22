@@ -136,6 +136,7 @@ extension SettingsPanelSection: Sendable where Pane: Sendable {}
 /// them), the chosen pane beside them. The X, Esc or a click on the window beside it closes
 /// it. Present it as a sheet; it is sized to the window it sits on.
 public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: View>: View {
+    @Environment(\.embeddedSettings) private var embedded
     let sections: [SettingsPanelSection<Pane>]
     @Binding var selection: Pane
     let available: CGSize?
@@ -150,11 +151,11 @@ public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: V
     }
 
     public static var full: CGSize { CGSize(width: 1000, height: 700) }
-    /// The panel inside a window of this size: full size when it fits, else the
-    /// window less a margin on each side, never smaller than its panes can use.
+    /// The host window takes precedence over the ideal panel size.
     public static func size(in window: CGSize?) -> CGSize {
         guard let window else { return full }
-        return CGSize(width: min(full.width, max(460, window.width - 48)), height: min(full.height, max(300, window.height - 28)))
+        return CGSize(width: min(full.width, max(0, window.width - 48)),
+                      height: min(full.height, max(0, window.height - 28)))
     }
 
     public var body: some View {
@@ -195,9 +196,11 @@ public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: V
             }
         }
         .frame(width: size.width, height: size.height)
-        // A modal sits one step above the page.
-        .presentationBackground(SystemsDesign.raisedBackground)
-        .background(ClosesOnOutsideClick(close: close))
+        .background(SystemsDesign.raisedBackground)
+        .clipShape(RoundedRectangle(cornerRadius: SystemsDesign.panelRadius, style: .continuous))
+        .background {
+            if !embedded { ClosesOnOutsideClick(close: close) }
+        }
     }
 }
 

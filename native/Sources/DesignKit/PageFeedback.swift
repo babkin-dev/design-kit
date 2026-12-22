@@ -94,7 +94,7 @@ public enum StatusTone: Sendable {
         case .success: SystemsDesign.ok
         case .warning: SystemsDesign.warning
         case .failure: SystemsDesign.failed
-        case .accent: .accentColor
+        case .accent: SystemsDesign.control
         case .neutral: .secondary
         }
     }
