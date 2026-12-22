@@ -2,9 +2,9 @@
 
 ## [Unreleased]
 
-### Added
+### Changed
 
-- The website compares four themes, copies Swift examples and links search results to the source.
+- The README and agent guide now point to the [native Mac preview](docs/preview.md) for component search, theme comparisons and SwiftUI examples.
 
 ## [0.1.0] - 2026-12-21
 
