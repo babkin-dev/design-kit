@@ -279,6 +279,7 @@ Open a declaration’s source for platform guards, initializers and examples.
 | DesignKit | [View.workspaceHeadingMargins](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
 | DesignKit | [View.workspacePanel](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
 | DesignKit | [View.workspacePopover](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
+| DesignKit | [View.workspaceSettings](../native/Sources/DesignKit/WorkspaceSettings.swift) | func |
 | DesignKit | [View.workspaceSheet](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
 | DesignKit | [View.workspaceWindow](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
 | DesignKit | [WarningMark](../native/Sources/DesignKit/ContentComponents.swift) | struct |

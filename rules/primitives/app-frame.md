@@ -50,6 +50,11 @@ Verify the first button’s frame and the heading’s text frame separately.
 
 ## Overlays
 
+Use workspaceSettings with SettingsPanelShell for settings. Pass the available
+size from the modifier into the shell so it stays within the host window during
+resize. The backdrop handles outside clicks and blocks the underlying page.
+Nested dialogs still use workspaceSheet.
+
 - **Settings** is `SettingsPanelShell`, a sheet over the window and never a window of its own:
   "Settings" and its close button on top, the panes on the left under small group headings (an
   optional lead row above them, such as your account), the chosen pane beside them. The X, Esc or a

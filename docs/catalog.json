@@ -1672,6 +1672,12 @@
     {
       "module": "DesignKit",
       "kind": "func",
+      "name": "View.workspaceSettings",
+      "source": "native/Sources/DesignKit/WorkspaceSettings.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
       "name": "View.workspaceSheet",
       "source": "native/Sources/DesignKit/MainWindowChrome.swift"
     },

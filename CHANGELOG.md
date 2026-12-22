@@ -7,6 +7,7 @@
 ### Added
 
 - Shared page titles, pinned detail navigation, flexible summary cards, flat feed lists, settings actions and update progress. Narrow windows can temporarily fold the sidebar without changing the saved layout.
+- Settings can open inside the window and resize with it, with a dimmed backdrop and outside-click dismissal.
 - Settings tabs adapt to narrow panes. Automation groups now place the manual action beside its status and show reported values on separate rows.
 
 ### Changed
