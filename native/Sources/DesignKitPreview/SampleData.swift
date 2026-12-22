@@ -68,31 +68,29 @@ enum Sample {
     static let restingHeart: [Double?] = [56, 55, 57, 56, 54, 53, 54, 55, 53, 52, 53, 52, 51, 52]
     static let steps: [Double] = [6_200, 8_400, 11_200, 4_300, 9_800, 12_400, 7_600, 10_100, 8_900, 5_400, 9_300, 13_200, 11_800, 7_200]
 
-    // MARK: Devices and agents
+    // MARK: Measurements and progress
 
-    static let devices: [DeviceSummary] = [
-        DeviceSummary(id: "studio", name: "Studio Mac", symbol: "macmini", caption: "macOS · Apple silicon",
-                      vitals: DeviceVitals(online: true, cpu: 18, memory: 61, disk: 42, memoryUsed: 19.5, memoryTotal: 32, diskUsed: 420, diskTotal: 1000, temperature: 46),
-                      lastSeen: minutes(-1),
-                      sparks: DeviceSparks(cpu: [12, 18, 22, 15, nil, 19, 24, 18], memory: [58, 60, 61, 61, 62, 61, 60, 61], temperature: [44, 45, 46, 46, 47, 46, 45, 46])),
-        DeviceSummary(id: "laptop", name: "Travel laptop", symbol: "laptopcomputer", caption: "macOS · Apple silicon",
-                      vitals: DeviceVitals(online: true, cpu: 72, memory: 88, disk: 91, memoryUsed: 14, memoryTotal: 16, diskUsed: 465, diskTotal: 512, temperature: 71,
-                                           memoryPressure: .warning, battery: MacOSReading.Battery(percent: 38, source: .battery)),
-                      lastSeen: minutes(-3),
-                      sparks: DeviceSparks(cpu: [40, 55, 63, 70, 72, 68, 75, 72], memory: [80, 83, 86, 88, 88, 87, 89, 88], temperature: [60, 64, 67, 70, 71, 70, 72, 71])),
-        DeviceSummary(id: "server", name: "Home server", symbol: "server.rack", caption: "Linux · x86-64",
-                      vitals: DeviceVitals(online: false), lastSeen: minutes(-90), sparks: nil),
+    static let devices: [MetricGroup] = [
+        .init(id: "desk", title: "Studio", detail: "Online", rows: [
+            .init(id: "load", label: "Load", value: "18%", samples: [0.12, 0.18, 0.22, 0.15, nil, 0.19, 0.24, 0.18]),
+            .init(id: "memory", label: "Memory", value: "61%", fraction: 0.61)
+        ]),
+        .init(id: "portable", title: "Laptop", detail: "Online", rows: [
+            .init(id: "load", label: "Load", value: "72%", fraction: 0.72),
+            .init(id: "memory", label: "Memory", value: "88%", fraction: 0.88)
+        ]),
+        .init(id: "server", title: "Server", detail: "Offline", rows: [])
     ]
 
-    static let agents: [AgentAccount] = [
-        AgentAccount(id: "claude.work", title: "Claude · Work", devices: ["Studio Mac"], checked: minutes(-2), limits: [
-            AgentLimit(id: "short", provider: "claude", remaining: 64, reset: minutes(140), checked: minutes(-2)),
-            AgentLimit(id: "weekly", provider: "claude", remaining: 22, reset: days(3), checked: minutes(-2), runsOut: days(2)),
+    static let progress: [MetricGroup] = [
+        .init(id: "a", title: "Workspace A", rows: [
+            .init(id: "day", label: "Today", value: "36%", fraction: 0.36),
+            .init(id: "week", label: "Week", value: "78%", fraction: 0.78, note: "Near quota")
         ]),
-        AgentAccount(id: "codex.personal", title: "Codex · Personal", devices: ["Studio Mac", "Travel laptop"], checked: minutes(-5), limits: [
-            AgentLimit(id: "short", provider: "codex", remaining: 91, reset: minutes(260), checked: minutes(-5)),
-            AgentLimit(id: "weekly", provider: "codex", remaining: 70, reset: days(5), checked: minutes(-5)),
-        ]),
+        .init(id: "b", title: "Workspace B", rows: [
+            .init(id: "day", label: "Today", value: "9%", fraction: 0.09),
+            .init(id: "week", label: "Week", value: "30%", fraction: 0.30)
+        ])
     ]
 }
 #endif

@@ -32,14 +32,14 @@ public extension View {
     nonisolated func workspaceSheet<Content: View>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil,
                                                   @ViewBuilder content: @escaping () -> Content) -> some View {
         sheet(isPresented: isPresented, onDismiss: onDismiss) {
-            content().scrollIndicators(.never).modifier(KeyboardFocusEffect()).tint(SystemsDesign.neutralTint)
+            content().modifier(WorkspaceControls())
         }
     }
 
     nonisolated func workspaceSheet<Item: Identifiable, Content: View>(item: Binding<Item?>, onDismiss: (() -> Void)? = nil,
                                                                       @ViewBuilder content: @escaping (Item) -> Content) -> some View {
         sheet(item: item, onDismiss: onDismiss) { item in
-            content(item).scrollIndicators(.never).modifier(KeyboardFocusEffect()).tint(SystemsDesign.neutralTint)
+            content(item).modifier(WorkspaceControls())
         }
     }
 
@@ -53,7 +53,15 @@ public extension View {
 }
 
 // Keep SwiftUI’s opaque popover type inside the package so optimized clients can link it.
+private struct WorkspaceControls: ViewModifier {
+    @Environment(\.kitTheme) private var theme
+    func body(content: Content) -> some View {
+        content.scrollIndicators(.never).modifier(KeyboardFocusEffect()).tint(theme.colors.neutralTint)
+    }
+}
+
 private struct WorkspacePopover<Payload: View>: ViewModifier {
+    @Environment(\.kitTheme) private var theme
     let isPresented: Binding<Bool>
     let attachmentAnchor: PopoverAttachmentAnchor
     let arrowEdge: Edge?
@@ -61,7 +69,7 @@ private struct WorkspacePopover<Payload: View>: ViewModifier {
 
     func body(content: Content) -> some View {
         content.popover(isPresented: isPresented, attachmentAnchor: attachmentAnchor, arrowEdge: arrowEdge) {
-            payload().scrollIndicators(.never).modifier(KeyboardFocusEffect()).tint(SystemsDesign.neutralTint)
+            payload().scrollIndicators(.never).modifier(KeyboardFocusEffect()).tint(theme.colors.neutralTint)
         }
     }
 }
@@ -98,7 +106,7 @@ public extension View {
     /// The window's focus, scrollbar and tint rule for a surface the kit does not present itself
     /// (a stock `.sheet`, a menu-bar panel, a separate window).
     func workspaceFocusAndScrollRule() -> some View {
-        scrollIndicators(.never).modifier(KeyboardFocusEffect()).tint(SystemsDesign.neutralTint)
+        modifier(WorkspaceControls())
     }
 }
 

@@ -14,6 +14,7 @@ public extension View {
 }
 
 private struct WorkspaceSettings<Panel: View>: ViewModifier {
+    @Environment(\.kitTheme) private var theme
     @Environment(\.workspaceFullScreen) private var fullScreen
     @Binding var isPresented: Bool
     let panel: (CGSize) -> Panel
@@ -26,7 +27,7 @@ private struct WorkspaceSettings<Panel: View>: ViewModifier {
             .overlay {
                 if isPresented {
                     GeometryReader { proxy in
-                        let top = fullScreen ? 0 : DesignTokens.Space.page
+                        let top = fullScreen ? 0 : theme.metrics.pageInset
                         let room = CGSize(width: proxy.size.width, height: max(0, proxy.size.height - top))
                         ZStack {
                             Color.black.opacity(0.32)
@@ -35,11 +36,12 @@ private struct WorkspaceSettings<Panel: View>: ViewModifier {
                                 .accessibilityHidden(true)
                             panel(room)
                                 .environment(\.embeddedSettings, true)
+                                .onExitCommand { isPresented = false }
                                 .workspaceFocusAndScrollRule()
                                 .contentShape(Rectangle())
                                 .accessibilityElement(children: .contain)
                                 .accessibilityAddTraits(.isModal)
-                                .shadow(color: .black.opacity(0.22), radius: DesignTokens.Space.item)
+                                .shadow(color: .black.opacity(0.22), radius: theme.metrics.itemGap)
                                 .frame(width: room.width, height: room.height)
                                 .padding(.top, top)
                         }

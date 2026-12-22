@@ -5,6 +5,7 @@ import SwiftUI
 /// The shared presentation of a sidebar update. The app's updater owns the
 /// transition to each state and supplies the corresponding actions.
 public struct SidebarUpdateCard: View {
+    @Environment(\.kitTheme) private var theme
     public enum State {
         case offered(version: String, notes: String?, detail: String, canInstall: Bool,
                      install: () -> Void, skip: () -> Void)
@@ -34,8 +35,8 @@ public struct SidebarUpdateCard: View {
         }
         .padding(8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(SystemsDesign.well, in: RoundedRectangle(cornerRadius: SystemsDesign.cardRadius, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: SystemsDesign.cardRadius, style: .continuous).strokeBorder(SystemsDesign.cardOutline, lineWidth: 1))
+        .background(theme.colors.well, in: RoundedRectangle(cornerRadius: theme.metrics.cardRadius, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: theme.metrics.cardRadius, style: .continuous).strokeBorder(theme.colors.cardOutline, lineWidth: 1))
         .padding(.horizontal, 8)
         .padding(.top, 8)
         .padding(.bottom, 2)
@@ -57,7 +58,7 @@ public struct SidebarUpdateCard: View {
                     Group {
                         if neutral {
                             Button { showingNotes = true } label: {
-                                Text("What’s New").underline().foregroundStyle(SystemsDesign.neutralTint)
+                                Text("What’s New").underline().foregroundStyle(theme.colors.neutralTint)
                             }
                             .buttonStyle(.plain)
                         } else {
@@ -81,14 +82,15 @@ public struct SidebarUpdateCard: View {
                     .help("Skip This Version. \(appName) tells you again when a newer version is available.")
             }
             .controlSize(.small)
-        case let .downloading(fraction, cancel):
+        case let .downloading(raw, cancel):
+            let fraction = MetricReading.normalized(raw)
             header(title: title, detail: fraction.map { "Downloading · \(Int(($0 * 100).rounded()))%" } ?? "Downloading…")
             HStack(spacing: 8) {
-                ProgressView(value: fraction ?? 0).progressViewStyle(.linear)
+                ProgressView(value: fraction).progressViewStyle(.linear)
                 Button("Cancel", systemImage: "xmark.circle.fill", action: cancel)
                     .labelStyle(.iconOnly)
                     .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryStyle)
                     .help("Cancel the download. Your installed app is unchanged.")
             }
             .controlSize(.small)
@@ -117,7 +119,7 @@ public struct SidebarUpdateCard: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Update didn’t finish").font(.callout.weight(.semibold)).lineLimit(1)
-                    Text(message).font(.caption).foregroundStyle(.secondary).lineLimit(5)
+                    Text(message).font(.caption).foregroundStyle(theme.secondaryStyle).lineLimit(5)
                         .help(message)
                 }
             }
@@ -140,7 +142,7 @@ public struct SidebarUpdateCard: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.callout.weight(.semibold)).lineLimit(1)
-                Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                Text(detail).font(.caption).foregroundStyle(theme.secondaryStyle).lineLimit(2)
                 accessory()
             }
             Spacer(minLength: 0)

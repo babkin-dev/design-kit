@@ -1,6 +1,6 @@
 # Spacing and corners
 
-Owner's choice, Nov 30 2026, from two short design lessons on spacing and nested corners.
+These measurements describe the standard theme. A local theme can change the spacing and radii together.
 
 ## Spacing: one scale
 

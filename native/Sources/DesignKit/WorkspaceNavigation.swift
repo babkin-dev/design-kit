@@ -27,9 +27,9 @@ import SwiftUI
         }
     }
 
-    public func resize(width: CGFloat, threshold: CGFloat = WorkspacePane.collapseWidth(calendar: false)) {
-        guard width > 0 else { return }
-        let next = width < threshold
+    public func resize(width: CGFloat, threshold: CGFloat = WorkspacePane.defaultBreakpoint) {
+        guard width.isFinite, width > 0 else { return }
+        let next = WorkspacePane.collapses(width: width, below: threshold)
         guard narrow != next else { return }
         narrow = next
         manual = false
@@ -38,6 +38,7 @@ import SwiftUI
 
 /// Place above scrolling detail content. The host can own its own history commands.
 public struct WorkspaceBackBar: View {
+    @Environment(\.kitTheme) private var theme
     @Environment(\.workspaceHeadingInset) private var inset
     private let title: String
     private let action: () -> Void
@@ -50,8 +51,8 @@ public struct WorkspaceBackBar: View {
     public var body: some View {
         WorkspaceBackButton(title: title, action: action)
             .padding(.leading, inset)
-            .padding(.horizontal, SystemsDesign.pageInset)
-            .padding(.top, SystemsDesign.pageInset)
+            .padding(.horizontal, theme.metrics.pageInset)
+            .padding(.top, theme.metrics.pageInset)
             .frame(maxWidth: .infinity, alignment: .leading)
             .preference(key: WorkspaceHeadingKey.self, value: true)
             .accessibilityIdentifier("workspace.back")
@@ -83,11 +84,11 @@ public extension View {
     }
 }
 
-private struct BackMouseButton: NSViewRepresentable {
+struct BackMouseButton: NSViewRepresentable {
     var enabled: Bool
     let action: () -> Void
     func makeNSView(context: Context) -> Observer { Observer() }
-    func updateNSView(_ view: Observer, context: Context) { view.action = enabled ? action : nil }
+    func updateNSView(_ view: Observer, context: Context) { view.action = enabled && context.environment.isEnabled ? action : nil }
     static func dismantleNSView(_ view: Observer, coordinator: ()) { view.stop() }
 
     @MainActor final class Observer: NSView {

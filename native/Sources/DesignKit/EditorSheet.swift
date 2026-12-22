@@ -9,6 +9,7 @@ import SwiftUI
 /// view beside the button that retries it. Esc cancels, ⌘Return confirms; while `saving`, neither
 /// can run twice and the sheet cannot be dismissed.
 public struct EditorSheet<Fields: View>: View {
+    @Environment(\.kitTheme) private var theme
     private let title: String
     private let confirmation: String
     private let canConfirm: Bool
@@ -50,10 +51,10 @@ public struct EditorSheet<Fields: View>: View {
         // No NavigationStack: its toolbar left an empty band above the title.
         VStack(spacing: 0) {
             HStack {
-                Text(title).font(SystemsDesign.titleFont).accessibilityAddTraits(.isHeader)
+                Text(title).font(theme.type.titleFont).accessibilityAddTraits(.isHeader)
                 Spacer()
             }
-            .padding(.horizontal, ControlMetrics.panelPadding).padding(.top, DesignTokens.Space.item)
+            .padding(.horizontal, ControlMetrics.panelPadding).padding(.top, theme.metrics.itemGap)
             .padding(.bottom, DesignTokens.Space.tight)
 
             // The form scrolls inside its own region, which ends where the footer starts
@@ -69,14 +70,14 @@ public struct EditorSheet<Fields: View>: View {
 
             VStack(spacing: 0) {
                 SystemsHairline()
-                HStack(spacing: DesignTokens.Space.row) {
+                HStack(spacing: theme.metrics.rowGap) {
                     if let problem {
                         StatusLabel(problem: problem)
-                            .font(SystemsDesign.captionFont)
+                            .font(theme.type.captionFont)
                             .lineLimit(2)
                             .fixedSize(horizontal: false, vertical: true)
                     }
-                    Spacer(minLength: DesignTokens.Space.item)
+                    Spacer(minLength: theme.metrics.itemGap)
                     if let cancellation {
                         Button(cancellation, action: cancel).keyboardShortcut(.cancelAction).disabled(!canCancel || saving)
                             .buttonStyle(.quietAction)
@@ -88,21 +89,21 @@ public struct EditorSheet<Fields: View>: View {
                         .help(confirmation + " (⌘Return)")
                         .buttonStyle(.prominentAction)
                 }
-                .padding(.horizontal, ControlMetrics.panelPadding).padding(.vertical, DesignTokens.Space.item)
+                .padding(.horizontal, ControlMetrics.panelPadding).padding(.vertical, theme.metrics.itemGap)
             }
         }
         // A sheet keeps a title-bar's height of safe area at its top; the raised colour fills it,
         // so no lighter band sits above the title.
         .modifier(PageToolbarEdge())
-        .background(SystemsDesign.raisedBackground.ignoresSafeArea())
+        .background(theme.colors.raisedBackground.ignoresSafeArea())
         .frame(width: DesignTokens.Size.sheetWidth, height: height)
         .frame(minHeight: Self.minHeight, maxHeight: DesignTokens.Size.sheetMaxHeight)
-        .presentationBackground(SystemsDesign.raisedBackground)
+        .presentationBackground(theme.colors.raisedBackground)
         .onExitCommand {
             if !saving && canCancel { cancel() }
         }
         .interactiveDismissDisabled(saving)
-        .tint(SystemsDesign.neutralTint)
+        .tint(theme.colors.neutralTint)
     }
 }
 private struct ConfirmationIdentifier: ViewModifier {
@@ -114,18 +115,28 @@ private struct ConfirmationIdentifier: ViewModifier {
     }
 }
 
+private struct FieldBorder: View {
+    @Environment(\.colorSchemeContrast) private var contrast
+    @Environment(\.kitTheme) private var theme
+
+    var body: some View {
+        let strong = theme.colors.increasedContrastOutline ?? DesignColour.adaptive(DesignTokens.Colour.lineField)
+        RoundedRectangle(cornerRadius: theme.metrics.controlRadius)
+            .strokeBorder(contrast == .increased ? strong : theme.colors.fieldOutline)
+            .allowsHitTesting(false)
+    }
+}
+
 public extension View {
     /// A standalone input needs a visible boundary outside a Form row.
     func workspaceField() -> some View {
-        textFieldStyle(.plain)
-            .padding(.horizontal, DesignTokens.Space.row)
-            .frame(minHeight: ControlMetrics.target)
-            .background(SystemsDesign.well, in: RoundedRectangle(cornerRadius: SystemsDesign.controlRadius))
-            .overlay {
-                RoundedRectangle(cornerRadius: SystemsDesign.controlRadius)
-                    .strokeBorder(SystemsDesign.cardOutline)
-                    .allowsHitTesting(false)
-            }
+        ThemeReader { theme in
+            self.textFieldStyle(.plain)
+                .padding(.horizontal, theme.metrics.rowGap)
+                .frame(minHeight: theme.metrics.minimumTarget)
+                .background(theme.colors.well, in: RoundedRectangle(cornerRadius: theme.metrics.controlRadius))
+                .overlay { FieldBorder() }
+        }
     }
 }
 #endif

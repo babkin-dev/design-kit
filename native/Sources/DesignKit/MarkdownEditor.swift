@@ -216,6 +216,7 @@ public struct MarkdownEditor: NSViewRepresentable {
     }
 
     public func updateNSView(_ scroll: NSScrollView, context: Context) {
+        context.coordinator.menu.updateTheme(context.environment.kitTheme)
         context.coordinator.text = $text
         context.coordinator.mentions = mentions
         context.coordinator.openLink = openLink
@@ -237,7 +238,7 @@ public struct MarkdownEditor: NSViewRepresentable {
         var typing = false
         var mentions: ((String) -> [MentionCandidate])?
         var openLink: ((URL) -> Bool)?
-        private let menu = MentionMenuController()
+        fileprivate let menu = MentionMenuController()
         /// Where the "@" sits whose list Esc closed; it stays closed until another "@" is typed.
         private var dismissed: Int?
         private var scrolling: NSObjectProtocol?

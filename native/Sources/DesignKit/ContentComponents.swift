@@ -13,7 +13,9 @@ public struct CardGridSizing: Sendable {
     /// items wrap 2 + 2 rather than 3 + 1.
     public init(proposedWidth: Double?, minimumWidth: Double, maximumColumns: Int, spacing: Double, itemCount: Int,
                 balancesRows: Bool = false) {
-        let limit = max(1, min(maximumColumns, itemCount))
+        let spacing = spacing.isFinite ? max(0, spacing) : 0
+        let minimumWidth = minimumWidth.isFinite ? max(1, minimumWidth) : 1
+        let limit = max(1, min(maximumColumns, itemCount, 1024))
         let idealWidth = minimumWidth * Double(limit) + spacing * Double(limit - 1)
         width = proposedWidth.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil } ?? idealWidth
         var fitting = max(1, min(Double(limit), floor((width + spacing) / (minimumWidth + spacing))))
@@ -39,7 +41,7 @@ public struct SystemsCardGrid: Layout {
                 balancesRows: Bool = false) {
         self.minimumWidth = minimumWidth
         self.maximumColumns = maximumColumns
-        self.spacing = spacing
+        self.spacing = spacing.isFinite ? max(0, spacing) : 0
         self.keepsColumnWidth = keepsColumnWidth
         self.balancesRows = balancesRows
     }
@@ -68,7 +70,9 @@ public struct SystemsCardGrid: Layout {
 /// One block, one question: a card whose first row is its title, a quiet count or verdict,
 /// and its controls on the right (borderless until hovered). Card titles carry no symbol.
 public struct CardSection<Accessory: View, Content: View>: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
+    let icon: String?
     var detail: String?
     var fills: Bool
     let accessory: Accessory
@@ -78,6 +82,7 @@ public struct CardSection<Accessory: View, Content: View>: View {
     public init(title: String, icon: String? = nil, detail: String? = nil, fills: Bool = true,
                 @ViewBuilder accessory: () -> Accessory, @ViewBuilder content: () -> Content) {
         self.title = title
+        self.icon = icon
         self.detail = detail
         self.fills = fills
         self.accessory = accessory()
@@ -85,10 +90,13 @@ public struct CardSection<Accessory: View, Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(title).font(SystemsDesign.cardTitleFont).accessibilityAddTraits(.isHeader)
-                if let detail { Text(detail).font(SystemsDesign.captionFont.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1) }
+        VStack(alignment: .leading, spacing: theme.metrics.cardPadding) {
+            HStack(alignment: .firstTextBaseline, spacing: theme.metrics.rowGap) {
+                if theme.showsSectionSymbols, let icon, !icon.isEmpty {
+                    Image(systemName: icon).foregroundStyle(theme.secondaryStyle).accessibilityHidden(true)
+                }
+                Text(title).font(theme.type.cardTitleFont).accessibilityAddTraits(.isHeader)
+                if let detail { Text(detail).font(theme.type.captionFont.monospacedDigit()).foregroundStyle(theme.secondaryStyle).lineLimit(1) }
                 Spacer(minLength: 8)
                 #if os(macOS)
                 accessory.buttonStyle(.quiet)
@@ -96,9 +104,9 @@ public struct CardSection<Accessory: View, Content: View>: View {
                 accessory
                 #endif
             }
-            VStack(alignment: .leading, spacing: SystemsDesign.itemGap) { content }
+            VStack(alignment: .leading, spacing: theme.metrics.itemGap) { content }
         }
-        .padding(SystemsDesign.cardPadding)
+        .padding(theme.metrics.cardPadding)
         .frame(maxWidth: .infinity, maxHeight: fills ? .infinity : nil, alignment: .topLeading)
         .systemsCard()
     }
@@ -151,10 +159,11 @@ public enum RecordMetrics {
     }
 }
 
-/// The list look for records (Training's sessions, Measurements' entries, posts): uppercase column
+/// The list look for records: uppercase column
 /// headings, groups under their label alone, one-line rows separated by inset lines. A stack inside the
 /// page's scroll, so every row takes the height its text needs (a nested `List` clipped rows).
 public struct RecordList<Item: Identifiable, Row: View>: View {
+    @Environment(\.kitTheme) private var theme
     let groups: [RecordGroup<Item>]
     let columns: (lead: String, trailing: [(String, CGFloat)])?
     let dated: Bool
@@ -173,7 +182,7 @@ public struct RecordList<Item: Identifiable, Row: View>: View {
     public var body: some View {
         LazyVStack(alignment: .leading, spacing: 0) {
             if let columns {
-                // Column headings read like Tasks' table: tiny uppercase words.
+                // Short uppercase headings keep columns aligned.
                 HStack(spacing: RecordMetrics.gap) {
                     if dated {
                         EyebrowText("Date").frame(width: RecordMetrics.dateWidth, alignment: .leading)
@@ -193,7 +202,7 @@ public struct RecordList<Item: Identifiable, Row: View>: View {
             ForEach(groups) { group in
                 // A group without a title is one ungrouped list (posts sorted by views).
                 if !group.title.isEmpty {
-                    Text(group.title).font(SystemsDesign.rowTitleFont)
+                    Text(group.title).font(theme.type.rowTitleFont)
                         .padding(.top, group.id == groups.first?.id && columns == nil ? 0 : SystemsDesign.groupHeadingTop)
                         .padding(.bottom, SystemsDesign.groupHeadingBottom)
                         .accessibilityAddTraits(.isHeader)
@@ -213,6 +222,7 @@ public struct RecordList<Item: Identifiable, Row: View>: View {
 /// something (`opens`) highlights on hover; a list row adds a chevron, a dated table row does not
 /// (rules/primitives/record-list.md). Wrap it in a plain-style Button when it opens something.
 public struct RecordRow<Figures: View>: View {
+    @Environment(\.kitTheme) private var theme
     let icon: String
     let title: String
     let caption: String?
@@ -235,14 +245,14 @@ public struct RecordRow<Figures: View>: View {
     public var body: some View {
         HStack(spacing: RecordMetrics.gap) {
             if let date {
-                Text(date).font(SystemsDesign.bodyFont).monospacedDigit().foregroundStyle(.secondary)
+                Text(date).font(theme.type.bodyFont).monospacedDigit().foregroundStyle(theme.secondaryStyle)
                     .lineLimit(1).frame(width: RecordMetrics.dateWidth, alignment: .leading)
             }
-            Image(systemName: icon).font(.system(size: DesignTokens.FontSize.body, weight: .medium)).foregroundStyle(.secondary)
+            Image(systemName: icon).font(.system(size: DesignTokens.FontSize.body, weight: .medium)).foregroundStyle(theme.secondaryStyle)
                 .frame(width: RecordMetrics.symbolWidth).accessibilityHidden(true)
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(title).font(SystemsDesign.rowTitleFont).lineLimit(1)
-                if let caption { Text(caption).font(SystemsDesign.captionFont).foregroundStyle(.secondary).lineLimit(1) }
+            HStack(alignment: .firstTextBaseline, spacing: theme.metrics.rowGap) {
+                Text(title).font(theme.type.rowTitleFont).lineLimit(1)
+                if let caption { Text(caption).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle).lineLimit(1) }
             }
             .layoutPriority(1)
             Spacer(minLength: 8)
@@ -253,25 +263,26 @@ public struct RecordRow<Figures: View>: View {
         .padding(.vertical, 4)
         .padding(.horizontal, date == nil ? 0 : RecordMetrics.rowBleed)
         .background {
-            RoundedRectangle(cornerRadius: SystemsDesign.controlRadius, style: .continuous)
-                .fill(opens && hovered ? SystemsDesign.hoverFill : .clear)
+            RoundedRectangle(cornerRadius: theme.metrics.controlRadius, style: .continuous)
+                .fill(opens && hovered ? theme.colors.hoverFill : .clear)
         }
         .contentShape(Rectangle())
         .onHover { hovered = $0 }
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.hover), value: hovered)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.hover), value: hovered)
     }
 }
 
 /// A page's lead figures: two to five in one card, split by hairlines, each a small grey label
 /// over a large light value and at most one short note. Too narrow for one row, they wrap into an
 /// even grid without dividers (four facts as 2 + 2, never 3 + 1).
-/// `footer` holds what belongs to the figures (Nutrition's eaten-against-budget meter).
+/// `footer` holds what belongs to the figures.
 public struct FactStrip: View {
+    @Environment(\.kitTheme) private var theme
     public struct Fact: Identifiable {
         public let title: String
         public let value: String
         public var note: String?
-        /// The state the value puts it in ("Green" for a recovery zone), drawn with `StatusLabel`
+        /// The state the value puts it in, drawn with `StatusLabel`
         /// before the note; the value itself stays in the text colour.
         public var status: Status?
         public var id: String { title }
@@ -306,7 +317,7 @@ public struct FactStrip: View {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 0) {
                     ForEach(Array(facts.enumerated()), id: \.element.id) { index, fact in
-                        if index > 0 { Rectangle().fill(SystemsDesign.cardOutline).frame(width: 1).padding(.horizontal, 24) }
+                        if index > 0 { Rectangle().fill(theme.colors.cardOutline).frame(width: 1).padding(.horizontal, 24) }
                         figure(fact).frame(minWidth: 120, idealWidth: 120, maxWidth: .infinity, alignment: .leading)
                     }
                 }
@@ -324,21 +335,21 @@ public struct FactStrip: View {
 
     private func figure(_ fact: Fact) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(fact.title).font(SystemsDesign.figureLabelFont).foregroundStyle(.secondary)
+            Text(fact.title).font(theme.type.figureLabelFont).foregroundStyle(theme.secondaryStyle)
             let parts = Self.split(fact.value)
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 // Always the text colour: what a figure means is in its note, never a grey value.
-                Text(parts.number).font(SystemsDesign.figureFont).monospacedDigit().foregroundStyle(.primary)
-                if let unit = parts.unit { Text(unit).font(SystemsDesign.bodyFont).foregroundStyle(.secondary) }
+                Text(parts.number).font(theme.type.figureFont).monospacedDigit().foregroundStyle(.primary)
+                if let unit = parts.unit { Text(unit).font(theme.type.bodyFont).foregroundStyle(theme.secondaryStyle) }
             }
             .lineLimit(1).minimumScaleFactor(0.6)
             if let status = fact.status {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     StatusLabel(status.title, systemImage: status.systemImage, tone: status.tone).labelStyle(CompactLabelStyle())
-                    if let note = fact.note { Text("· " + note).foregroundStyle(.secondary) }
-                }.font(SystemsDesign.captionFont)
+                    if let note = fact.note { Text("· " + note).foregroundStyle(theme.secondaryStyle) }
+                }.font(theme.type.captionFont)
             } else if let note = fact.note {
-                Text(note).font(SystemsDesign.captionFont).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                Text(note).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle).fixedSize(horizontal: false, vertical: true)
             }
         }
         .accessibilityElement(children: .combine)
@@ -354,6 +365,7 @@ public struct FactStrip: View {
 
 /// A row's symbol on a small soft tile (entity rows, service logos).
 public struct SymbolTile: View {
+    @Environment(\.kitTheme) private var theme
     let symbol: String
     let size: CGFloat
     let tint: Color?
@@ -364,9 +376,9 @@ public struct SymbolTile: View {
     }
     public var body: some View {
         let shape = RoundedRectangle(cornerRadius: size * 0.28, style: .continuous)
-        shape.fill(tint.map { $0.opacity(0.15) } ?? SystemsDesign.hoverFill)
-            .overlay { shape.strokeBorder(SystemsDesign.cardOutline, lineWidth: 1) }
-            .overlay { Image(systemName: symbol).font(.system(size: size * 0.44, weight: .medium)).foregroundStyle(tint ?? .secondary) }
+        shape.fill(tint.map { $0.opacity(0.15) } ?? theme.colors.hoverFill)
+            .overlay { shape.strokeBorder(theme.colors.cardOutline, lineWidth: 1) }
+            .overlay { Image(systemName: symbol).font(.system(size: size * 0.44, weight: .medium)).foregroundStyle(tint ?? theme.colors.secondary ?? .secondary) }
             .frame(width: size, height: size)
             .accessibilityHidden(true)
     }
@@ -374,33 +386,41 @@ public struct SymbolTile: View {
 
 /// Tiny uppercase monospaced words for column headings and group labels.
 public struct EyebrowText: View {
+    @Environment(\.kitTheme) private var theme
     let text: String
     public init(_ text: String) { self.text = text }
-    public var body: some View { Text(text.uppercased()).font(SystemsDesign.eyebrowFont).tracking(0.7).foregroundStyle(.secondary) }
+    public var body: some View { Text(text.uppercased()).font(theme.type.eyebrowFont).tracking(0.7).foregroundStyle(theme.secondaryStyle) }
 }
 
 /// Amounts from zero as a grid of dots, the design system's signature chart: each column a
 /// bucket, filled from the bottom in proportion to the largest. Drawn once per size change.
 public struct DotBars: View {
+    @Environment(\.kitTheme) private var theme
     let values: [Double]
     let labels: [Int: String]
     let height: CGFloat
-    let tint: Color
+    private let explicitTint: Color?
+    private var tint: Color { explicitTint ?? theme.colors.chart }
     /// `labels`: words under some columns ("Nov 1"), by column index.
-    public init(values: [Double], labels: [Int: String], height: CGFloat = SystemsDesign.plotHeight, tint: Color = SystemsDesign.chart) {
-        self.values = values
+    public init(values: [Double], labels: [Int: String], height: CGFloat = SystemsDesign.plotHeight, tint: Color? = nil) {
+        self.values = values.map { $0.isFinite && $0 > 0 ? $0 : 0 }
         self.labels = labels
-        self.height = height
-        self.tint = tint
+        self.height = height.isFinite ? max(0, height) : 0
+        self.explicitTint = tint
     }
+    static func scale(_ values: [Double]) -> Double {
+        values.lazy.filter { $0.isFinite && $0 > 0 }.max() ?? 1
+    }
+
     public var body: some View {
-        let top = max(values.max() ?? 0, 1)
+        let top = Self.scale(values)
         VStack(spacing: 8) {
             Canvas { context, size in
                 let columns = max(values.count, 1)
                 let pitch = size.width / CGFloat(columns)
                 let cell = min(pitch, 18)
-                let rows = max(4, Int(size.height / cell))
+                guard cell.isFinite, cell > 0, size.height.isFinite, size.height > 0 else { return }
+                let rows = Int(min(512, max(4, size.height / cell)))
                 let rowHeight = size.height / CGFloat(rows)
                 let dot = min(cell, rowHeight) * 0.64
                 for (column, value) in values.enumerated() {
@@ -409,23 +429,30 @@ public struct DotBars: View {
                     for row in 0..<rows {
                         let y = size.height - CGFloat(row + 1) * rowHeight + (rowHeight - dot) / 2
                         context.fill(Path(roundedRect: CGRect(x: x, y: y, width: dot, height: dot), cornerRadius: dot * 0.28),
-                                     with: .color(row < filled ? tint : SystemsDesign.emptyFill))
+                                     with: .color(row < filled ? tint : theme.colors.emptyFill))
                     }
                 }
             }
             .frame(height: height)
             HStack(spacing: 0) {
                 ForEach(values.indices, id: \.self) { index in
-                    Text(labels[index] ?? "").font(.system(size: DesignTokens.FontSize.eyebrow)).foregroundStyle(.secondary).fixedSize().frame(maxWidth: .infinity)
+                    Text(labels[index] ?? "").font(.system(size: DesignTokens.FontSize.eyebrow)).foregroundStyle(theme.secondaryStyle).fixedSize().frame(maxWidth: .infinity)
                 }
             }
             .accessibilityHidden(true)
         }
+        .accessibilityChildren {
+            ForEach(values.indices, id: \.self) { index in
+                Text(labels[index] ?? "Column \(index + 1)")
+                    .accessibilityValue(values[index].formatted())
+            }
+        }
     }
 }
 
-/// A ranking: tinted bars behind the labels, longest first (Training's By type).
+/// Bars preserve the order and display strings supplied by the host.
 public struct BarList: View {
+    @Environment(\.kitTheme) private var theme
     public struct Item: Identifiable {
         public let label: String
         public let symbol: String
@@ -442,23 +469,23 @@ public struct BarList: View {
     let items: [Item]
     public init(items: [Item]) { self.items = items }
     public var body: some View {
-        let top = max(items.map(\.value).max() ?? 1, 1)
+        let top = DotBars.scale(items.map(\.value))
         VStack(spacing: 8) {
-            ForEach(items) { item in
+            ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                 // The value sits in its own column beside the track, so a bar never ends partway through its label.
                 HStack(spacing: 16) {
                     ZStack(alignment: .leading) {
                         GeometryReader { geometry in
-                            RoundedRectangle(cornerRadius: SystemsDesign.controlRadius, style: .continuous).fill(SystemsDesign.chart.opacity(0.17))
-                                .frame(width: max(8, geometry.size.width * item.value / top))
+                            RoundedRectangle(cornerRadius: theme.metrics.controlRadius, style: .continuous).fill(theme.colors.chart.opacity(0.17))
+                                .frame(width: geometry.size.width * (MetricReading.normalized(item.value / top) ?? 0))
                         }
                         HStack(spacing: 8) {
-                            Image(systemName: item.symbol).font(.system(size: 11, weight: .medium)).foregroundStyle(SystemsDesign.chart).frame(width: 16)
-                            Text(item.label).font(SystemsDesign.bodyFont).lineLimit(1)
+                            Image(systemName: item.symbol).font(.system(size: 11, weight: .medium)).foregroundStyle(theme.colors.chart).frame(width: 16)
+                            Text(item.label).font(theme.type.bodyFont).lineLimit(1)
                         }
                         .padding(.horizontal, 8)
                     }
-                    Text(item.display).font(SystemsDesign.bodyFont).monospacedDigit().foregroundStyle(.secondary)
+                    Text(item.display).font(theme.type.bodyFont).monospacedDigit().foregroundStyle(theme.secondaryStyle)
                         .lineLimit(1)
                         .frame(width: 88, alignment: .trailing)
                 }
@@ -473,20 +500,22 @@ public struct BarList: View {
 /// from the left in the accent, or in a status tone when its owner says the level needs a look.
 /// Never colour alone: the words beside it say the level (rules/primitives/level-bar.md).
 public struct LevelBar: View {
+    @Environment(\.kitTheme) private var theme
     let fraction: Double
-    let tint: Color
+    private let explicitTint: Color?
+    private var tint: Color { explicitTint ?? theme.colors.chart }
     let height: CGFloat
-    public init(fraction: Double, tint: Color = SystemsDesign.chart, height: CGFloat = 6) {
-        self.fraction = fraction
-        self.tint = tint
-        self.height = height
+    public init(fraction: Double, tint: Color? = nil, height: CGFloat = 6) {
+        self.fraction = MetricReading.normalized(fraction) ?? 0
+        self.explicitTint = tint
+        self.height = height.isFinite ? max(0, height) : 0
     }
     public var body: some View {
         GeometryReader { geometry in
             let width = geometry.size.width * min(max(fraction, 0), 1)
             ZStack(alignment: .leading) {
-                Capsule().fill(SystemsDesign.emptyFill)
-                Capsule().fill(tint).frame(width: fraction > 0 ? max(width, height) : 0)
+                Capsule().fill(theme.colors.emptyFill)
+                Capsule().fill(tint).frame(width: fraction > 0 ? min(geometry.size.width, max(width, height)) : 0)
             }
         }
         .frame(height: height)
@@ -499,17 +528,19 @@ public struct LevelBar: View {
 /// two cards compare. A missing reading (`nil`) breaks the line: a gap is never drawn as zero or
 /// bridged by a straight line, and a reading with no neighbours is a short dash.
 public struct Sparkline: View {
+    @Environment(\.kitTheme) private var theme
     let values: [Double?]
     let range: ClosedRange<Double>
-    let tint: Color
+    private let explicitTint: Color?
+    private var tint: Color { explicitTint ?? theme.colors.chart }
     let height: CGFloat
 
-    public init(values: [Double?], range: ClosedRange<Double>, tint: Color = SystemsDesign.chart,
+    public init(values: [Double?], range: ClosedRange<Double>, tint: Color? = nil,
                 height: CGFloat = DesignTokens.Size.sparklineHeight) {
         self.values = values
         self.range = range
-        self.tint = tint
-        self.height = height
+        self.explicitTint = tint
+        self.height = height.isFinite ? max(0, height) : 0
     }
 
     /// Runs of consecutive readings; every missing or non-finite value ends one.
@@ -533,7 +564,7 @@ public struct Sparkline: View {
             let span = max(range.upperBound - range.lowerBound, .ulpOfOne)
             let x = { (index: Int) in values.count > 1 ? CGFloat(index) * step : size.width }
             let y = { (value: Double) in
-                let share = min(max((value - range.lowerBound) / span, 0), 1)
+                let share = MetricReading.normalized((value - range.lowerBound) / span) ?? 0
                 return line / 2 + (size.height - line) * (1 - CGFloat(share))
             }
             ZStack {
@@ -563,12 +594,14 @@ public struct Sparkline: View {
 /// A small triangle beside a figure that needs a look, its words in the tooltip and for
 /// VoiceOver. It sits in the figure's line, so a card with one is the same size as one without.
 public struct WarningMark: View {
+    @Environment(\.kitTheme) private var theme
     let words: String
-    let tint: Color
+    private let explicitTint: Color?
+    private var tint: Color { explicitTint ?? theme.colors.warning }
 
-    public init(_ words: String, tint: Color = SystemsDesign.warning) {
+    public init(_ words: String, tint: Color? = nil) {
         self.words = words
-        self.tint = tint
+        self.explicitTint = tint
     }
 
     public var body: some View {
@@ -582,21 +615,30 @@ public struct WarningMark: View {
 
 /// A task's checkbox as a circle: empty, or filled with a check.
 public struct CircleCheckboxStyle: ToggleStyle {
-    public init() {}
+    private let showsLabel: Bool
+    @Environment(\.kitTheme) private var theme
+    public init(showsLabel: Bool = false) { self.showsLabel = showsLabel }
     public func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {
-            ZStack {
-                Circle().strokeBorder(configuration.isOn ? SystemsDesign.control : Color.secondary.opacity(0.7), lineWidth: 1.5)
-                if configuration.isOn {
-                    Circle().fill(SystemsDesign.control)
-                    Image(systemName: "checkmark").font(.system(size: 8, weight: .bold)).foregroundStyle(SystemsDesign.onControl)
+            HStack(spacing: theme.metrics.rowGap) {
+                ZStack {
+                    Circle().strokeBorder(configuration.isOn ? theme.colors.control : Color.secondary.opacity(0.7), lineWidth: 1.5)
+                    if configuration.isOn {
+                        Circle().fill(theme.colors.control)
+                        Image(systemName: "checkmark").font(.system(size: 8, weight: .bold)).foregroundStyle(theme.colors.onControl)
+                    }
                 }
+                .frame(width: 16, height: 16)
+                .accessibilityHidden(true)
+                if showsLabel { configuration.label }
             }
-            .frame(width: 16, height: 16)
-            .contentShape(Circle())
+            .frame(minWidth: theme.metrics.minimumTarget, minHeight: theme.metrics.minimumTarget)
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityValue(configuration.isOn ? "Completed" : "Not completed")
+        .accessibilityRepresentation {
+            Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.automatic)
+        }
     }
 }
 
@@ -610,6 +652,7 @@ public struct CompactLabelStyle: LabelStyle {
 
 /// A one-point line between rows inside a card.
 public struct SystemsHairline: View {
+    @Environment(\.kitTheme) private var theme
     public init() {}
-    public var body: some View { Rectangle().fill(SystemsDesign.cardOutline).frame(height: 1) }
+    public var body: some View { Rectangle().fill(theme.colors.cardOutline).frame(height: 1) }
 }

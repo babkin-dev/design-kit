@@ -50,6 +50,7 @@ public extension ButtonStyle where Self == QuietButtonStyle {
 /// Two sizes, one shape: a small quiet button inside a card's title row (24 pt) and a footer
 /// action (28 pt, the Mac target). Both use the control radius, so they line up side by side.
 private struct QuietButtonBody: View {
+    @Environment(\.kitTheme) private var theme
     let configuration: ButtonStyleConfiguration
     let kind: QuietButtonStyle.Kind
     let large: Bool
@@ -59,43 +60,44 @@ private struct QuietButtonBody: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: SystemsDesign.controlRadius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: theme.metrics.controlRadius, style: .continuous)
         configuration.label
-            .font(.system(size: large ? DesignTokens.FontSize.body : DesignTokens.FontSize.caption, weight: .medium))
+            .font((large ? theme.type.bodyFont : theme.type.captionFont).weight(.medium))
             .lineLimit(1)
             .foregroundStyle(foreground)
-            .padding(.horizontal, large ? DesignTokens.Space.item - DesignTokens.Space.hairline : DesignTokens.Space.row)
+            .padding(.horizontal, large ? theme.metrics.itemGap - DesignTokens.Space.hairline : theme.metrics.controlInset)
             .frame(minHeight: large ? ControlMetrics.target : ControlMetrics.smallTarget)
             .background(shape.fill(background))
             .contentShape(shape)
             .opacity(enabled ? 1 : SystemsDesign.disabledOpacity)
             .onHover { hovering = $0 }
-            .animation(DesignMotion.respecting(reduceMotion, DesignMotion.hover), value: hovering)
+            .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.hover), value: hovering)
     }
 
     private var foreground: Color {
         switch kind {
-        case .prominent: neutral ? SystemsDesign.onNeutral : SystemsDesign.onControl
-        case .destructive: SystemsDesign.failed
-        case .quiet: hovering ? .primary : .secondary
+        case .prominent: neutral ? theme.colors.onNeutral : theme.colors.onControl
+        case .destructive: theme.colors.failed
+        case .quiet: hovering ? theme.colors.primary ?? .primary : theme.colors.secondary ?? .secondary
         }
     }
 
     private var background: Color {
         switch kind {
         case .prominent:
-            let fill = neutral ? SystemsDesign.neutralTint : SystemsDesign.control
+            let fill = neutral ? theme.colors.neutralTint : theme.colors.control
             return configuration.isPressed ? fill.opacity(0.75) : (hovering ? fill.opacity(0.88) : fill)
         case .quiet, .destructive:
-            return configuration.isPressed ? SystemsDesign.selectedFill : (hovering ? SystemsDesign.hoverFill : .clear)
+            return configuration.isPressed ? theme.colors.selectedFill : (hovering ? theme.colors.hoverFill : .clear)
         }
     }
 }
 #endif
 
 /// The one place the accent blue reaches a stock control: an on/off switch. Every other
-/// control takes the window's neutral tint (rules/README.md).
+/// control takes the window's neutral tint (rules/primitives/styles.md).
 public struct AccentSwitchToggleStyle: ToggleStyle {
+    @Environment(\.kitTheme) private var theme
     #if os(macOS)
     @Environment(\.controlActiveState) private var active
     @Environment(\.isEnabled) private var enabled
@@ -103,13 +105,13 @@ public struct AccentSwitchToggleStyle: ToggleStyle {
 
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
-        Toggle(configuration).toggleStyle(.switch).tint(SystemsDesign.control)
+        Toggle(configuration).toggleStyle(.switch).tint(theme.colors.control)
             #if os(macOS)
             .overlay(alignment: .trailing) {
                 // Preserve the on color when AppKit desaturates an inactive window.
                 // The native control still handles input, focus and accessibility.
                 if active == .inactive && enabled && configuration.isOn {
-                    Capsule().fill(SystemsDesign.control)
+                    Capsule().fill(theme.colors.control)
                         .aspectRatio(2.25, contentMode: .fit)
                         .frame(maxHeight: DesignTokens.Size.rowAction)
                         .overlay(alignment: .trailing) {

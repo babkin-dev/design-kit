@@ -11,7 +11,7 @@ enum Family: String, CaseIterable, Identifiable {
         case .foundations: [.typography, .colour]
         case .controls: [.buttons, .menus, .sheets]
         case .patterns: [.sidebar, .settings, .states, .tasks, .records]
-        case .data: [.cards, .activity, .devices, .agents]
+        case .data: [.cards, .activity, .devices, .progress]
         }
     }
     func matching(_ query: String) -> [CatalogueSection] {

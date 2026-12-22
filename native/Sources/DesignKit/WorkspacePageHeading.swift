@@ -4,6 +4,7 @@ import SwiftUI
 /// A workspace page's identity: the 26 pt bold title and an optional 12 pt secondary line
 /// 4 pt under it. Both stay on one line and truncate at the end; the title is the header.
 public struct WorkspacePageTitle: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     let subtitle: String?
 
@@ -14,10 +15,10 @@ public struct WorkspacePageTitle: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: DesignTokens.Space.tight) {
-            Text(title).font(SystemsDesign.pageTitleFont).lineLimit(1).truncationMode(.tail)
+            Text(title).font(theme.type.pageTitleFont).lineLimit(1).truncationMode(.tail)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle, !subtitle.isEmpty {
-                Text(subtitle).font(SystemsDesign.captionFont).foregroundStyle(.secondary).lineLimit(1).truncationMode(.tail)
+                Text(subtitle).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle).lineLimit(1).truncationMode(.tail)
             }
         }
         .accessibilityElement(children: .contain)

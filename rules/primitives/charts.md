@@ -8,6 +8,6 @@
 - A level's last minutes beside its figure is a `Sparkline`: a thin line over a soft wash on a fixed scale
   (0–100 for a share), so cards side by side compare. A missing reading breaks the line; it is never drawn
   as zero or bridged. Each metric on a card keeps its own series colour.
-- A family of readings keeps one colour wherever it is drawn (`SystemsDesign.BodyColour`: sleep the accent,
-  recovery sage, the heart's readings a muted rose). The colour names the family, never the day's state: a
-  recovery zone is a `StatusLabel` on its figure, so a red day never recolours the history.
+- Assign stable series colors in the host. Use a label or symbol to describe the status separately.
+- Supply a label for each column of a dot chart. Values scale to the largest positive number. Negative and non-finite amounts draw as zero. Use a sparkline when missing samples have meaning.
+- Bar rows keep their input order. Sort them in the host when displaying a ranking.

@@ -1,35 +1,5 @@
 import SwiftUI
 
-/// A local appearance override. Accent is reserved for data and symbols.
-public struct KitTheme: Sendable {
-    public let accent: Color
-    public let inset: CGFloat
-    public let radius: CGFloat
-
-    public init(accent: Color, inset: CGFloat = DesignTokens.Space.row,
-                radius: CGFloat = SystemsDesign.controlRadius) {
-        self.accent = accent
-        self.inset = max(0, inset)
-        self.radius = max(0, radius)
-    }
-
-    public static let standard = KitTheme(accent: SystemsDesign.neutralTint)
-    public static let slate = KitTheme(accent: SystemsDesign.series(0))
-    public static let sage = KitTheme(accent: SystemsDesign.series(1), inset: DesignTokens.Space.tight, radius: SystemsDesign.smallRadius)
-    public static let amber = KitTheme(accent: SystemsDesign.series(2), inset: DesignTokens.Space.row + DesignTokens.Space.tight, radius: SystemsDesign.rowRadius)
-}
-
-private enum ThemeKey: EnvironmentKey { static let defaultValue = KitTheme.standard }
-public extension EnvironmentValues {
-    var kitTheme: KitTheme {
-        get { self[ThemeKey.self] }
-        set { self[ThemeKey.self] = newValue }
-    }
-}
-public extension View {
-    func kitTheme(_ theme: KitTheme) -> some View { environment(\.kitTheme, theme) }
-}
-
 /// The label receives selection state. The caller owns the binding and presentation.
 public struct ChoiceGroup<Value: Hashable, Label: View>: View {
     private let title: String
@@ -41,19 +11,19 @@ public struct ChoiceGroup<Value: Hashable, Label: View>: View {
     public init(_ title: String, selection: Binding<Value>, options: [Value],
                 name: @escaping (Value) -> String, @ViewBuilder label: @escaping (Value, Bool) -> Label) {
         self.title = title
-        self.options = options
+        self.options = distinctOptions(options)
         self._selection = selection
         self.name = name
         self.label = label
     }
 
     private var choices: some View {
-            ForEach(options, id: \.self) { value in
-                Button { selection = value } label: { label(value, selection == value).contentShape(Rectangle()) }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(name(value))
-                    .accessibilityAddTraits(selection == value ? .isSelected : [])
-            }
+        ForEach(options, id: \.self) { value in
+            Button { selection = value } label: { label(value, selection == value).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityLabel(name(value))
+                .accessibilityAddTraits(selection == value ? .isSelected : [])
+        }
     }
 
     public var body: some View {
@@ -69,8 +39,55 @@ public struct ChoiceGroup<Value: Hashable, Label: View>: View {
     }
 }
 
+func distinctOptions<Value: Hashable>(_ options: [Value]) -> [Value] {
+    var seen = Set<Value>()
+    return options.filter { seen.insert($0).inserted }
+}
+
+/// The caller owns both the selected set and the label for each option.
+public struct MultiChoiceGroup<Value: Hashable, Label: View>: View {
+    @Binding private var selection: Set<Value>
+    private let options: [Value]
+    private let title: String
+    private let name: (Value) -> String
+    private let label: (Value, Bool) -> Label
+
+    public init(_ title: String, selection: Binding<Set<Value>>, options: [Value],
+                name: @escaping (Value) -> String, @ViewBuilder label: @escaping (Value, Bool) -> Label) {
+        self.title = title
+        _selection = selection
+        self.options = distinctOptions(options)
+        self.name = name
+        self.label = label
+    }
+
+    private var choices: some View {
+        ForEach(options, id: \.self) { value in
+            let chosen = selection.contains(value)
+            Button {
+                if selection.remove(value) == nil { selection.insert(value) }
+            } label: {
+                label(value, chosen).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(name(value))
+            .accessibilityAddTraits(chosen ? .isSelected : [])
+        }
+    }
+
+    public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: DesignTokens.Space.tight) { choices }.fixedSize(horizontal: true, vertical: false)
+            VStack(alignment: .leading, spacing: DesignTokens.Space.tight) { choices }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(title)
+    }
+}
+
 /// A disclosure whose trigger and body can be composed independently.
 public struct Reveal<Label: View, Content: View>: View {
+    @Environment(\.kitTheme) private var theme
     @Binding private var expanded: Bool
     private let label: (Bool) -> Label
     private let content: () -> Content
@@ -85,13 +102,15 @@ public struct Reveal<Label: View, Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: DesignTokens.Space.row) {
-            Button { expanded.toggle() } label: { label(expanded)
-                    .frame(maxWidth: .infinity, minHeight: DesignTokens.Size.target, alignment: .leading)
-                    .contentShape(Rectangle()) }
-                .buttonStyle(.plain)
-                .accessibilityLabel(title)
-                .accessibilityValue(expanded ? Text("Expanded") : Text("Collapsed"))
+        VStack(alignment: .leading, spacing: theme.metrics.rowGap) {
+            Button { expanded.toggle() } label: {
+                label(expanded)
+                    .frame(maxWidth: .infinity, minHeight: theme.metrics.minimumTarget, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(title)
+            .accessibilityValue(expanded ? Text("Expanded") : Text("Collapsed"))
             if expanded { content() }
         }
     }
@@ -108,9 +127,9 @@ private struct SurfaceStyle: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: theme.radius, style: .continuous)
         content.fontWeight(selected ? .semibold : nil).padding(.horizontal, theme.inset)
-            .frame(minHeight: DesignTokens.Size.target)
-            .background(selected ? SystemsDesign.selectedFill : style == .filled ? SystemsDesign.well : .clear, in: shape)
-            .overlay { if style == .outline { shape.strokeBorder(Color.secondary.opacity(selected ? 1 : SystemsDesign.dimmedOpacity)) } }
+            .frame(minHeight: theme.metrics.minimumTarget)
+            .background(selected ? theme.colors.selectedFill : style == .filled ? theme.colors.well : .clear, in: shape)
+            .overlay { if style == .outline { shape.strokeBorder((theme.colors.secondary ?? Color.secondary).opacity(selected ? 1 : SystemsDesign.dimmedOpacity)) } }
     }
 }
 public extension View {

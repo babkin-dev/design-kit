@@ -5,11 +5,13 @@ import SwiftUI
 public extension View {
     /// The list still owns selection and keyboard navigation. The row draws its neutral fill.
     func neutralListRow(selected: Bool) -> some View {
-        background { ListSelectionAnchor() }
-            .listRowBackground(
-                RoundedRectangle(cornerRadius: SystemsDesign.controlRadius)
-                    .fill(selected ? SystemsDesign.selectedFill : .clear)
-            )
+        ThemeReader { theme in
+            self.background { ListSelectionAnchor() }
+                .listRowBackground(
+                    RoundedRectangle(cornerRadius: theme.metrics.controlRadius)
+                        .fill(selected ? theme.colors.selectedFill : .clear)
+                )
+        }
     }
 }
 

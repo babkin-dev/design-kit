@@ -26,12 +26,6 @@
   --ds-series-plum: #876c9e;
   --ds-series-steel: #6b7a89;
   --ds-series-clay: #a86f62;
-  --ds-body-sleep: #1f6feb;
-  --ds-body-recovery: #5e8c7a;
-  --ds-body-heart: #b3566d;
-  --ds-agent-claude: #cc7c5e;
-  --ds-agent-codex: #49a3b0;
-  --ds-agent-gemini: #ab87ea;
   --ds-accent: #1f6feb;
   --ds-on-accent: #ffffff;
   --ds-space-hairline: 2px;
@@ -83,8 +77,8 @@
   --ds-duration-quick: 200ms;
   --ds-duration-standard: 250ms;
   --ds-duration-slow: 550ms;
-  --ds-duration-calendar-scroll: 350ms;
-  --ds-duration-calendar-zoom: 400ms;
+  --ds-duration-pan: 350ms;
+  --ds-duration-zoom: 400ms;
   --ds-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ds-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --background: var(--ds-surface-page);
@@ -148,12 +142,6 @@
     --ds-series-plum: #b09bc6;
     --ds-series-steel: #9dabb8;
     --ds-series-clay: #cc9d90;
-    --ds-body-sleep: #3d8bff;
-    --ds-body-recovery: #8cb8a6;
-    --ds-body-heart: #dc8fa2;
-    --ds-agent-claude: #cc7c5e;
-    --ds-agent-codex: #49a3b0;
-    --ds-agent-gemini: #ab87ea;
     --ds-accent: #3d8bff;
     --ds-on-accent: #ffffff;
   }
@@ -184,12 +172,6 @@
   --ds-series-plum: #b09bc6;
   --ds-series-steel: #9dabb8;
   --ds-series-clay: #cc9d90;
-  --ds-body-sleep: #3d8bff;
-  --ds-body-recovery: #8cb8a6;
-  --ds-body-heart: #dc8fa2;
-  --ds-agent-claude: #cc7c5e;
-  --ds-agent-codex: #49a3b0;
-  --ds-agent-gemini: #ab87ea;
   --ds-accent: #3d8bff;
   --ds-on-accent: #ffffff;
 }

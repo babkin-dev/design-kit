@@ -7,6 +7,7 @@ import SwiftUI
 /// The caller wraps it in a Button when it opens something and draws the separators, inset by
 /// `RecordMetrics.textLeading(dated: false)` to start under the title.
 public struct FlatFeedRow<Actions: View>: View {
+    @Environment(\.kitTheme) private var theme
     let symbol: String
     let symbolTint: Color?
     let title: String
@@ -41,13 +42,13 @@ public struct FlatFeedRow<Actions: View>: View {
             HStack(alignment: .firstTextBaseline, spacing: RecordMetrics.gap) {
                 Image(systemName: symbol)
                     .font(.system(size: DesignTokens.FontSize.body, weight: .medium))
-                    .foregroundStyle(symbolTint ?? .secondary)
+                    .foregroundStyle(symbolTint ?? theme.colors.secondary ?? .secondary)
                     .frame(width: RecordMetrics.symbolWidth)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: SystemsDesign.titleCaptionGap) {
-                    Text(title).font(SystemsDesign.rowTitleFont).lineLimit(1)
+                    Text(title).font(theme.type.rowTitleFont).lineLimit(1)
                     if !detail.isEmpty {
-                        Text(detail).font(SystemsDesign.captionFont).monospacedDigit().foregroundStyle(.secondary).lineLimit(1)
+                        Text(detail).font(theme.type.captionFont).monospacedDigit().foregroundStyle(theme.secondaryStyle).lineLimit(1)
                     }
                 }
             }
@@ -57,17 +58,17 @@ public struct FlatFeedRow<Actions: View>: View {
             Spacer(minLength: RecordMetrics.gap)
             actions.fixedSize(horizontal: true, vertical: false)
         }
-        .padding(.vertical, DesignTokens.Space.row - DesignTokens.Space.hairline)
+        .padding(.vertical, theme.metrics.rowGap - DesignTokens.Space.hairline)
         .frame(minHeight: DesignTokens.Size.target)
         .background {
-            RoundedRectangle(cornerRadius: SystemsDesign.controlRadius, style: .continuous)
-                .fill(hovered ? SystemsDesign.hoverFill : .clear)
+            RoundedRectangle(cornerRadius: theme.metrics.controlRadius, style: .continuous)
+                .fill(hovered ? theme.colors.hoverFill : .clear)
                 .padding(.horizontal, -RecordMetrics.rowBleed)
         }
         .contentShape(Rectangle())
         .onHover { hovered = interactive && $0 }
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.hover), value: hovered)
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.quick), value: dimmed)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.hover), value: hovered)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.quick), value: dimmed)
     }
 }
 

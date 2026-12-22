@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-22
+
+### Added
+
+- Added multiple selection, grouped fields, pending action buttons, metric cards, local theme overrides and platform labels in the component index.
+
+### Changed
+
+- Theme tests render directly into a bitmap and check its dimensions, nested color resets and explicit text colors.
+- Moved domain interpretation, installer coordination, recovery and preference storage to the host boundary. See the [migration guide](docs/migration.md) before updating.
+
+### Fixed
+
+- Embedded settings block mouse navigation on the underlying page. The mention list inherits its editor’s theme.
+- Shared views now follow inherited styles. Charts handle zero and non-finite values, and replacement fields preserve entered text and can report removal failures.
+
 ## [0.2.0] - 2026-12-22
 
 ### Added

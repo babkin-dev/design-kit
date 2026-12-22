@@ -1,17 +1,17 @@
 import SwiftUI
 
-// The rows inside a reading card (Body → Activity's Last night and Vitals): parts of a whole as
-// one bar over a row per part, and readings beside the person's usual value (rules/primitives/figures.md).
-
 /// Parts of a whole as one rounded bar, each part its own colour, a hairline gap between them.
 /// Colours mean something (a family, a stage), never rank; the rows under it carry the words.
 public struct ProportionBar: View {
+    @Environment(\.kitTheme) private var theme
     let shares: [Double]
     let colors: [Color]
     let height: CGFloat
 
     public init(shares: [Double], colors: [Color], height: CGFloat = DesignTokens.Space.row + DesignTokens.Space.hairline) {
-        self.shares = shares
+        let parts = shares.map { $0.isFinite && $0 > 0 ? $0 : 0 }
+        let scale = max(parts.max() ?? 0, 1)
+        self.shares = parts.map { $0 / scale }
         self.colors = colors
         self.height = height
     }
@@ -23,8 +23,8 @@ public struct ProportionBar: View {
             let room = max(proxy.size.width - gap * CGFloat(max(shares.count - 1, 0)), 0)
             HStack(spacing: gap) {
                 ForEach(Array(shares.enumerated()), id: \.offset) { index, share in
-                    Rectangle().fill(colors.indices.contains(index) ? colors[index] : SystemsDesign.emptyFill)
-                        .frame(width: room * max(share, 0) / total)
+                    Rectangle().fill(colors.indices.contains(index) ? colors[index] : theme.colors.emptyFill)
+                        .frame(width: room * (share / total))
                 }
             }
             .clipShape(Capsule())
@@ -36,6 +36,7 @@ public struct ProportionBar: View {
 
 /// One part of a `ProportionBar`: its swatch, name, amount and share.
 public struct ShareRow: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     let color: Color
     let value: String
@@ -49,28 +50,29 @@ public struct ShareRow: View {
     }
 
     public var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: DesignTokens.Space.row) {
+        HStack(alignment: .firstTextBaseline, spacing: theme.metrics.rowGap) {
             RoundedRectangle(cornerRadius: DesignTokens.Radius.bar).fill(color)
-                .frame(width: DesignTokens.Space.row, height: DesignTokens.Space.row)
+                .frame(width: theme.metrics.rowGap, height: theme.metrics.rowGap)
                 .alignmentGuide(.firstTextBaseline) { $0[.bottom] }
                 .accessibilityHidden(true)
             Text(title)
-            Spacer(minLength: DesignTokens.Space.item)
+            Spacer(minLength: theme.metrics.itemGap)
             Text(value).monospacedDigit()
             if let share {
-                Text(share).monospacedDigit().foregroundStyle(.secondary)
+                Text(share).monospacedDigit().foregroundStyle(theme.secondaryStyle)
                     .frame(width: BaselineRow.trailingWidth / 2, alignment: .trailing)
             }
         }
-        .font(SystemsDesign.bodyFont)
+        .font(theme.type.bodyFont)
         .accessibilityElement(children: .combine)
     }
 }
 
 /// A reading on one line: its symbol in its family's colour, its name, the value in the text
-/// colour, and the person's usual value quietly at the end ("usual 52"). Missing is a dash,
+/// colour, and a host-supplied baseline quietly at the end ("usual 52"). Missing is a dash,
 /// never zero.
 public struct BaselineRow: View {
+    @Environment(\.kitTheme) private var theme
     /// The quiet column's width, so the values of every row line up.
     public static let trailingWidth: CGFloat = 84
 
@@ -89,18 +91,18 @@ public struct BaselineRow: View {
     }
 
     public var body: some View {
-        HStack(alignment: .firstTextBaseline, spacing: DesignTokens.Space.row) {
+        HStack(alignment: .firstTextBaseline, spacing: theme.metrics.rowGap) {
             Label {
                 Text(title)
             } icon: {
-                Image(systemName: symbol).foregroundStyle(tint ?? .secondary).frame(width: SystemsDesign.symbolWidth)
+                Image(systemName: symbol).foregroundStyle(tint ?? theme.colors.secondary ?? .secondary).frame(width: SystemsDesign.symbolWidth)
             }
-            Spacer(minLength: DesignTokens.Space.item)
+            Spacer(minLength: theme.metrics.itemGap)
             Text(value).monospacedDigit()
-            Text(baseline ?? " ").monospacedDigit().foregroundStyle(.secondary)
+            Text(baseline ?? " ").monospacedDigit().foregroundStyle(theme.secondaryStyle)
                 .frame(width: Self.trailingWidth, alignment: .trailing)
         }
-        .font(SystemsDesign.bodyFont)
+        .font(theme.type.bodyFont)
         .lineLimit(1)
         .accessibilityElement(children: .combine)
     }

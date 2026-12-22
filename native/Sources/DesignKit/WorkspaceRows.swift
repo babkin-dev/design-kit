@@ -1,9 +1,9 @@
 #if os(macOS)
 import SwiftUI
 
-/// The section, note, identity and row shapes the person and agent pages share.
+/// The section, note, identity and row shapes used on detail pages.
 /// A section is a card whose first row is its title, a quiet count and its action
-/// on the right (docs/research/design-system.md); rows have a symbol on a plain
+/// on the right (docs/project.md); rows have a symbol on a plain
 /// circle, the title over a caption, and a switch or one ⋯ menu on the right.
 @MainActor public enum WorkspaceRows {
     public static let identitySize: CGFloat = 64
@@ -11,43 +11,58 @@ import SwiftUI
 
     /// Who the page is about: an avatar or symbol, the name, and one line of facts.
     public static func identity<Mark: View>(name: String, detail: String, @ViewBuilder mark: () -> Mark) -> some View {
-        HStack(spacing: 16) {
-            mark()
-            VStack(alignment: .leading, spacing: 4) {
-                Text(name).font(SystemsDesign.paneTitleFont).textSelection(.enabled)
-                Text(detail).foregroundStyle(.secondary)
+        let built = mark()
+        return ThemeReader { theme in
+            HStack(spacing: 16) {
+                built
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(name).font(theme.type.paneTitleFont).textSelection(.enabled)
+                    Text(detail).foregroundStyle(theme.secondaryStyle)
+                }
             }
+            .accessibilityElement(children: .combine)
         }
-        .accessibilityElement(children: .combine)
     }
-    /// An agent's mark: its folder symbol on the plain circle a person's initials use.
+    /// A symbol occupies the same circle as an avatar.
     public static func symbolMark(_ symbol: String) -> some View {
-        Image(systemName: symbol).font(.title2).foregroundStyle(.secondary)
-            .frame(width: identitySize, height: identitySize)
-            .background(Circle().fill(SystemsDesign.hoverFill))
-            .accessibilityHidden(true)
+        ThemeReader { theme in
+            Image(systemName: symbol).font(.title2).foregroundStyle(theme.secondaryStyle)
+                .frame(width: identitySize, height: identitySize)
+                .background(Circle().fill(theme.colors.hoverFill))
+                .accessibilityHidden(true)
+        }
     }
     public static func section<Content: View>(_ title: String, symbol: String, count: Int? = nil, @ViewBuilder content: () -> Content) -> some View {
         section(title, symbol: symbol, count: count, action: EmptyView(), content: content)
     }
     public static func section<Action: View, Content: View>(_ title: String, symbol: String, count: Int? = nil, figure: String? = nil, action: Action, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(title).font(SystemsDesign.cardTitleFont).accessibilityAddTraits(.isHeader)
-                if let count, count > 1 { Text("\(count)").font(SystemsDesign.captionFont).foregroundStyle(.secondary) }
-                if let figure { Text(figure).font(SystemsDesign.captionFont.monospacedDigit()).foregroundStyle(.secondary) }
-                Spacer(minLength: SystemsDesign.itemGap)
-                action.buttonStyle(.quiet)
+        let built = content()
+        return ThemeReader { theme in
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    if theme.showsSectionSymbols, !symbol.isEmpty {
+                        Image(systemName: symbol).foregroundStyle(theme.secondaryStyle).accessibilityHidden(true)
+                    }
+                    Text(title).font(theme.type.cardTitleFont).accessibilityAddTraits(.isHeader)
+                    if let count, count > 1 { Text("\(count)").font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle) }
+                    if let figure { Text(figure).font(theme.type.captionFont.monospacedDigit()).foregroundStyle(theme.secondaryStyle) }
+                    Spacer(minLength: theme.metrics.itemGap)
+                    action.buttonStyle(.quiet)
+                }
+                VStack(alignment: .leading, spacing: theme.metrics.itemGap) { built }
             }
-            VStack(alignment: .leading, spacing: SystemsDesign.itemGap) { content() }
+            .padding(theme.metrics.cardPadding)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .systemsCard()
         }
-        .padding(SystemsDesign.cardPadding)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
-        .systemsCard()
     }
-    public static var divider: some View { Rectangle().fill(SystemsDesign.cardOutline).frame(height: 1).padding(.leading, markSize + SystemsDesign.itemGap) }
+    public static var divider: some View {
+        ThemeReader { theme in SystemsHairline().padding(.leading, markSize + theme.metrics.itemGap) }
+    }
     public static func note(_ text: String) -> some View {
-        Text(text).font(SystemsDesign.captionFont).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+        ThemeReader { theme in
+            Text(text).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle).fixedSize(horizontal: false, vertical: true)
+        }
     }
     /// A row's actions in one borderless ⋯ menu.
     public static func actions<Items: View>(_ subject: String, @ViewBuilder items: () -> Items) -> some View {
@@ -78,22 +93,25 @@ import SwiftUI
         }
         .help(help)
     }
-    /// One row like an Account Center row: a symbol on a plain circle, its title over a caption, and its actions on the right.
+    /// A detail row with a symbol on a plain circle, its title over a caption, and its actions on the right.
     public static func row<Action: View>(symbol: String, title: String, caption: String, dimmed: Bool = false, attention: Bool = false, captionLines: Int = 1, @ViewBuilder action: () -> Action) -> some View {
-        HStack(spacing: SystemsDesign.itemGap) {
-            Image(systemName: symbol).foregroundStyle(attention ? AnyShapeStyle(SystemsDesign.warning) : AnyShapeStyle(.secondary))
-                .frame(width: markSize, height: markSize)
-                .background(Circle().fill(SystemsDesign.hoverFill))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: SystemsDesign.titleCaptionGap) {
-                Text(title).font(SystemsDesign.rowTitleFont).foregroundStyle(dimmed ? .secondary : .primary).lineLimit(1)
-                Text(caption).font(SystemsDesign.captionFont).foregroundStyle(.secondary).lineLimit(captionLines).fixedSize(horizontal: false, vertical: true).help(caption)
+        let built = action()
+        return ThemeReader { theme in
+            HStack(spacing: theme.metrics.itemGap) {
+                Image(systemName: symbol).foregroundStyle(attention ? AnyShapeStyle(theme.colors.warning) : theme.secondaryStyle)
+                    .frame(width: markSize, height: markSize)
+                    .background(Circle().fill(theme.colors.hoverFill))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: SystemsDesign.titleCaptionGap) {
+                    Text(title).font(theme.type.rowTitleFont).foregroundStyle(dimmed ? theme.colors.secondary ?? Color.secondary : theme.colors.primary ?? Color.primary).lineLimit(1)
+                    Text(caption).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle).lineLimit(captionLines).fixedSize(horizontal: false, vertical: true).help(caption)
+                }
+                Spacer(minLength: theme.metrics.itemGap)
+                HStack(spacing: theme.metrics.rowGap) { built }
             }
-            Spacer(minLength: SystemsDesign.itemGap)
-            HStack(spacing: SystemsDesign.rowGap) { action() }
+            .padding(.vertical, 2)
+            .accessibilityElement(children: .contain)
         }
-        .padding(.vertical, 2)
-        .accessibilityElement(children: .contain)
     }
 }
 #endif

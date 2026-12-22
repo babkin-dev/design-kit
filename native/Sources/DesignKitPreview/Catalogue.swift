@@ -3,7 +3,7 @@ import DesignKit
 import SwiftUI
 
 enum CatalogueSection: String, CaseIterable, Identifiable {
-    case playground, typography, colour, buttons, menus, cards, activity, tasks, records, settings, states, sheets, sidebar, devices, agents
+    case playground, typography, colour, buttons, menus, cards, activity, tasks, records, settings, states, sheets, sidebar, devices, progress
     var id: Self { self }
 
     var title: String {
@@ -22,7 +22,7 @@ enum CatalogueSection: String, CaseIterable, Identifiable {
         case .sheets: "Sheets"
         case .sidebar: "Sidebar"
         case .devices: "Devices"
-        case .agents: "AI agents"
+        case .progress: "Progress"
         }
     }
 
@@ -42,7 +42,7 @@ enum CatalogueSection: String, CaseIterable, Identifiable {
         case .sheets: "rectangle.on.rectangle"
         case .sidebar: "sidebar.left"
         case .devices: "desktopcomputer"
-        case .agents: "sparkles"
+        case .progress: "sparkles"
         }
     }
 
@@ -54,15 +54,15 @@ enum CatalogueSection: String, CaseIterable, Identifiable {
         case .buttons: "One filled neutral action, quiet everything else; switches are the only blue control."
         case .menus: "Plain values with the up-down chevron, menus in the text colour, a filter symbol alone."
         case .cards: "Figures lead, one card one question, charts in series colours."
-        case .activity: "Body → Activity: figures, last night, vitals beside their usual, trends in family colours."
+        case .activity: "Figures, reference values and trends grouped by color."
         case .tasks: "A compact table: status symbol, title, quiet marks, caption columns, full-width lines."
         case .records: "Dated tables under headings and the wide feed row."
         case .settings: "A pane of groups in faint wells: words left, one control right."
         case .states: "One look for nothing to show, and status as a word with its symbol."
         case .sheets: "Title, scrolling form, opaque footer with its problem line."
         case .sidebar: "Rows, compact groups, the update card and the app's foot."
-        case .devices: "Fixed-width device cards from plain values; missing is never zero."
-        case .agents: "One card per AI account, each limit a meter in the agent's colour."
+        case .devices: "Cards with optional measurements and gaps in a trend."
+        case .progress: "Progress cards with optional notes and meters."
         }
     }
 }
@@ -100,8 +100,8 @@ struct CataloguePage: View {
         case .states: StateSpecimens()
         case .sheets: SheetSpecimens()
         case .sidebar: SidebarSpecimens()
-        case .devices: DeviceCards(devices: Sample.devices) { _ in }
-        case .agents: AgentUsageCards(accounts: Sample.agents, empty: "No agents report yet.", artwork: { _ in nil }) { _ in }
+        case .devices: MetricGrid { ForEach(Sample.devices) { MetricCard($0) } }
+        case .progress: MetricGrid { ForEach(Sample.progress) { MetricCard($0) } }
         }
     }
 }
@@ -171,8 +171,6 @@ private struct ColourSpecimens: View {
         ("Actions", [("Neutral action", DesignTokens.Colour.accentNeutral), ("Accent: switches, links", DesignTokens.Colour.accentApps)]),
         ("Status (with a word)", [("OK", DesignTokens.Colour.statusOk), ("Warning", DesignTokens.Colour.statusWarning), ("Failed", DesignTokens.Colour.statusFailed)]),
         ("Chart series", zip(["Slate", "Sage", "Sand", "Plum", "Steel", "Clay"], DesignTokens.Colour.series).map { ($0, $1) }),
-        ("Body families", [("Sleep", DesignTokens.Colour.bodySleep), ("Recovery", DesignTokens.Colour.bodyRecovery), ("Heart", DesignTokens.Colour.bodyHeart)]),
-        ("Agents", [("Claude", DesignTokens.Colour.agentClaude), ("Codex", DesignTokens.Colour.agentCodex), ("Gemini", DesignTokens.Colour.agentGemini)]),
     ]
 
     var body: some View {
@@ -373,8 +371,8 @@ private struct CardSpecimens: View {
 
 private struct ActivitySpecimens: View {
     private let stages: [(String, Double, Color)] = [
-        ("Deep", 92, SystemsDesign.BodyColour.sleep), ("REM", 104, SystemsDesign.BodyColour.sleep.opacity(0.65)),
-        ("Light", 216, SystemsDesign.BodyColour.sleep.opacity(0.32)), ("Awake", 28, SystemsDesign.emptyFill),
+        ("Deep", 92, SystemsDesign.chart), ("REM", 104, SystemsDesign.chart.opacity(0.65)),
+        ("Light", 216, SystemsDesign.chart.opacity(0.32)), ("Awake", 28, SystemsDesign.emptyFill),
     ]
 
     var body: some View {
@@ -394,14 +392,14 @@ private struct ActivitySpecimens: View {
                 }
             }
             CardSection(title: "Vitals", detail: "Beside your 30-day average") {
-                BaselineRow("Heart-rate variability", symbol: "waveform.path.ecg", tint: SystemsDesign.BodyColour.heart, value: "61 ms", baseline: "usual 54")
-                BaselineRow("Resting heart rate", symbol: "heart", tint: SystemsDesign.BodyColour.heart, value: "52 bpm", baseline: "usual 54")
+                BaselineRow("Heart-rate variability", symbol: "waveform.path.ecg", tint: SystemsDesign.series(3), value: "61 ms", baseline: "usual 54")
+                BaselineRow("Resting heart rate", symbol: "heart", tint: SystemsDesign.series(3), value: "52 bpm", baseline: "usual 54")
                 BaselineRow("Breathing rate", symbol: "lungs", value: "14.2 /min", baseline: "usual 14.6")
                 BaselineRow("Blood oxygen", symbol: "drop", value: "97%", baseline: "usual 97")
                 BaselineRow("Skin temperature", symbol: "thermometer.medium", value: "—")
             }
-            trend("Recovery", Sample.recovery, 0...100, SystemsDesign.BodyColour.recovery, "80%")
-            trend("Heart-rate variability", Sample.heartVariability, 30...70, SystemsDesign.BodyColour.heart, "61 ms")
+            trend("Recovery", Sample.recovery, 0...100, SystemsDesign.series(1), "80%")
+            trend("Heart-rate variability", Sample.heartVariability, 30...70, SystemsDesign.series(3), "61 ms")
         }
     }
 

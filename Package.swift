@@ -10,7 +10,7 @@ let package = Package(
     ],
     targets: [
         .target(name: "DesignKit", path: "native/Sources/DesignKit"),
-        // A catalogue of the kit's real components on sample data (docs/preview.md). Never synced.
+        // A catalogue of the kit's real components on sample data (docs/preview.md).
         .executableTarget(name: "DesignKitPreview", dependencies: ["DesignKit"], path: "native/Sources/DesignKitPreview"),
         .testTarget(name: "DesignKitTests", dependencies: ["DesignKit"], path: "native/Tests/DesignKitTests", resources: [.copy("Fixtures")]),
     ]

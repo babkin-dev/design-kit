@@ -3,7 +3,7 @@ import SwiftUI
 import AppKit
 #endif
 
-/// Shared native workspace styling (docs/research/design-system.md): surfaces
+/// Shared native workspace styling (docs/project.md): surfaces
 /// darkest first — chrome (window, sidebar, toolbar), page, card, raised (sheets).
 /// A card is one flat colour with a hairline, a lit top edge of fixed height and
 /// one soft shadow, so every card has the same depth whatever its height.
@@ -13,7 +13,7 @@ public enum SystemsDesign {
     /// Buttons, fields, nav items and a row's hover.
     public static let controlRadius = DesignTokens.Radius.control
     public static let smallRadius = DesignTokens.Radius.small
-    /// A row or tile that stands alone in a list (Inbox's feed rows, record rows): between a
+    /// A row or tile that stands alone in a list (feed rows, record rows): between a
     /// control and a card, so it never reads as either.
     public static let rowRadius = DesignTokens.Radius.control + DesignTokens.Space.hairline
     /// The outer corner follows the macOS 26 window.
@@ -23,7 +23,7 @@ public enum SystemsDesign {
     /// The page panel's corner: concentric with the window's (16 − 8 = 8), so the gap is even.
     public static let panelRadius = nestedRadius(outer: windowRadius, gap: panelInset, own: cardRadius)
 
-    /// The radius of a rounded shape inside another (rules/primitives/radius.md), so the two
+    /// The radius of a rounded shape inside another (rules/primitives/spacing-and-radius.md), so the two
     /// corners read as a pair. `gap` is the space between their edges, `border` the outer
     /// shape's stroke. Close together they share a centre (outer − gap − border); the inner
     /// corner never goes below half the outer radius; and as the edges move apart it eases
@@ -63,7 +63,7 @@ public enum SystemsDesign {
     /// A row greyed in place (a read feed item).
     public static let dimmedOpacity: Double = 0.55
     /// Chart series in order: slate, sage, sand, plum, steel, clay. Muted on purpose,
-    /// so data reads before colour; status tones stay reserved for `SystemsState`.
+    /// so data reads before colour; status tones stay reserved for `StatusTone`.
     public static let series: [Color] = NativePalette.series.map { DesignColour.adaptive(light: $0.light, dark: $0.dark) }
     /// The one-series colour (a trend, a sparkline, energy balance bars).
     public static let chart = DesignColour.adaptive(light: NativePalette.accent.light, dark: NativePalette.accent.dark)
@@ -79,20 +79,9 @@ public enum SystemsDesign {
     #if os(macOS)
     public static let controlNSColor = DesignColour.platform((NativePalette.control.light << 8 | 0xFF, NativePalette.control.dark << 8 | 0xFF))
     #endif
-    /// A Body reading's symbol: the page blue, the one-series chart colour.
+    /// A reading's symbol follows the single-series chart color.
     public static var symbol: Color { chart }
-    /// One colour per family of Body readings, the same on every chart and symbol of that family
-    ///
-    /// Fixed roles: a day's state (a recovery zone) is a `StatusLabel`, never the line's colour.
-    public enum BodyColour {
-        /// Sleep and its stages: the page blue.
-        public static let sleep = DesignColour.adaptive(DesignTokens.Colour.bodySleep)
-        /// The recovery score and its history (sage).
-        public static let recovery = DesignColour.adaptive(DesignTokens.Colour.bodyRecovery)
-        /// Heart-rate variability and resting heart rate: a muted rose, never the status red.
-        public static let heart = DesignColour.adaptive(DesignTokens.Colour.bodyHeart)
-    }
-    /// The three status tones (`NativePalette`), drawn only through `SystemsState.color`.
+    /// The three status tones (`NativePalette`), drawn only through `StatusTone.color`.
     public static let ok = DesignColour.adaptive(light: NativePalette.ok.light, dark: NativePalette.ok.dark)
     #if os(macOS)
     public static let warningNSColor = DesignColour.platform((NativePalette.warning.light << 8 | 0xFF, NativePalette.warning.dark << 8 | 0xFF))
@@ -108,26 +97,26 @@ public enum SystemsDesign {
     public static let rowGap = DesignTokens.Space.row
     /// Between a symbol or reading and its neighbour in a row.
     public static let itemGap = DesignTokens.Space.item
-    /// Above and below a group heading inside a list (Tasks' groups, a record table's years,
+    /// Above and below a group heading inside a list (a record table's years,
     /// a feed's days).
     public static let groupHeadingTop = DesignTokens.Space.item
     public static let groupHeadingBottom = DesignTokens.Space.tight
-    /// Between a row's title and the caption under it (settings and agent rows, feed rows, choosers).
+    /// Between a row's title and the caption under it (settings rows, feed rows, choosers).
     public static let titleCaptionGap = DesignTokens.Space.hairline
     /// A state symbol's slot, so rows of different states line up.
     public static let symbolWidth: CGFloat = 16
-    /// The narrowest device column and device chart before a grid wraps.
-    public static let deviceColumnWidth: CGFloat = 260
-    /// The narrowest column of rows ("Runs on this device") before it wraps.
+    /// The default minimum width of a metric card.
+    public static let metricColumnWidth: CGFloat = 260
+    /// The narrowest column of rows before it wraps.
     public static let rowColumnWidth: CGFloat = 300
-    /// The widest a page of rows with trailing actions grows (Users), so a switch or
+    /// The widest a page of rows with trailing actions grows, so a switch or
     /// button stays near the words it acts on in a wide window.
     public static let readingWidth = DesignTokens.Size.readingWidth
-    /// A compact chart (device panels); page charts use `plotHeight`.
+    /// A compact chart; page charts use `plotHeight`.
     public static let chartHeight = DesignTokens.Size.compactChartHeight
     /// Every page chart's plot height, so charts side by side line up.
     public static let plotHeight = DesignTokens.Size.chartHeight
-    // The type scale (docs/research/design-system.md): hierarchy by size, weight and three text colours.
+    // The type scale (docs/project.md): hierarchy by size, weight and three text colours.
     public static let detailFont: Font = .system(size: 11)
     public static let disclosureFont: Font = .system(size: DesignTokens.FontSize.eyebrow, weight: .semibold)
     public static let badgeIconFont: Font = .system(size: 9, weight: .bold)
@@ -142,7 +131,7 @@ public enum SystemsDesign {
     public static let figureLabelFont: Font = .system(size: DesignTokens.FontSize.caption, weight: .medium)
     /// A lead figure: the largest text on a page, light.
     public static let figureFont: Font = .system(size: DesignTokens.FontSize.figure, weight: .light)
-    /// A workspace page's heading (Inbox, Meetings, Tasks…).
+    /// A workspace page's heading.
     public static let pageTitleFont: Font = .system(size: DesignTokens.FontSize.page, weight: .bold)
     /// A sheet's or panel's title.
     public static let titleFont: Font = .system(size: DesignTokens.FontSize.title, weight: .semibold)
@@ -152,7 +141,7 @@ public enum SystemsDesign {
     public static let overviewMetricFont: Font = .system(size: 22, weight: .light).monospacedDigit()
     /// A Settings pane's or an identity's name: between a sheet title and a page title.
     public static let paneTitleFont: Font = .system(size: 20, weight: .semibold)
-    /// A figure inside a card's meter or reading row (an AI limit, a device reading): smaller and
+    /// A figure inside a card's meter or reading row: smaller and
     /// calmer than a lead figure, so several sit side by side without shouting.
     public static let meterFont: Font = .system(size: DesignTokens.FontSize.title, weight: .regular).monospacedDigit()
 }
@@ -181,6 +170,7 @@ public enum ControlMetrics {
 }
 
 private struct SystemsCardSurface: ViewModifier {
+    @Environment(\.kitTheme) private var theme
     var interactive: Bool
     var accent: Color?
     @Environment(\.displayScale) private var displayScale
@@ -189,14 +179,14 @@ private struct SystemsCardSurface: ViewModifier {
     @Environment(\.colorScheme) private var scheme
     @State private var hovered = false
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: SystemsDesign.cardRadius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: theme.metrics.cardRadius, style: .continuous)
         let dark = scheme == .dark
         content
             .background {
                 // One flat colour (a gradient stretched over each card's height made tall and short cards differ).
-                shape.fill(SystemsDesign.cardBackground)
-                    .shadow(color: .black.opacity(dark ? 0.4 : 0.05), radius: dark ? 12 : 10, y: dark ? 4 : 3)
-                    .shadow(color: .black.opacity(dark ? 0.3 : 0.04), radius: 1, y: 1)
+                shape.fill(theme.colors.cardBackground)
+                    .shadow(color: .black.opacity((dark ? 0.4 : 0.05) * theme.metrics.shadowOpacity), radius: dark ? 12 : 10, y: dark ? 4 : 3)
+                    .shadow(color: .black.opacity((dark ? 0.3 : 0.04) * theme.metrics.shadowOpacity), radius: 1, y: 1)
             }
             .overlay {
                 shape.fill(Color.primary.opacity(hovered && interactive ? 0.03 : 0))
@@ -204,17 +194,17 @@ private struct SystemsCardSurface: ViewModifier {
             }
             .overlay {
                 // A hairline, firmer on hover; never an accent ring except where a card is chosen.
-                shape.strokeBorder(accent?.opacity(contrast == .increased ? 1 : 0.35) ?? (contrast == .increased ? Self.separator : SystemsDesign.cardOutline.opacity(hovered && interactive ? 1.8 : 1)), lineWidth: 1)
+                shape.strokeBorder(accent?.opacity(contrast == .increased ? 1 : 0.35) ?? (contrast == .increased ? theme.colors.increasedContrastOutline ?? Self.separator : theme.colors.cardOutline.opacity(hovered && interactive ? 1.8 : 1)), lineWidth: 1)
                     .allowsHitTesting(false)
             }
             .overlay {
                 // The lit top edge: a fixed 22 pt fade, so a tall card is lit like a short one.
-                shape.strokeBorder(SystemsDesign.cardHighlight, lineWidth: 1)
+                shape.strokeBorder(theme.colors.cardHighlight, lineWidth: 1)
                     .mask(alignment: .top) { LinearGradient(colors: [.white, .clear], startPoint: .top, endPoint: .bottom).frame(height: 22) }
                     .allowsHitTesting(false)
             }
             .onHover { hovered = $0 }
-            .animation(DesignMotion.respecting(reduceMotion, DesignMotion.hover), value: hovered)
+            .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.hover), value: hovered)
     }
 
     #if os(macOS)
@@ -229,9 +219,11 @@ public extension View {
 
 public extension View {
     func systemsPageLayout() -> some View {
-        scrollContentBackground(.hidden)
-            .padding(.horizontal, SystemsDesign.pageInset)
-            .padding(.vertical, SystemsDesign.pageInset)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        ThemeReader { theme in
+            self.scrollContentBackground(.hidden)
+                .padding(.horizontal, theme.metrics.pageInset)
+                .padding(.vertical, theme.metrics.pageInset)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
