@@ -9,11 +9,18 @@ public struct CardGridSizing: Sendable {
     public let width: Double
     public let cardWidth: Double
 
-    public init(proposedWidth: Double?, minimumWidth: Double, maximumColumns: Int, spacing: Double, itemCount: Int) {
+    /// `balancesRows`: use the fewest columns that keep the same number of rows, so four
+    /// items wrap 2 + 2 rather than 3 + 1.
+    public init(proposedWidth: Double?, minimumWidth: Double, maximumColumns: Int, spacing: Double, itemCount: Int,
+                balancesRows: Bool = false) {
         let limit = max(1, min(maximumColumns, itemCount))
         let idealWidth = minimumWidth * Double(limit) + spacing * Double(limit - 1)
         width = proposedWidth.flatMap { $0.isFinite && $0 >= 0 ? $0 : nil } ?? idealWidth
-        let fitting = max(1, min(Double(limit), floor((width + spacing) / (minimumWidth + spacing))))
+        var fitting = max(1, min(Double(limit), floor((width + spacing) / (minimumWidth + spacing))))
+        if balancesRows, itemCount > 0 {
+            let rows = (Double(itemCount) / fitting).rounded(.up)
+            fitting = max(1, (Double(itemCount) / rows).rounded(.up))
+        }
         columns = Int(fitting)
         cardWidth = max(0, (width - Double(columns - 1) * spacing) / Double(columns))
     }
@@ -25,16 +32,20 @@ public struct SystemsCardGrid: Layout {
     public var maximumColumns: Int
     public var spacing: CGFloat
     public var keepsColumnWidth: Bool
+    /// Wrapped rows stay even (2 + 2, not 3 + 1); see `CardGridSizing`.
+    public var balancesRows: Bool
 
-    public init(minimumWidth: CGFloat = 360, maximumColumns: Int = 2, spacing: CGFloat = DesignTokens.Space.item, keepsColumnWidth: Bool = false) {
+    public init(minimumWidth: CGFloat = 360, maximumColumns: Int = 2, spacing: CGFloat = DesignTokens.Space.item, keepsColumnWidth: Bool = false,
+                balancesRows: Bool = false) {
         self.minimumWidth = minimumWidth
         self.maximumColumns = maximumColumns
         self.spacing = spacing
         self.keepsColumnWidth = keepsColumnWidth
+        self.balancesRows = balancesRows
     }
 
     private func dimensions(_ proposal: ProposedViewSize, _ subviews: Subviews) -> (Int, CGFloat, CGFloat, CGFloat) {
-        let sizing = CardGridSizing(proposedWidth: proposal.width.map { Double($0) }, minimumWidth: Double(minimumWidth), maximumColumns: maximumColumns, spacing: Double(spacing), itemCount: keepsColumnWidth ? maximumColumns : subviews.count)
+        let sizing = CardGridSizing(proposedWidth: proposal.width.map { Double($0) }, minimumWidth: Double(minimumWidth), maximumColumns: maximumColumns, spacing: Double(spacing), itemCount: keepsColumnWidth ? maximumColumns : subviews.count, balancesRows: balancesRows)
         let cardWidth = CGFloat(sizing.cardWidth)
         let height = subviews.map { $0.sizeThatFits(ProposedViewSize(width: cardWidth, height: nil)).height }.max() ?? 0
         return (sizing.columns, cardWidth, height, CGFloat(sizing.width))
@@ -252,7 +263,8 @@ public struct RecordRow<Figures: View>: View {
 }
 
 /// A page's lead figures: two to five in one card, split by hairlines, each a small grey label
-/// over a large light value and at most one short note. Too narrow for one row, they wrap into a grid.
+/// over a large light value and at most one short note. Too narrow for one row, they wrap into an
+/// even grid without dividers (four facts as 2 + 2, never 3 + 1).
 /// `footer` holds what belongs to the figures (Nutrition's eaten-against-budget meter).
 public struct FactStrip: View {
     public struct Fact: Identifiable {
@@ -299,7 +311,7 @@ public struct FactStrip: View {
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)
-                SystemsCardGrid(minimumWidth: 132, maximumColumns: max(facts.count, 1), spacing: 24) {
+                SystemsCardGrid(minimumWidth: 132, maximumColumns: max(facts.count, 1), spacing: 24, balancesRows: true) {
                     ForEach(facts) { figure($0).frame(maxWidth: .infinity, alignment: .leading) }
                 }
             }

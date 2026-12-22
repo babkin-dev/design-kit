@@ -117,7 +117,7 @@ public struct WorkspaceUpdateSettings: View {
             SettingsRow("Check for updates automatically", detail: enabled
                 ? "Download updates in the background. Choose Install when you’re ready."
                 : "Updates are unavailable in this build.") {
-                Toggle("Check for updates automatically", isOn: $automatic).labelsHidden().disabled(!enabled)
+                Toggle("Check for updates automatically", isOn: $automatic).toggleStyle(.accentSwitch).labelsHidden().disabled(!enabled)
             }
             if enabled {
                 SettingsRow(ready.map { "\(app) \($0) is ready" } ?? "Check for updates", detail: status) {

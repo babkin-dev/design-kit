@@ -4,7 +4,7 @@ import SwiftUI
 import Charts
 #endif
 
-// A machine's readings in a compact dashboard: one fixed-size card per device
+// A machine's readings in a compact dashboard: one card per device in fluid columns,
 // with its last fifteen minutes, and one page per device with its history. Each app turns
 // its reports into these plain values; how they are judged, worded and drawn
 // lives only here (rules/primitives/device-views.md).
@@ -592,24 +592,61 @@ public struct DeviceSummary: Identifiable, Equatable, Sendable {
     public func needsLook(now: Date = .now) -> Bool { vitals?.needsLook(lastSeen: lastSeen, now: now) ?? false }
 }
 
+/// Device card columns: as many as fit at `minimumWidth`, sharing the whole width. The count
+/// follows the width, never the number of devices, so one device on a wide window keeps a
+/// column's width instead of stretching across the page.
+struct DeviceCardColumns: Equatable, Sendable {
+    /// More columns than any screen holds at the minimum; bounds the integer conversion.
+    static let columnLimit = 32
+
+    let columns: Int
+    let width: Double
+    let cardWidth: Double
+
+    /// An unspecified or infinite proposal reports up to three columns at the minimum width.
+    init(proposedWidth: Double?, minimumWidth: Double, spacing: Double, itemCount: Int) {
+        let minimum = max(minimumWidth.isFinite ? minimumWidth : 1, 1)
+        let gap = max(spacing.isFinite ? spacing : 0, 0)
+        if let proposed = proposedWidth, proposed.isFinite, proposed >= 0 {
+            width = proposed
+            columns = Int(max(1, min(Double(Self.columnLimit), floor((proposed + gap) / (minimum + gap)))))
+        } else {
+            columns = max(1, min(itemCount, 3))
+            width = minimum * Double(columns) + gap * Double(columns - 1)
+        }
+        cardWidth = max(0, (width - Double(columns - 1) * gap) / Double(columns))
+    }
+}
+
 #if os(macOS)
 
-/// One machine as a card of one fixed size: its icon and name, then CPU, Memory and Temp,
-/// each a figure beside its last fifteen minutes, then macOS's power line. A problem is one
-/// triangle beside the chevron with its words in the tooltip, so every card is one size.
+/// One machine as a card: its icon and name, then CPU, Memory and Temp, each a figure beside
+/// its last fifteen minutes, then macOS's power line. A problem is one triangle beside the
+/// chevron with its words in the tooltip, so every card in a row is one height. The card takes
+/// the width it is given; its sparklines grow with it.
 public struct DeviceCard: View, Equatable {
-    /// Wide enough for "Sample workstation", "macOS · Apple silicon" and the last report's age on one line.
+    /// A comfortable width for one card on its own.
     public static let width: CGFloat = 340
+    /// The narrowest column `DeviceCards` gives a card: room for a typical name, the platform
+    /// and the last report's age on one line.
+    public static let minimumWidth: CGFloat = 320
     public static let iconSize: CGFloat = 32
 
     let device: DeviceSummary
     /// The server is unreachable: every report ages, so the card keeps its last readings and
     /// says nothing of it (the app says that once).
     let serverUnreachable: Bool
+    /// Inside a grid the card takes its row's height, so a row's edges line up.
+    var fillsHeight = false
 
     public init(_ device: DeviceSummary, serverUnreachable: Bool = false) {
         self.device = device
         self.serverUnreachable = serverUnreachable
+    }
+
+    init(_ device: DeviceSummary, serverUnreachable: Bool, fillsHeight: Bool) {
+        self.init(device, serverUnreachable: serverUnreachable)
+        self.fillsHeight = fillsHeight
     }
 
     /// The service’s stream changes every device's readings every second, but a card shows rounded
@@ -631,7 +668,8 @@ public struct DeviceCard: View, Equatable {
     nonisolated public static func == (lhs: DeviceCard, rhs: DeviceCard) -> Bool {
         let now = Date.now
         let left = lhs.device, right = rhs.device
-        return lhs.serverUnreachable == rhs.serverUnreachable && left.id == right.id && left.name == right.name
+        return lhs.serverUnreachable == rhs.serverUnreachable && lhs.fillsHeight == rhs.fillsHeight
+            && left.id == right.id && left.name == right.name
             && left.caption == right.caption && left.symbol == right.symbol && left.sparks == right.sparks
             && left.vitals.map { Shown($0, lastSeen: left.lastSeen, now: now) } == right.vitals.map { Shown($0, lastSeen: right.lastSeen, now: now) }
     }
@@ -652,8 +690,9 @@ public struct DeviceCard: View, Equatable {
                         if let problem = problem(vitals, now: now) {
                             WarningMark(problem.words, tint: problem.color)
                         } else {
+                            // A long name gives way first; the age stays whole.
                             Text("Seen " + DeviceText.age(device.lastSeen, now: now)).font(SystemsDesign.captionFont).foregroundStyle(.secondary)
-                                .lineLimit(1).help(DeviceText.moment(device.lastSeen, now: now))
+                                .lineLimit(1).layoutPriority(1).help(DeviceText.moment(device.lastSeen, now: now))
                         }
                         Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
                     }
@@ -662,7 +701,7 @@ public struct DeviceCard: View, Equatable {
             }
         }
         .padding(SystemsDesign.cardPadding)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: fillsHeight ? .infinity : nil, alignment: .topLeading)
         .contentShape(RoundedRectangle(cornerRadius: SystemsDesign.cardRadius))
         .systemsCard(interactive: device.vitals != nil)
     }
@@ -736,10 +775,11 @@ private struct DeviceSparkRow: View {
     }
 }
 
-/// Every machine as one card of one fixed width (`DeviceCard.width`): a window resize
-/// changes how many fit a row, never a card. A card with readings opens its device;
-/// `accessory` sits over the card's icon (an icon chooser), so a click there is the
-/// accessory's and anywhere else opens the device.
+/// Every machine as a card in fluid columns: as many columns as fit at `cardWidth` (the
+/// narrowest a card gets), sharing the full width, each card filling its column and its row's
+/// height. One device on a wide window keeps a column's width rather than stretching. A card
+/// with readings opens its device; `accessory` sits over the card's icon (an icon chooser),
+/// so a click there is the accessory's and anywhere else opens the device.
 public struct DeviceCards<Accessory: View>: View {
     let devices: [DeviceSummary]
     let cardWidth: CGFloat
@@ -747,17 +787,17 @@ public struct DeviceCards<Accessory: View>: View {
     let open: (DeviceSummary) -> Void
     let accessory: (DeviceSummary) -> Accessory
 
-    public init(devices: [DeviceSummary], cardWidth: CGFloat = DeviceCard.width, serverUnreachable: Bool = false,
+    /// `cardWidth`: the narrowest column before the grid drops one.
+    public init(devices: [DeviceSummary], cardWidth: CGFloat = DeviceCard.minimumWidth, serverUnreachable: Bool = false,
                 open: @escaping (DeviceSummary) -> Void, @ViewBuilder accessory: @escaping (DeviceSummary) -> Accessory) {
         self.devices = devices; self.cardWidth = cardWidth; self.serverUnreachable = serverUnreachable
         self.open = open; self.accessory = accessory
     }
 
     public var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: cardWidth, maximum: cardWidth), spacing: SystemsDesign.cardGap, alignment: .top)],
-                  alignment: .leading, spacing: SystemsDesign.cardGap) {
+        SummaryCardGrid(minimumWidth: cardWidth, spacing: SystemsDesign.cardGap) {
             ForEach(devices) { device in
-                let card = DeviceCard(device, serverUnreachable: serverUnreachable)
+                let card = DeviceCard(device, serverUnreachable: serverUnreachable, fillsHeight: true)
                 ZStack(alignment: .topLeading) {
                     if device.vitals != nil {
                         Button { open(device) } label: { card.equatable() }
@@ -773,9 +813,45 @@ public struct DeviceCards<Accessory: View>: View {
 }
 
 public extension DeviceCards where Accessory == EmptyView {
-    init(devices: [DeviceSummary], cardWidth: CGFloat = DeviceCard.width, serverUnreachable: Bool = false,
+    init(devices: [DeviceSummary], cardWidth: CGFloat = DeviceCard.minimumWidth, serverUnreachable: Bool = false,
          open: @escaping (DeviceSummary) -> Void) {
         self.init(devices: devices, cardWidth: cardWidth, serverUnreachable: serverUnreachable, open: open) { _ in EmptyView() }
+    }
+}
+
+/// Places device cards by `DeviceCardColumns`, leading-aligned, each row as tall as its tallest card.
+struct SummaryCardGrid: Layout {
+    let minimumWidth: CGFloat
+    let spacing: CGFloat
+
+    private func measure(width: CGFloat?, subviews: Subviews) -> (sizing: DeviceCardColumns, rows: [CGFloat]) {
+        let sizing = DeviceCardColumns(proposedWidth: width.map { Double($0) }, minimumWidth: Double(minimumWidth),
+                                       spacing: Double(spacing), itemCount: subviews.count)
+        let proposal = ProposedViewSize(width: CGFloat(sizing.cardWidth), height: nil)
+        let rows = stride(from: 0, to: subviews.count, by: sizing.columns).map { start in
+            subviews[start..<min(start + sizing.columns, subviews.count)].map { $0.sizeThatFits(proposal).height }.max() ?? 0
+        }
+        return (sizing, rows)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let (sizing, rows) = measure(width: proposal.width, subviews: subviews)
+        return CGSize(width: CGFloat(sizing.width), height: rows.reduce(0, +) + spacing * CGFloat(max(0, rows.count - 1)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let (sizing, rows) = measure(width: bounds.width, subviews: subviews)
+        let cardWidth = CGFloat(sizing.cardWidth)
+        var y = bounds.minY
+        for (row, height) in rows.enumerated() {
+            for column in 0..<sizing.columns {
+                let index = row * sizing.columns + column
+                guard index < subviews.count else { break }
+                subviews[index].place(at: CGPoint(x: bounds.minX + CGFloat(column) * (cardWidth + spacing), y: y),
+                                      anchor: .topLeading, proposal: ProposedViewSize(width: cardWidth, height: height))
+            }
+            y += height + spacing
+        }
     }
 }
 

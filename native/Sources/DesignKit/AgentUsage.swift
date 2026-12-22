@@ -426,9 +426,9 @@ public struct AgentUsageCards: View {
     let artwork: (String) -> Image?
     let open: (AgentAccount) -> Void
 
-    /// `cardWidth` is fixed: a window resize changes how many cards fit a row, never a card.
+    /// The minimum column width controls how many accounts fit across the page.
     /// `artwork` is the app's own image of an agent's mark, nil when it ships none.
-    public init(accounts: [AgentAccount], empty: String, cardWidth: CGFloat = 340,
+    public init(accounts: [AgentAccount], empty: String, cardWidth: CGFloat = DeviceCard.minimumWidth,
                 artwork: @escaping (String) -> Image?, open: @escaping (AgentAccount) -> Void) {
         self.accounts = accounts; self.empty = empty; self.cardWidth = cardWidth; self.artwork = artwork; self.open = open
     }
@@ -440,8 +440,7 @@ public struct AgentUsageCards: View {
             }
         } else {
             TimelineView(.periodic(from: .now, by: 60)) { context in
-                LazyVGrid(columns: [GridItem(.adaptive(minimum: cardWidth, maximum: cardWidth), spacing: SystemsDesign.cardGap, alignment: .top)],
-                          alignment: .leading, spacing: SystemsDesign.cardGap) {
+                SummaryCardGrid(minimumWidth: cardWidth, spacing: SystemsDesign.cardGap) {
                     ForEach(accounts) { account in
                         AgentUsageCard(account: account, now: context.date,
                                        mark: AgentMark(provider: account.provider, artwork: artwork(account.provider))) {

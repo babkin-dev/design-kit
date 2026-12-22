@@ -832,6 +832,18 @@
     {
       "module": "DesignKit",
       "kind": "struct",
+      "name": "FlatFeedList",
+      "source": "native/Sources/DesignKit/FlatFeedRow.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "FlatFeedRow",
+      "source": "native/Sources/DesignKit/FlatFeedRow.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
       "name": "HistoryRangePicker",
       "source": "native/Sources/DesignKit/PageFeedback.swift"
     },
@@ -1360,6 +1372,18 @@
     {
       "module": "DesignKit",
       "kind": "struct",
+      "name": "SettingsAutomationGroup",
+      "source": "native/Sources/DesignKit/SettingsActions.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsAutomationGroup.Item",
+      "source": "native/Sources/DesignKit/SettingsActions.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
       "name": "SettingsGroup",
       "source": "native/Sources/DesignKit/SettingsControls.swift"
     },
@@ -1410,6 +1434,18 @@
       "kind": "struct",
       "name": "SettingsRowText",
       "source": "native/Sources/DesignKit/SettingsControls.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsSecretField",
+      "source": "native/Sources/DesignKit/SettingsActions.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "SettingsTabs",
+      "source": "native/Sources/DesignKit/SettingsActions.swift"
     },
     {
       "module": "DesignKit",
@@ -1600,6 +1636,12 @@
     {
       "module": "DesignKit",
       "kind": "func",
+      "name": "View.workspaceDetail",
+      "source": "native/Sources/DesignKit/WorkspaceNavigation.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
       "name": "View.workspaceField",
       "source": "native/Sources/DesignKit/EditorSheet.swift"
     },
@@ -1702,6 +1744,12 @@
     {
       "module": "DesignKit",
       "kind": "struct",
+      "name": "WorkspaceBackBar",
+      "source": "native/Sources/DesignKit/WorkspaceNavigation.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
       "name": "WorkspaceBackButton",
       "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
     },
@@ -1770,6 +1818,18 @@
       "kind": "func",
       "name": "WorkspaceMetrics.sidebarTop",
       "source": "native/Sources/DesignKit/WorkspaceFrame.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspacePageHeading",
+      "source": "native/Sources/DesignKit/WorkspacePageHeading.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
+      "name": "WorkspacePageTitle",
+      "source": "native/Sources/DesignKit/WorkspacePageHeading.swift"
     },
     {
       "module": "DesignKit",
@@ -1863,6 +1923,18 @@
     },
     {
       "module": "DesignKit",
+      "kind": "class",
+      "name": "WorkspaceSidebarState",
+      "source": "native/Sources/DesignKit/WorkspaceNavigation.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceSidebarState.resize",
+      "source": "native/Sources/DesignKit/WorkspaceNavigation.swift"
+    },
+    {
+      "module": "DesignKit",
       "kind": "enum",
       "name": "WorkspaceSnapshot",
       "source": "native/Sources/DesignKit/WorkspaceCapture.swift"
@@ -1872,6 +1944,72 @@
       "kind": "func",
       "name": "WorkspaceSnapshot.run",
       "source": "native/Sources/DesignKit/WorkspaceCapture.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "WorkspaceUpdateProgress",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.begin",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.clear",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.download",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.expect",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.failed",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.found",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.receive",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.releaseNotes",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.upToDate",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "WorkspaceUpdateProgress.working",
+      "source": "native/Sources/DesignKit/WorkspaceUpdateProgress.swift"
     },
     {
       "module": "DesignKit",

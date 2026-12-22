@@ -4,7 +4,8 @@ Map usage data to plain values (`AgentAccount`, `AgentLimit`,
 `AgentUsageHistory`) and supply the agent artwork.
 The library formats the values and draws the cards.
 
-- **Cards.** One fixed-width card per account (340 pt, never stretched): the agent's mark tile, the
+- **Cards.** Use the same flexible columns as [device cards](device-views.md).
+  Each account shows the agent's mark tile, the
   account's name ("Claude Code · work"; an account the service found by itself is the agent's name alone), the
   Macs that report it and when it was last checked, and a chevron. Below, one meter per limit it has,
   Session then Week: the percent used over a thin bar in the agent's colour, and when it resets in few

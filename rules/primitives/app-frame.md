@@ -32,7 +32,13 @@ Verify the first button’s frame and the heading’s text frame separately.
 - `WorkspaceHeading` pins the 26 pt bold title and 12 pt secondary text above the
   scroll view. Allow 28 pt on each side, 16 pt above and 8 pt below. Actions wrap
   under a narrow title. `systemsPageLayout()` adds 24 pt on all sides of the body.
-  Use 16 pt between cards. Details may put `WorkspaceBackButton` before the title.
+  Use 16 pt between cards. Use WorkspacePageHeading for the title and actions, or
+  WorkspacePageTitle inside a custom heading. Keep the Back bar above the scroll
+  view on detail pages. Use workspaceDetail to preserve list position and enable
+  Command–[ and the mouse Back button. Disable its shortcuts under modal content.
+- WorkspaceSidebarState folds the sidebar below 900 pt by default. A manual
+  choice at narrow widths lasts until the window widens. Only wide-window choices
+  go to the host’s preference store.
 - `WorkspaceSidebarFrame` keeps the sidebar 220 pt wide with 8 pt insets.
   `WorkspaceRow` uses a 204 × 30 pt page target, 4 pt between rows, a 20 pt symbol
   column, an 8 pt gap and 13 pt text. Nested compact rows are 26 pt high.
@@ -60,3 +66,15 @@ Verify the first button’s frame and the heading’s text frame separately.
 ## Software updates
 
 Show one WorkspaceUpdateRow above the app identity only after verification. Use WorkspaceUpdateSettings in the Updates pane. Automatic checks may fetch a release but only an explicit Install choice consumes WorkspaceInstall. Each product keeps its feed, signing validation, work-in-progress checks and previous copy. Reveal that copy in Finder for recovery. What’s New opens from the footer on request. Keep credentials in a separate section.
+
+WorkspaceUpdateProgress tracks user-requested checks, download progress,
+cancellation and recovery. Keep the ready action compact. Pass notes and a skip
+action to WorkspaceUpdateRow only when available. The host remembers skipped
+versions and decides when to offer them again.
+
+Use SettingsSecretField for replacement and confirmed removal without reading
+back a saved value. SettingsAutomationGroup pairs an automatic setting with a
+manual action, status and optional name/value rows. SettingsTabs shows a
+segmented choice when the labels fit and a neutral menu when space is tight.
+Use the blue accentSwitch style for switches, with neutral
+buttons and menus alongside them.

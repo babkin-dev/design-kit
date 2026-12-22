@@ -96,9 +96,30 @@ private struct QuietButtonBody: View {
 /// The one place the accent blue reaches a stock control: an on/off switch. Every other
 /// control takes the window's neutral tint (rules/README.md).
 public struct AccentSwitchToggleStyle: ToggleStyle {
+    #if os(macOS)
+    @Environment(\.controlActiveState) private var active
+    @Environment(\.isEnabled) private var enabled
+    #endif
+
     public init() {}
     public func makeBody(configuration: Configuration) -> some View {
         Toggle(configuration).toggleStyle(.switch).tint(SystemsDesign.control)
+            #if os(macOS)
+            .overlay(alignment: .trailing) {
+                // Preserve the on color when AppKit desaturates an inactive window.
+                // The native control still handles input, focus and accessibility.
+                if active == .inactive && enabled && configuration.isOn {
+                    Capsule().fill(SystemsDesign.control)
+                        .aspectRatio(2.25, contentMode: .fit)
+                        .frame(maxHeight: DesignTokens.Size.rowAction)
+                        .overlay(alignment: .trailing) {
+                            Capsule().fill(.white).aspectRatio(1.55, contentMode: .fit)
+                                .padding(DesignTokens.Space.hairline)
+                        }
+                        .allowsHitTesting(false).accessibilityHidden(true)
+                }
+            }
+            #endif
     }
 }
 

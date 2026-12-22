@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-22
+
+### Added
+
+- Shared page titles, pinned detail navigation, flexible summary cards, flat feed lists, settings actions and update progress. Narrow windows can temporarily fold the sidebar without changing the saved layout.
+- Settings tabs adapt to narrow panes. Automation groups now place the manual action beside its status and show reported values on separate rows.
+
 ### Changed
 
 - The README and agent guide now point to the [native Mac preview](docs/preview.md) for component search, theme comparisons and SwiftUI examples.
