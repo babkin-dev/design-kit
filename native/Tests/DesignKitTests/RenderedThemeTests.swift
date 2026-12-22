@@ -62,6 +62,21 @@ struct RenderedThemeTests {
         #expect(!matches(inherited, left))
     }
 
+    @Test func standardResetsTheParentColorAndHonorsExplicitTextColor() throws {
+        let title = Text("Index")
+        var outer = KitTheme.standard
+        outer.colors.primary = .red
+        for scheme in [ColorScheme.light, .dark] {
+            let baseline = try render(title, scheme)
+            let tinted = try render(title.kitTheme(outer), scheme)
+            let reset = try render(title.kitTheme(.standard).kitTheme(outer), scheme)
+            let explicit = try render(title.foregroundStyle(Color.red).kitTheme(.standard), scheme)
+            #expect(!matches(baseline, tinted))
+            #expect(matches(baseline, reset))
+            #expect(matches(tinted, explicit))
+        }
+    }
+
     @Test func sectionSymbolsAreOptIn() throws {
         let plain = CardSection(title: "Paper") { Text("A4") }
         let named = CardSection(title: "Paper", icon: "doc") { Text("A4") }

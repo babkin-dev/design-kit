@@ -22,7 +22,7 @@ This is a breaking change. Keep a released app pinned to its current version unt
 | `AppAppearance.saved` and `AppAppearance.key` | Read the existing raw string from the host preference named `appearance`. Use `.system` if absent or invalid. Apply the saved value at launch, then use `workspaceAppearance(_:)` with a writable binding. |
 | `WorkspaceInstall` | Keep the pending decision and shutdown coordination in the host. Pass its action to `WorkspaceUpdateSettings` and describe any previous installation with `Recovery`. |
 | Fixed-purpose summary grids and dashboard types | Build `MetricReading` values in your app and use `MetricGrid` with `MetricCard` or your own card content. The [metrics guide](../rules/primitives/metrics.md) shows the data format. |
-| `WorkspacePane.collapseWidth` | Use `WorkspacePane.defaultBreakpoint` or pass the host threshold to `collapses(width:below:)`. |
+| `WorkspacePane.collapseWidth` | Use `WorkspacePane.defaultBreakpoint` or pass the host threshold to `collapses(width:below:)`. Nonpositive widths now return false. Check for them separately if the pane should collapse before first layout. |
 | Fixed presentation palettes | Use `KitTheme.Colors.seriesColor(_:)` or supply explicit tints. Keep the mapping in your host. |
 
 ## Check the interface
