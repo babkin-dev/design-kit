@@ -11,12 +11,17 @@ struct RenderedThemeTests {
         let surface = view.padding(20).frame(width: 480, height: 180)
             .background(scheme == .light ? Color.white : Color.black)
             .environment(\.colorScheme, scheme)
-        let image = try #require(ImageRenderer(content: surface).cgImage)
-        let context = try #require(CGContext(data: nil, width: image.width, height: image.height,
-                                             bitsPerComponent: 8, bytesPerRow: image.width * 4,
+        // Draw into a CPU bitmap so headless test hosts need no Metal device.
+        let context = try #require(CGContext(data: nil, width: 480, height: 180,
+                                             bitsPerComponent: 8, bytesPerRow: 480 * 4,
                                              space: CGColorSpaceCreateDeviceRGB(),
                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        var rendered: CGSize?
+        ImageRenderer(content: surface).render { size, draw in
+            rendered = size
+            draw(context)
+        }
+        try #require(rendered == CGSize(width: context.width, height: context.height))
         let pixels = try #require(context.data).assumingMemoryBound(to: UInt8.self)
         return Array(UnsafeBufferPointer(start: pixels, count: context.bytesPerRow * context.height))
     }

@@ -10,6 +10,7 @@
 
 ### Changed
 
+- Theme tests render directly into a bitmap and check its dimensions.
 - Moved domain interpretation, installer coordination, recovery and preference storage to the host boundary. See the [migration guide](docs/migration.md) before updating.
 
 ### Fixed
