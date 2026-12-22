@@ -1,10 +1,11 @@
 import SwiftUI
 
-/// A wide row for a feed: Inbox items (rules/primitives/feed-row.md).
+/// A wide row for a feed of items (rules/primitives/feed-row.md).
 /// What it is reads from its symbol (a calendar for an invitation, the task's type for a task),
 /// never a text tag; the title over one quiet line that starts with the time; the row's own
 /// actions on the right. A row that opens something says so with the grey hover alone, no chevron. `unread` adds an accent dot; `dimmed` greys the row in place.
 public struct FeedRow<Actions: View>: View {
+    @Environment(\.kitTheme) private var theme
     let symbol: String
     let symbolTint: Color?
     let title: String
@@ -32,38 +33,38 @@ public struct FeedRow<Actions: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: DesignTokens.Space.item) {
+        HStack(spacing: theme.metrics.itemGap) {
             SymbolTile(symbol: symbol, tint: symbolTint)
             VStack(alignment: .leading, spacing: SystemsDesign.titleCaptionGap) {
-                HStack(spacing: DesignTokens.Space.row) {
-                    Text(title).font(SystemsDesign.rowTitleFont).fontWeight(unread ? .semibold : .medium).lineLimit(1)
+                HStack(spacing: theme.metrics.rowGap) {
+                    Text(title).font(theme.type.rowTitleFont).fontWeight(unread ? .semibold : .medium).lineLimit(1)
                     if unread {
-                        Circle().fill(SystemsDesign.control).frame(width: FeedMetrics.unreadDot, height: FeedMetrics.unreadDot)
+                        Circle().fill(theme.colors.control).frame(width: FeedMetrics.unreadDot, height: FeedMetrics.unreadDot)
                             .accessibilityLabel("Unread")
                     }
                 }
                 Text(([time] + [caption].compactMap { $0 }).joined(separator: " · "))
-                    .font(SystemsDesign.captionFont).monospacedDigit().foregroundStyle(.secondary).lineLimit(1)
+                    .font(theme.type.captionFont).monospacedDigit().foregroundStyle(theme.secondaryStyle).lineLimit(1)
             }
             .layoutPriority(1)
-            Spacer(minLength: DesignTokens.Space.item)
+            Spacer(minLength: theme.metrics.itemGap)
             actions
         }
-        .padding(.horizontal, DesignTokens.Space.item)
+        .padding(.horizontal, theme.metrics.itemGap)
         .frame(minHeight: FeedMetrics.rowHeight)
         .opacity(dimmed ? SystemsDesign.dimmedOpacity : 1)
         .background {
-            RoundedRectangle(cornerRadius: SystemsDesign.rowRadius, style: .continuous)
-                .fill(hovered && opens ? SystemsDesign.hoverFill : SystemsDesign.cardBackground)
+            RoundedRectangle(cornerRadius: theme.metrics.rowRadius, style: .continuous)
+                .fill(hovered && opens ? theme.colors.hoverFill : theme.colors.cardBackground)
         }
         .overlay {
-            RoundedRectangle(cornerRadius: SystemsDesign.rowRadius, style: .continuous)
-                .strokeBorder(SystemsDesign.cardOutline, lineWidth: 1)
+            RoundedRectangle(cornerRadius: theme.metrics.rowRadius, style: .continuous)
+                .strokeBorder(theme.colors.cardOutline, lineWidth: 1)
         }
         .contentShape(Rectangle())
         .onHover { hovered = $0 }
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.hover), value: hovered)
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.quick), value: dimmed)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.hover), value: hovered)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.quick), value: dimmed)
     }
 }
 
@@ -84,10 +85,11 @@ public enum FeedMetrics {
 /// A feed's day heading ("Today", "Yesterday", "Earlier this week"), spaced like every list's
 /// group heading (`SystemsDesign.groupHeadingTop`).
 public struct FeedHeading: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     public init(_ title: String) { self.title = title }
     public var body: some View {
-        Text(title).font(SystemsDesign.figureLabelFont).foregroundStyle(.secondary)
+        Text(title).font(theme.type.figureLabelFont).foregroundStyle(theme.secondaryStyle)
             .padding(.top, SystemsDesign.groupHeadingTop).padding(.bottom, SystemsDesign.groupHeadingBottom)
             .accessibilityAddTraits(.isHeader)
     }
@@ -95,6 +97,7 @@ public struct FeedHeading: View {
 
 /// A row's small icon action (mark read, clear): secondary until hovered, its name in help.
 public struct FeedRowAction: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     let symbol: String
     let action: () -> Void
@@ -110,7 +113,7 @@ public struct FeedRowAction: View {
                 .font(.system(size: DesignTokens.FontSize.caption, weight: .medium))
                 .foregroundStyle(hovered ? .primary : .secondary)
                 .frame(width: ControlMetrics.smallTarget, height: ControlMetrics.smallTarget)
-                .background(hovered ? SystemsDesign.selectedFill : .clear, in: .rect(cornerRadius: SystemsDesign.controlRadius))
+                .background(hovered ? theme.colors.selectedFill : .clear, in: .rect(cornerRadius: theme.metrics.controlRadius))
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

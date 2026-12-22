@@ -18,7 +18,7 @@
 - A `SearchChooser` is always `ChooserStyle.width` × `ChooserStyle.height`, its field `ChooserStyle.inset` from the edges.
 - The heading already names the period ("November 2026"), so the stepper never repeats it.
 - "Today" turns secondary while the current period shows; it never disappears.
-- Ranges read in words like Calendar's scale (Day, Week, Month, Year), never "7d" or "30d".
+- Ranges read in words (Day, Week, Month, Year), never "7d" or "30d".
 
 ## Dates and times in a field (`PlainDateValue`, `PlainDateTimeValue`)
 

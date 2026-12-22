@@ -1,341 +1,274 @@
 # Swift API index
 
-Open a declaration’s source for platform guards, initializers and examples.
+Browse the [component guide](components.md) for examples. This index lists types and functions. Follow a source link for properties, overloads and exact availability.
 
-| Module | Type | Declaration |
-|---|---|---|
-| DesignKit | [AccentSwitchToggleStyle](../native/Sources/DesignKit/QuietButtonStyle.swift) | struct |
-| DesignKit | [AccentSwitchToggleStyle.makeBody](../native/Sources/DesignKit/QuietButtonStyle.swift) | func |
-| DesignKit | [AgentAccount](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentAccount.card](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentAccount.open](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentLimit](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentLimit.name](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentLimit.warning](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentMark](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentMeter](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageBuckets](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageBuckets.Unit](../native/Sources/DesignKit/AgentUsage.swift) | enum |
-| DesignKit | [AgentUsageCards](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageDay](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageDetail](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageHistory](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageHour](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsageModel](../native/Sources/DesignKit/AgentUsage.swift) | struct |
-| DesignKit | [AgentUsagePeriod](../native/Sources/DesignKit/AgentUsage.swift) | enum |
-| DesignKit | [AgentUsagePeriod.days](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageRules](../native/Sources/DesignKit/AgentUsage.swift) | enum |
-| DesignKit | [AgentUsageRules.accountTitle](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageRules.accounts](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageRules.merged](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageRules.provider](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageRules.providerName](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageRules.rows](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageText](../native/Sources/DesignKit/AgentUsage.swift) | enum |
-| DesignKit | [AgentUsageText.age](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageText.moment](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageText.money](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageText.soon](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AgentUsageText.tokens](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [AppAppearance](../native/Sources/DesignKit/WhatsNew.swift) | enum |
-| DesignKit | [AppAppearance.apply](../native/Sources/DesignKit/AppFrame.swift) | func |
-| DesignKit | [BarList](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [BarList.Item](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [BaselineRow](../native/Sources/DesignKit/ReadingRows.swift) | struct |
-| DesignKit | [Button.nativeDateButtonShape](../native/Sources/DesignKit/PickerControls.swift) | func |
-| DesignKit | [CardGridSizing](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [CardSection](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [ChoiceGroup](../native/Sources/DesignKit/Primitives.swift) | struct |
-| DesignKit | [ChooserRow](../native/Sources/DesignKit/SearchChooser.swift) | struct |
-| DesignKit | [ChooserSearchField](../native/Sources/DesignKit/SearchChooser.swift) | struct |
-| DesignKit | [ChooserSearchField.Coordinator](../native/Sources/DesignKit/SearchChooser.swift) | class |
-| DesignKit | [ChooserSearchField.makeCoordinator](../native/Sources/DesignKit/SearchChooser.swift) | func |
-| DesignKit | [ChooserSearchField.makeNSView](../native/Sources/DesignKit/SearchChooser.swift) | func |
-| DesignKit | [ChooserSearchField.updateNSView](../native/Sources/DesignKit/SearchChooser.swift) | func |
-| DesignKit | [ChooserStyle](../native/Sources/DesignKit/SearchChooser.swift) | enum |
-| DesignKit | [ChooserValueLabel](../native/Sources/DesignKit/SearchChooser.swift) | struct |
-| DesignKit | [CircleCheckboxStyle](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [CircleCheckboxStyle.makeBody](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [ClockTime](../native/Sources/DesignKit/DateTimeField.swift) | enum |
-| DesignKit | [ClockTime.applying](../native/Sources/DesignKit/DateTimeField.swift) | func |
-| DesignKit | [ClockTime.parse](../native/Sources/DesignKit/DateTimeField.swift) | func |
-| DesignKit | [ClosesOnOutsideClick](../native/Sources/DesignKit/AppFrame.swift) | struct |
-| DesignKit | [ClosesOnOutsideClick.Watcher](../native/Sources/DesignKit/AppFrame.swift) | class |
-| DesignKit | [ClosesOnOutsideClick.makeNSView](../native/Sources/DesignKit/AppFrame.swift) | func |
-| DesignKit | [ClosesOnOutsideClick.updateNSView](../native/Sources/DesignKit/AppFrame.swift) | func |
-| DesignKit | [CompactLabelStyle](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [CompactLabelStyle.makeBody](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [ControlMetrics](../native/Sources/DesignKit/SystemsDesign.swift) | enum |
-| DesignKit | [DayButton](../native/Sources/DesignKit/PickerControls.swift) | struct |
-| DesignKit | [DayNavigator](../native/Sources/DesignKit/PickerControls.swift) | struct |
-| DesignKit | [DesignColour](../native/Sources/DesignKit/DesignColour.swift) | enum |
-| DesignKit | [DesignColour.adaptive](../native/Sources/DesignKit/DesignColour.swift) | func |
-| DesignKit | [DesignColour.fixed](../native/Sources/DesignKit/DesignColour.swift) | func |
-| DesignKit | [DesignColour.platform](../native/Sources/DesignKit/DesignColour.swift) | func |
-| DesignKit | [DesignColour.stored](../native/Sources/DesignKit/DesignColour.swift) | func |
-| DesignKit | [DesignMotion](../native/Sources/DesignKit/DesignColour.swift) | enum |
-| DesignKit | [DesignMotion.respecting](../native/Sources/DesignKit/DesignColour.swift) | func |
-| DesignKit | [DesignTokens](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.Colour](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.Duration](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.FontSize](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.Radius](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.Size](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.Space](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DesignTokens.Workspace](../native/Sources/DesignKit/DesignTokens.swift) | enum |
-| DesignKit | [DetailFieldRow](../native/Sources/DesignKit/DetailFields.swift) | struct |
-| DesignKit | [DeviceAvailability](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceCard](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceCards](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceChartPoint](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceChartScale](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [DeviceChartScale.maximum](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceChartScale.value](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceCondition](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceDetail](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceFreshness](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [DeviceFreshness.isStale](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceHeading](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceHistoryChart](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceHistoryChart.prepare](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceHistoryChart.refresh](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceHistoryGrid](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceLiveSample](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceLiveSample.adding](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DevicePressure](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [DeviceQuietInterval](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceSparks](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceSparks.column](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceStorageSample](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceStripRun](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceStripRun.Kind](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [DeviceSummary](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceSummary.needsLook](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [DeviceText.age](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.bytes](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.capacity](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.count](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.gigabytes](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.lastReport](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.moment](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.percent](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.platform](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.temperature](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceText.watts](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceVitals](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [DeviceVitals.condition](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceVitals.needsLook](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DeviceVitals.pressure](../native/Sources/DesignKit/DeviceViews.swift) | func |
-| DesignKit | [DotBars](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [EditorSheet](../native/Sources/DesignKit/EditorSheet.swift) | struct |
-| DesignKit | [EyebrowText](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [FactStrip](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [FactStrip.Fact](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [FactStrip.Status](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [FactStrip.split](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [FeedHeading](../native/Sources/DesignKit/FeedRow.swift) | struct |
-| DesignKit | [FeedMetrics](../native/Sources/DesignKit/FeedRow.swift) | enum |
-| DesignKit | [FeedRow](../native/Sources/DesignKit/FeedRow.swift) | struct |
-| DesignKit | [FeedRowAction](../native/Sources/DesignKit/FeedRow.swift) | struct |
-| DesignKit | [FilterMenu](../native/Sources/DesignKit/PickerControls.swift) | struct |
-| DesignKit | [FlatFeedList](../native/Sources/DesignKit/FlatFeedRow.swift) | struct |
-| DesignKit | [FlatFeedRow](../native/Sources/DesignKit/FlatFeedRow.swift) | struct |
-| DesignKit | [HistoryRangePicker](../native/Sources/DesignKit/PageFeedback.swift) | struct |
-| DesignKit | [HistoryRangePicker.title](../native/Sources/DesignKit/PageFeedback.swift) | func |
-| DesignKit | [HoverLinkText](../native/Sources/DesignKit/HoverLinks.swift) | struct |
-| DesignKit | [KeyboardFocusEffect](../native/Sources/DesignKit/MainWindowChrome.swift) | struct |
-| DesignKit | [KeyboardFocusEffect.body](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
-| DesignKit | [KitSurface](../native/Sources/DesignKit/Primitives.swift) | enum |
-| DesignKit | [KitTheme](../native/Sources/DesignKit/Primitives.swift) | struct |
-| DesignKit | [LevelBar](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [MacOSReading](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [MacOSReading.Battery](../native/Sources/DesignKit/DeviceViews.swift) | struct |
-| DesignKit | [MacOSReading.MemoryPressure](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [MacOSReading.ThermalState](../native/Sources/DesignKit/DeviceViews.swift) | enum |
-| DesignKit | [MainWindowChrome](../native/Sources/DesignKit/MainWindowChrome.swift) | struct |
-| DesignKit | [MainWindowChrome.body](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
-| DesignKit | [MarkdownChecklistButton](../native/Sources/DesignKit/MarkdownEditor.swift) | struct |
-| DesignKit | [MarkdownCommand](../native/Sources/DesignKit/MarkdownEditor.swift) | enum |
-| DesignKit | [MarkdownCommand.send](../native/Sources/DesignKit/MarkdownEditor.swift) | func |
-| DesignKit | [MarkdownEditor](../native/Sources/DesignKit/MarkdownEditor.swift) | struct |
-| DesignKit | [MarkdownEditor.Coordinator](../native/Sources/DesignKit/MarkdownEditor.swift) | class |
-| DesignKit | [MarkdownEditor.dismantleNSView](../native/Sources/DesignKit/MarkdownEditor.swift) | func |
-| DesignKit | [MarkdownEditor.makeCoordinator](../native/Sources/DesignKit/MarkdownEditor.swift) | func |
-| DesignKit | [MarkdownEditor.makeNSView](../native/Sources/DesignKit/MarkdownEditor.swift) | func |
-| DesignKit | [MarkdownEditor.updateNSView](../native/Sources/DesignKit/MarkdownEditor.swift) | func |
-| DesignKit | [MarkdownField](../native/Sources/DesignKit/MarkdownEditor.swift) | struct |
-| DesignKit | [MarkdownFormatMenu](../native/Sources/DesignKit/MarkdownEditor.swift) | struct |
-| DesignKit | [MarkdownPaste](../native/Sources/DesignKit/MarkdownPaste.swift) | enum |
-| DesignKit | [MarkdownPaste.canRead](../native/Sources/DesignKit/MarkdownPasteboard.swift) | func |
-| DesignKit | [MarkdownPaste.fitted](../native/Sources/DesignKit/MarkdownPaste.swift) | func |
-| DesignKit | [MarkdownPaste.markdown](../native/Sources/DesignKit/MarkdownPaste.swift) | func |
-| DesignKit | [MarkdownPaste.markdown](../native/Sources/DesignKit/MarkdownPasteboard.swift) | func |
-| DesignKit | [MarkdownPictures](../native/Sources/DesignKit/MarkdownPictures.swift) | struct |
-| DesignKit | [MarkdownText](../native/Sources/DesignKit/MarkdownText.swift) | enum |
-| DesignKit | [MarkdownText.HiddenMark](../native/Sources/DesignKit/MarkdownLists.swift) | struct |
-| DesignKit | [MarkdownText.LineStyle](../native/Sources/DesignKit/MarkdownText.swift) | enum |
-| DesignKit | [MarkdownText.Span](../native/Sources/DesignKit/MarkdownText.swift) | struct |
-| DesignKit | [MarkdownText.Style](../native/Sources/DesignKit/MarkdownText.swift) | enum |
-| DesignKit | [MarkdownText.TypedRun](../native/Sources/DesignKit/MarkdownLists.swift) | struct |
-| DesignKit | [MarkdownText.caretStop](../native/Sources/DesignKit/MarkdownLists.swift) | func |
-| DesignKit | [MarkdownText.indentList](../native/Sources/DesignKit/MarkdownLists.swift) | func |
-| DesignKit | [MarkdownText.isMention](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.lineStyle](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.link](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.listItem](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.mention](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.mentionQuery](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.nextMarker](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.openRun](../native/Sources/DesignKit/MarkdownLists.swift) | func |
-| DesignKit | [MarkdownText.openRun](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.picture](../native/Sources/DesignKit/MarkdownPictures.swift) | func |
-| DesignKit | [MarkdownText.pictures](../native/Sources/DesignKit/MarkdownPictures.swift) | func |
-| DesignKit | [MarkdownText.plain](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.removeLineMarker](../native/Sources/DesignKit/MarkdownLists.swift) | func |
-| DesignKit | [MarkdownText.renumbered](../native/Sources/DesignKit/MarkdownLists.swift) | func |
-| DesignKit | [MarkdownText.setLineStyle](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.spans](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.tidiedRun](../native/Sources/DesignKit/MarkdownLists.swift) | func |
-| DesignKit | [MarkdownText.toggle](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.toggleCheckbox](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownText.toggleList](../native/Sources/DesignKit/MarkdownText.swift) | func |
-| DesignKit | [MarkdownTextView](../native/Sources/DesignKit/MarkdownEditor.swift) | class |
-| DesignKit | [MarkdownTextView.layoutManager](../native/Sources/DesignKit/MarkdownEditor.swift) | func |
-| DesignKit | [MentionCandidate](../native/Sources/DesignKit/MarkdownMentions.swift) | struct |
-| DesignKit | [MentionCandidate.parse](../native/Sources/DesignKit/MarkdownMentions.swift) | func |
-| DesignKit | [MentionCandidate.url](../native/Sources/DesignKit/MarkdownMentions.swift) | func |
-| DesignKit | [NativeDateText](../native/Sources/DesignKit/PickerControls.swift) | enum |
-| DesignKit | [NativeDateText.weekdayDay](../native/Sources/DesignKit/PickerControls.swift) | func |
-| DesignKit | [NativePalette](../native/Sources/DesignKit/NativePalette.swift) | enum |
-| DesignKit | [PageStatus](../native/Sources/DesignKit/PageFeedback.swift) | struct |
-| DesignKit | [PageStatus.Kind](../native/Sources/DesignKit/PageFeedback.swift) | enum |
-| DesignKit | [PageToolbarEdge](../native/Sources/DesignKit/MainWindowChrome.swift) | struct |
-| DesignKit | [PageToolbarEdge.body](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
-| DesignKit | [PeriodStepper](../native/Sources/DesignKit/PickerControls.swift) | struct |
-| DesignKit | [PlainDateTimeValue](../native/Sources/DesignKit/DateTimeField.swift) | struct |
-| DesignKit | [PlainDateValue](../native/Sources/DesignKit/DetailFields.swift) | struct |
-| DesignKit | [PlainValueMenu](../native/Sources/DesignKit/DetailFields.swift) | struct |
-| DesignKit | [ProportionBar](../native/Sources/DesignKit/ReadingRows.swift) | struct |
-| DesignKit | [QuietButtonStyle](../native/Sources/DesignKit/QuietButtonStyle.swift) | struct |
-| DesignKit | [QuietButtonStyle.Kind](../native/Sources/DesignKit/QuietButtonStyle.swift) | enum |
-| DesignKit | [QuietButtonStyle.makeBody](../native/Sources/DesignKit/QuietButtonStyle.swift) | func |
-| DesignKit | [RecordGroup](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [RecordGroup.byYear](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [RecordList](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [RecordMetrics](../native/Sources/DesignKit/ContentComponents.swift) | enum |
-| DesignKit | [RecordMetrics.textLeading](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [RecordRow](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [Reveal](../native/Sources/DesignKit/Primitives.swift) | struct |
-| DesignKit | [SearchChooser](../native/Sources/DesignKit/SearchChooser.swift) | struct |
-| DesignKit | [SearchChooserStatus](../native/Sources/DesignKit/SearchChooser.swift) | enum |
-| DesignKit | [SettingsAutomationGroup](../native/Sources/DesignKit/SettingsActions.swift) | struct |
-| DesignKit | [SettingsAutomationGroup.Item](../native/Sources/DesignKit/SettingsActions.swift) | struct |
-| DesignKit | [SettingsGroup](../native/Sources/DesignKit/SettingsControls.swift) | struct |
-| DesignKit | [SettingsPage](../native/Sources/DesignKit/SettingsControls.swift) | struct |
-| DesignKit | [SettingsPanelPane](../native/Sources/DesignKit/AppFrame.swift) | protocol |
-| DesignKit | [SettingsPanelSection](../native/Sources/DesignKit/AppFrame.swift) | struct |
-| DesignKit | [SettingsPanelShell](../native/Sources/DesignKit/AppFrame.swift) | struct |
-| DesignKit | [SettingsPanelShell.size](../native/Sources/DesignKit/AppFrame.swift) | func |
-| DesignKit | [SettingsRow](../native/Sources/DesignKit/SettingsControls.swift) | struct |
-| DesignKit | [SettingsRowControls](../native/Sources/DesignKit/SettingsControls.swift) | struct |
-| DesignKit | [SettingsRowText](../native/Sources/DesignKit/SettingsControls.swift) | struct |
-| DesignKit | [SettingsSecretField](../native/Sources/DesignKit/SettingsActions.swift) | struct |
-| DesignKit | [SettingsTabs](../native/Sources/DesignKit/SettingsActions.swift) | struct |
-| DesignKit | [ShareRow](../native/Sources/DesignKit/ReadingRows.swift) | struct |
-| DesignKit | [SidebarFooterRow](../native/Sources/DesignKit/AppFrame.swift) | struct |
-| DesignKit | [SidebarUpdateCard](../native/Sources/DesignKit/SidebarUpdateCard.swift) | struct |
-| DesignKit | [SidebarUpdateCard.State](../native/Sources/DesignKit/SidebarUpdateCard.swift) | enum |
-| DesignKit | [SidebarUpdateCard.installsAfter](../native/Sources/DesignKit/SidebarUpdateCard.swift) | func |
-| DesignKit | [Sparkline](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [StatusLabel](../native/Sources/DesignKit/PageFeedback.swift) | struct |
-| DesignKit | [StatusTone](../native/Sources/DesignKit/PageFeedback.swift) | enum |
-| DesignKit | [SymbolTile](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [SystemsCardGrid](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [SystemsCardGrid.placeSubviews](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [SystemsCardGrid.sizeThatFits](../native/Sources/DesignKit/ContentComponents.swift) | func |
-| DesignKit | [SystemsDesign](../native/Sources/DesignKit/SystemsDesign.swift) | enum |
-| DesignKit | [SystemsDesign.BodyColour](../native/Sources/DesignKit/SystemsDesign.swift) | enum |
-| DesignKit | [SystemsDesign.agentTint](../native/Sources/DesignKit/AgentUsage.swift) | func |
-| DesignKit | [SystemsDesign.nestedRadius](../native/Sources/DesignKit/SystemsDesign.swift) | func |
-| DesignKit | [SystemsDesign.series](../native/Sources/DesignKit/SystemsDesign.swift) | func |
-| DesignKit | [SystemsHairline](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [ToolbarSegments](../native/Sources/DesignKit/PickerControls.swift) | struct |
-| DesignKit | [TranscriptColumn](../native/Sources/DesignKit/WorkspaceLayout.swift) | enum |
-| DesignKit | [TranscriptColumn.widest](../native/Sources/DesignKit/WorkspaceLayout.swift) | func |
-| DesignKit | [TranscriptColumn.width](../native/Sources/DesignKit/WorkspaceLayout.swift) | func |
-| DesignKit | [View.kitSurface](../native/Sources/DesignKit/Primitives.swift) | func |
-| DesignKit | [View.kitTheme](../native/Sources/DesignKit/Primitives.swift) | func |
-| DesignKit | [View.neutralListRow](../native/Sources/DesignKit/ListSelection.swift) | func |
-| DesignKit | [View.neutralProminentActions](../native/Sources/DesignKit/QuietButtonStyle.swift) | func |
-| DesignKit | [View.plainMenuSymbols](../native/Sources/DesignKit/DetailFields.swift) | func |
-| DesignKit | [View.settingsNote](../native/Sources/DesignKit/SettingsControls.swift) | func |
-| DesignKit | [View.systemsCard](../native/Sources/DesignKit/SystemsDesign.swift) | func |
-| DesignKit | [View.systemsPageLayout](../native/Sources/DesignKit/SystemsDesign.swift) | func |
-| DesignKit | [View.toolbarPill](../native/Sources/DesignKit/PickerControls.swift) | func |
-| DesignKit | [View.workspaceDetail](../native/Sources/DesignKit/WorkspaceNavigation.swift) | func |
-| DesignKit | [View.workspaceField](../native/Sources/DesignKit/EditorSheet.swift) | func |
-| DesignKit | [View.workspaceFocusAndScrollRule](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
-| DesignKit | [View.workspaceHeadingMargins](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
-| DesignKit | [View.workspacePanel](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
-| DesignKit | [View.workspacePopover](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
-| DesignKit | [View.workspaceSettings](../native/Sources/DesignKit/WorkspaceSettings.swift) | func |
-| DesignKit | [View.workspaceSheet](../native/Sources/DesignKit/MainWindowChrome.swift) | func |
-| DesignKit | [View.workspaceWindow](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
-| DesignKit | [WarningMark](../native/Sources/DesignKit/ContentComponents.swift) | struct |
-| DesignKit | [WhatsNew](../native/Sources/DesignKit/WhatsNew.swift) | struct |
-| DesignKit | [WhatsNew.Release](../native/Sources/DesignKit/WhatsNew.swift) | struct |
-| DesignKit | [WhatsNew.bundled](../native/Sources/DesignKit/WhatsNew.swift) | func |
-| DesignKit | [WhatsNew.load](../native/Sources/DesignKit/WhatsNew.swift) | func |
-| DesignKit | [WhatsNew.release](../native/Sources/DesignKit/WhatsNew.swift) | func |
-| DesignKit | [WhatsNew.releases](../native/Sources/DesignKit/WhatsNew.swift) | func |
-| DesignKit | [WhatsNewEntry](../native/Sources/DesignKit/WhatsNew.swift) | struct |
-| DesignKit | [WhatsNewView](../native/Sources/DesignKit/AppFrame.swift) | struct |
-| DesignKit | [WorkspaceAppFooter](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct |
-| DesignKit | [WorkspaceBackBar](../native/Sources/DesignKit/WorkspaceNavigation.swift) | struct |
-| DesignKit | [WorkspaceBackButton](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct |
-| DesignKit | [WorkspaceHeading](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct |
-| DesignKit | [WorkspaceHeadingKey](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct |
-| DesignKit | [WorkspaceHeadingKey.reduce](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
-| DesignKit | [WorkspaceInstall](../native/Sources/DesignKit/WorkspaceUpdates.swift) | class |
-| DesignKit | [WorkspaceInstall.cancelForQuit](../native/Sources/DesignKit/WorkspaceUpdates.swift) | func |
-| DesignKit | [WorkspaceInstall.clear](../native/Sources/DesignKit/WorkspaceUpdates.swift) | func |
-| DesignKit | [WorkspaceInstall.respond](../native/Sources/DesignKit/WorkspaceUpdates.swift) | func |
-| DesignKit | [WorkspaceInstall.stage](../native/Sources/DesignKit/WorkspaceUpdates.swift) | func |
-| DesignKit | [WorkspaceMetrics](../native/Sources/DesignKit/WorkspaceFrame.swift) | enum |
-| DesignKit | [WorkspaceMetrics.headingInset](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
-| DesignKit | [WorkspaceMetrics.sidebarTop](../native/Sources/DesignKit/WorkspaceFrame.swift) | func |
-| DesignKit | [WorkspacePageHeading](../native/Sources/DesignKit/WorkspacePageHeading.swift) | struct |
-| DesignKit | [WorkspacePageTitle](../native/Sources/DesignKit/WorkspacePageHeading.swift) | struct |
-| DesignKit | [WorkspacePane](../native/Sources/DesignKit/WorkspaceLayout.swift) | enum |
-| DesignKit | [WorkspacePane.collapseWidth](../native/Sources/DesignKit/WorkspaceLayout.swift) | func |
-| DesignKit | [WorkspacePane.collapses](../native/Sources/DesignKit/WorkspaceLayout.swift) | func |
-| DesignKit | [WorkspaceRow](../native/Sources/DesignKit/AppFrame.swift) | struct |
-| DesignKit | [WorkspaceRows](../native/Sources/DesignKit/WorkspaceRows.swift) | enum |
-| DesignKit | [WorkspaceRows.actions](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.identity](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.moreSymbol](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.note](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.row](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.section](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.switchRow](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.symbolMark](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceRows.working](../native/Sources/DesignKit/WorkspaceRows.swift) | func |
-| DesignKit | [WorkspaceSidebarFrame](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct |
-| DesignKit | [WorkspaceSidebarState](../native/Sources/DesignKit/WorkspaceNavigation.swift) | class |
-| DesignKit | [WorkspaceSidebarState.resize](../native/Sources/DesignKit/WorkspaceNavigation.swift) | func |
-| DesignKit | [WorkspaceSnapshot](../native/Sources/DesignKit/WorkspaceCapture.swift) | enum |
-| DesignKit | [WorkspaceSnapshot.run](../native/Sources/DesignKit/WorkspaceCapture.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | class |
-| DesignKit | [WorkspaceUpdateProgress.begin](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.clear](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.download](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.expect](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.failed](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.found](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.receive](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.releaseNotes](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.upToDate](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateProgress.working](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func |
-| DesignKit | [WorkspaceUpdateRow](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct |
-| DesignKit | [WorkspaceUpdateSettings](../native/Sources/DesignKit/WorkspaceUpdates.swift) | struct |
+| Module | Type or function | Declaration | Platform |
+|---|---|---|---|
+| DesignKit | [AccentSwitchToggleStyle](../native/Sources/DesignKit/QuietButtonStyle.swift) | struct | macOS, iOS |
+| DesignKit | [AccentSwitchToggleStyle.makeBody](../native/Sources/DesignKit/QuietButtonStyle.swift) | func | macOS, iOS |
+| DesignKit | [ActionButton](../native/Sources/DesignKit/FormControls.swift) | struct | macOS, iOS |
+| DesignKit | [AppAppearance](../native/Sources/DesignKit/WhatsNew.swift) | enum | macOS, iOS |
+| DesignKit | [AppAppearance.apply](../native/Sources/DesignKit/AppFrame.swift) | func | macOS |
+| DesignKit | [BarList](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [BarList.Item](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [BaselineRow](../native/Sources/DesignKit/ReadingRows.swift) | struct | macOS, iOS |
+| DesignKit | [Button.nativeDateButtonShape](../native/Sources/DesignKit/PickerControls.swift) | func | macOS, iOS |
+| DesignKit | [CardGridSizing](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [CardSection](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [ChoiceGroup](../native/Sources/DesignKit/Primitives.swift) | struct | macOS, iOS |
+| DesignKit | [ChooserRow](../native/Sources/DesignKit/SearchChooser.swift) | struct | macOS |
+| DesignKit | [ChooserSearchField](../native/Sources/DesignKit/SearchChooser.swift) | struct | macOS |
+| DesignKit | [ChooserSearchField.Coordinator](../native/Sources/DesignKit/SearchChooser.swift) | class | macOS |
+| DesignKit | [ChooserSearchField.makeCoordinator](../native/Sources/DesignKit/SearchChooser.swift) | func | macOS |
+| DesignKit | [ChooserSearchField.makeNSView](../native/Sources/DesignKit/SearchChooser.swift) | func | macOS |
+| DesignKit | [ChooserSearchField.updateNSView](../native/Sources/DesignKit/SearchChooser.swift) | func | macOS |
+| DesignKit | [ChooserStyle](../native/Sources/DesignKit/SearchChooser.swift) | enum | macOS |
+| DesignKit | [ChooserValueLabel](../native/Sources/DesignKit/SearchChooser.swift) | struct | macOS |
+| DesignKit | [CircleCheckboxStyle](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [CircleCheckboxStyle.makeBody](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [ClockTime](../native/Sources/DesignKit/DateTimeField.swift) | enum | macOS, iOS |
+| DesignKit | [ClockTime.applying](../native/Sources/DesignKit/DateTimeField.swift) | func | macOS, iOS |
+| DesignKit | [ClockTime.parse](../native/Sources/DesignKit/DateTimeField.swift) | func | macOS, iOS |
+| DesignKit | [ClosesOnOutsideClick](../native/Sources/DesignKit/AppFrame.swift) | struct | macOS |
+| DesignKit | [ClosesOnOutsideClick.Watcher](../native/Sources/DesignKit/AppFrame.swift) | class | macOS |
+| DesignKit | [ClosesOnOutsideClick.makeNSView](../native/Sources/DesignKit/AppFrame.swift) | func | macOS |
+| DesignKit | [ClosesOnOutsideClick.updateNSView](../native/Sources/DesignKit/AppFrame.swift) | func | macOS |
+| DesignKit | [CompactLabelStyle](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [CompactLabelStyle.makeBody](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [ControlMetrics](../native/Sources/DesignKit/SystemsDesign.swift) | enum | macOS, iOS |
+| DesignKit | [DayButton](../native/Sources/DesignKit/PickerControls.swift) | struct | macOS |
+| DesignKit | [DayNavigator](../native/Sources/DesignKit/PickerControls.swift) | struct | macOS |
+| DesignKit | [DesignColour](../native/Sources/DesignKit/DesignColour.swift) | enum | macOS, iOS |
+| DesignKit | [DesignColour.adaptive](../native/Sources/DesignKit/DesignColour.swift) | func | macOS, iOS |
+| DesignKit | [DesignColour.fixed](../native/Sources/DesignKit/DesignColour.swift) | func | macOS, iOS |
+| DesignKit | [DesignColour.platform](../native/Sources/DesignKit/DesignColour.swift) | func | macOS |
+| DesignKit | [DesignColour.platform](../native/Sources/DesignKit/DesignColour.swift) | func | iOS |
+| DesignKit | [DesignColour.stored](../native/Sources/DesignKit/DesignColour.swift) | func | macOS, iOS |
+| DesignKit | [DesignMotion](../native/Sources/DesignKit/DesignColour.swift) | enum | macOS, iOS |
+| DesignKit | [DesignMotion.respecting](../native/Sources/DesignKit/DesignColour.swift) | func | macOS, iOS |
+| DesignKit | [DesignTokens](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.Colour](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.Duration](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.FontSize](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.Radius](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.Size](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.Space](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DesignTokens.Workspace](../native/Sources/DesignKit/DesignTokens.swift) | enum | macOS, iOS |
+| DesignKit | [DetailFieldRow](../native/Sources/DesignKit/DetailFields.swift) | struct | macOS |
+| DesignKit | [DotBars](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [EditorSheet](../native/Sources/DesignKit/EditorSheet.swift) | struct | macOS |
+| DesignKit | [EyebrowText](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [FactStrip](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [FactStrip.Fact](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [FactStrip.Status](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [FactStrip.split](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [FeedHeading](../native/Sources/DesignKit/FeedRow.swift) | struct | macOS, iOS |
+| DesignKit | [FeedMetrics](../native/Sources/DesignKit/FeedRow.swift) | enum | macOS, iOS |
+| DesignKit | [FeedRow](../native/Sources/DesignKit/FeedRow.swift) | struct | macOS, iOS |
+| DesignKit | [FeedRowAction](../native/Sources/DesignKit/FeedRow.swift) | struct | macOS, iOS |
+| DesignKit | [FieldGroup](../native/Sources/DesignKit/FormControls.swift) | struct | macOS, iOS |
+| DesignKit | [FilterMenu](../native/Sources/DesignKit/PickerControls.swift) | struct | macOS |
+| DesignKit | [FlatFeedList](../native/Sources/DesignKit/FlatFeedRow.swift) | struct | macOS |
+| DesignKit | [FlatFeedRow](../native/Sources/DesignKit/FlatFeedRow.swift) | struct | macOS |
+| DesignKit | [HistoryRangePicker](../native/Sources/DesignKit/PageFeedback.swift) | struct | macOS, iOS |
+| DesignKit | [HistoryRangePicker.title](../native/Sources/DesignKit/PageFeedback.swift) | func | macOS, iOS |
+| DesignKit | [HoverLinkText](../native/Sources/DesignKit/HoverLinks.swift) | struct | macOS |
+| DesignKit | [InspectorSizing](../native/Sources/DesignKit/WorkspaceLayout.swift) | struct | macOS, iOS |
+| DesignKit | [InspectorSizing.shouldDismiss](../native/Sources/DesignKit/WorkspaceLayout.swift) | func | macOS, iOS |
+| DesignKit | [InspectorSizing.width](../native/Sources/DesignKit/WorkspaceLayout.swift) | func | macOS, iOS |
+| DesignKit | [KeyboardFocusEffect](../native/Sources/DesignKit/MainWindowChrome.swift) | struct | macOS |
+| DesignKit | [KeyboardFocusEffect.body](../native/Sources/DesignKit/MainWindowChrome.swift) | func | macOS |
+| DesignKit | [KitSurface](../native/Sources/DesignKit/Primitives.swift) | enum | macOS, iOS |
+| DesignKit | [KitTheme](../native/Sources/DesignKit/KitTheme.swift) | struct | macOS, iOS |
+| DesignKit | [KitTheme.Colors](../native/Sources/DesignKit/KitTheme.swift) | struct | macOS, iOS |
+| DesignKit | [KitTheme.Metrics](../native/Sources/DesignKit/KitTheme.swift) | struct | macOS, iOS |
+| DesignKit | [KitTheme.Typography](../native/Sources/DesignKit/KitTheme.swift) | struct | macOS, iOS |
+| DesignKit | [LevelBar](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [MainWindowChrome](../native/Sources/DesignKit/MainWindowChrome.swift) | struct | macOS |
+| DesignKit | [MainWindowChrome.body](../native/Sources/DesignKit/MainWindowChrome.swift) | func | macOS |
+| DesignKit | [MarkdownChecklistButton](../native/Sources/DesignKit/MarkdownEditor.swift) | struct | macOS |
+| DesignKit | [MarkdownCommand](../native/Sources/DesignKit/MarkdownEditor.swift) | enum | macOS |
+| DesignKit | [MarkdownCommand.send](../native/Sources/DesignKit/MarkdownEditor.swift) | func | macOS |
+| DesignKit | [MarkdownEditor](../native/Sources/DesignKit/MarkdownEditor.swift) | struct | macOS |
+| DesignKit | [MarkdownEditor.Coordinator](../native/Sources/DesignKit/MarkdownEditor.swift) | class | macOS |
+| DesignKit | [MarkdownEditor.dismantleNSView](../native/Sources/DesignKit/MarkdownEditor.swift) | func | macOS |
+| DesignKit | [MarkdownEditor.makeCoordinator](../native/Sources/DesignKit/MarkdownEditor.swift) | func | macOS |
+| DesignKit | [MarkdownEditor.makeNSView](../native/Sources/DesignKit/MarkdownEditor.swift) | func | macOS |
+| DesignKit | [MarkdownEditor.updateNSView](../native/Sources/DesignKit/MarkdownEditor.swift) | func | macOS |
+| DesignKit | [MarkdownField](../native/Sources/DesignKit/MarkdownEditor.swift) | struct | macOS |
+| DesignKit | [MarkdownFormatMenu](../native/Sources/DesignKit/MarkdownEditor.swift) | struct | macOS |
+| DesignKit | [MarkdownPaste](../native/Sources/DesignKit/MarkdownPaste.swift) | enum | macOS, iOS |
+| DesignKit | [MarkdownPaste.canRead](../native/Sources/DesignKit/MarkdownPasteboard.swift) | func | macOS |
+| DesignKit | [MarkdownPaste.fitted](../native/Sources/DesignKit/MarkdownPaste.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownPaste.markdown](../native/Sources/DesignKit/MarkdownPaste.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownPaste.markdown](../native/Sources/DesignKit/MarkdownPasteboard.swift) | func | macOS |
+| DesignKit | [MarkdownPictures](../native/Sources/DesignKit/MarkdownPictures.swift) | struct | macOS |
+| DesignKit | [MarkdownText](../native/Sources/DesignKit/MarkdownText.swift) | enum | macOS, iOS |
+| DesignKit | [MarkdownText.HiddenMark](../native/Sources/DesignKit/MarkdownLists.swift) | struct | macOS, iOS |
+| DesignKit | [MarkdownText.LineStyle](../native/Sources/DesignKit/MarkdownText.swift) | enum | macOS, iOS |
+| DesignKit | [MarkdownText.Span](../native/Sources/DesignKit/MarkdownText.swift) | struct | macOS, iOS |
+| DesignKit | [MarkdownText.Style](../native/Sources/DesignKit/MarkdownText.swift) | enum | macOS, iOS |
+| DesignKit | [MarkdownText.TypedRun](../native/Sources/DesignKit/MarkdownLists.swift) | struct | macOS, iOS |
+| DesignKit | [MarkdownText.caretStop](../native/Sources/DesignKit/MarkdownLists.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.indentList](../native/Sources/DesignKit/MarkdownLists.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.isMention](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.lineStyle](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.link](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.listItem](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.mention](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.mentionQuery](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.nextMarker](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.openRun](../native/Sources/DesignKit/MarkdownLists.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.openRun](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.picture](../native/Sources/DesignKit/MarkdownPictures.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.pictures](../native/Sources/DesignKit/MarkdownPictures.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.plain](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.removeLineMarker](../native/Sources/DesignKit/MarkdownLists.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.renumbered](../native/Sources/DesignKit/MarkdownLists.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.setLineStyle](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.spans](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.tidiedRun](../native/Sources/DesignKit/MarkdownLists.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.toggle](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.toggleCheckbox](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownText.toggleList](../native/Sources/DesignKit/MarkdownText.swift) | func | macOS, iOS |
+| DesignKit | [MarkdownTextView](../native/Sources/DesignKit/MarkdownEditor.swift) | class | macOS |
+| DesignKit | [MarkdownTextView.layoutManager](../native/Sources/DesignKit/MarkdownEditor.swift) | func | macOS |
+| DesignKit | [MentionCandidate](../native/Sources/DesignKit/MarkdownMentions.swift) | struct | macOS |
+| DesignKit | [MentionCandidate.parse](../native/Sources/DesignKit/MarkdownMentions.swift) | func | macOS |
+| DesignKit | [MentionCandidate.url](../native/Sources/DesignKit/MarkdownMentions.swift) | func | macOS |
+| DesignKit | [MetricCard](../native/Sources/DesignKit/MetricCard.swift) | struct | macOS, iOS |
+| DesignKit | [MetricGrid](../native/Sources/DesignKit/MetricGrid.swift) | struct | macOS, iOS |
+| DesignKit | [MetricGrid.placeSubviews](../native/Sources/DesignKit/MetricGrid.swift) | func | macOS, iOS |
+| DesignKit | [MetricGrid.sizeThatFits](../native/Sources/DesignKit/MetricGrid.swift) | func | macOS, iOS |
+| DesignKit | [MetricGroup](../native/Sources/DesignKit/MetricCard.swift) | struct | macOS, iOS |
+| DesignKit | [MetricReading](../native/Sources/DesignKit/MetricCard.swift) | struct | macOS, iOS |
+| DesignKit | [MetricRow](../native/Sources/DesignKit/MetricCard.swift) | struct | macOS, iOS |
+| DesignKit | [MultiChoiceGroup](../native/Sources/DesignKit/Primitives.swift) | struct | macOS, iOS |
+| DesignKit | [NativeDateText](../native/Sources/DesignKit/PickerControls.swift) | enum | macOS |
+| DesignKit | [NativeDateText.weekdayDay](../native/Sources/DesignKit/PickerControls.swift) | func | macOS |
+| DesignKit | [NativePalette](../native/Sources/DesignKit/NativePalette.swift) | enum | macOS, iOS |
+| DesignKit | [PageStatus](../native/Sources/DesignKit/PageFeedback.swift) | struct | macOS |
+| DesignKit | [PageStatus.Kind](../native/Sources/DesignKit/PageFeedback.swift) | enum | macOS |
+| DesignKit | [PageToolbarEdge](../native/Sources/DesignKit/MainWindowChrome.swift) | struct | macOS |
+| DesignKit | [PageToolbarEdge.body](../native/Sources/DesignKit/MainWindowChrome.swift) | func | macOS |
+| DesignKit | [PeriodStepper](../native/Sources/DesignKit/PickerControls.swift) | struct | macOS |
+| DesignKit | [PlainDateTimeValue](../native/Sources/DesignKit/DateTimeField.swift) | struct | macOS |
+| DesignKit | [PlainDateValue](../native/Sources/DesignKit/DetailFields.swift) | struct | macOS |
+| DesignKit | [PlainValueMenu](../native/Sources/DesignKit/DetailFields.swift) | struct | macOS |
+| DesignKit | [ProportionBar](../native/Sources/DesignKit/ReadingRows.swift) | struct | macOS, iOS |
+| DesignKit | [QuietButtonStyle](../native/Sources/DesignKit/QuietButtonStyle.swift) | struct | macOS |
+| DesignKit | [QuietButtonStyle.Kind](../native/Sources/DesignKit/QuietButtonStyle.swift) | enum | macOS |
+| DesignKit | [QuietButtonStyle.makeBody](../native/Sources/DesignKit/QuietButtonStyle.swift) | func | macOS |
+| DesignKit | [RecordGroup](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [RecordGroup.byYear](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [RecordList](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [RecordMetrics](../native/Sources/DesignKit/ContentComponents.swift) | enum | macOS, iOS |
+| DesignKit | [RecordMetrics.textLeading](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [RecordRow](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [Reveal](../native/Sources/DesignKit/Primitives.swift) | struct | macOS, iOS |
+| DesignKit | [SearchChooser](../native/Sources/DesignKit/SearchChooser.swift) | struct | macOS |
+| DesignKit | [SearchChooserStatus](../native/Sources/DesignKit/SearchChooser.swift) | enum | macOS |
+| DesignKit | [SettingsAutomationGroup](../native/Sources/DesignKit/SettingsActions.swift) | struct | macOS |
+| DesignKit | [SettingsAutomationGroup.Item](../native/Sources/DesignKit/SettingsActions.swift) | struct | macOS |
+| DesignKit | [SettingsGroup](../native/Sources/DesignKit/SettingsControls.swift) | struct | macOS |
+| DesignKit | [SettingsPage](../native/Sources/DesignKit/SettingsControls.swift) | struct | macOS |
+| DesignKit | [SettingsPanelPane](../native/Sources/DesignKit/AppFrame.swift) | protocol | macOS |
+| DesignKit | [SettingsPanelSection](../native/Sources/DesignKit/AppFrame.swift) | struct | macOS |
+| DesignKit | [SettingsPanelShell](../native/Sources/DesignKit/AppFrame.swift) | struct | macOS |
+| DesignKit | [SettingsPanelShell.size](../native/Sources/DesignKit/AppFrame.swift) | func | macOS |
+| DesignKit | [SettingsRow](../native/Sources/DesignKit/SettingsControls.swift) | struct | macOS |
+| DesignKit | [SettingsRowControls](../native/Sources/DesignKit/SettingsControls.swift) | struct | macOS |
+| DesignKit | [SettingsRowText](../native/Sources/DesignKit/SettingsControls.swift) | struct | macOS |
+| DesignKit | [SettingsSecretField](../native/Sources/DesignKit/SettingsActions.swift) | struct | macOS |
+| DesignKit | [SettingsTabs](../native/Sources/DesignKit/SettingsActions.swift) | struct | macOS |
+| DesignKit | [SettingsValue](../native/Sources/DesignKit/SettingsControls.swift) | struct | macOS |
+| DesignKit | [ShareRow](../native/Sources/DesignKit/ReadingRows.swift) | struct | macOS, iOS |
+| DesignKit | [SidebarFooterRow](../native/Sources/DesignKit/AppFrame.swift) | struct | macOS |
+| DesignKit | [SidebarUpdateCard](../native/Sources/DesignKit/SidebarUpdateCard.swift) | struct | macOS |
+| DesignKit | [SidebarUpdateCard.State](../native/Sources/DesignKit/SidebarUpdateCard.swift) | enum | macOS |
+| DesignKit | [SidebarUpdateCard.installsAfter](../native/Sources/DesignKit/SidebarUpdateCard.swift) | func | macOS |
+| DesignKit | [Sparkline](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [StatusLabel](../native/Sources/DesignKit/PageFeedback.swift) | struct | macOS, iOS |
+| DesignKit | [StatusTone](../native/Sources/DesignKit/PageFeedback.swift) | enum | macOS, iOS |
+| DesignKit | [StatusTone.color](../native/Sources/DesignKit/PageFeedback.swift) | func | macOS, iOS |
+| DesignKit | [SymbolTile](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [SystemsCardGrid](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [SystemsCardGrid.placeSubviews](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [SystemsCardGrid.sizeThatFits](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |
+| DesignKit | [SystemsDesign](../native/Sources/DesignKit/SystemsDesign.swift) | enum | macOS, iOS |
+| DesignKit | [SystemsDesign.nestedRadius](../native/Sources/DesignKit/SystemsDesign.swift) | func | macOS, iOS |
+| DesignKit | [SystemsDesign.series](../native/Sources/DesignKit/SystemsDesign.swift) | func | macOS, iOS |
+| DesignKit | [SystemsHairline](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [ToolbarSegments](../native/Sources/DesignKit/PickerControls.swift) | struct | macOS |
+| DesignKit | [View.kitSurface](../native/Sources/DesignKit/Primitives.swift) | func | macOS, iOS |
+| DesignKit | [View.kitTheme](../native/Sources/DesignKit/KitTheme.swift) | func | macOS, iOS |
+| DesignKit | [View.kitThemeOverride](../native/Sources/DesignKit/KitTheme.swift) | func | macOS, iOS |
+| DesignKit | [View.neutralListRow](../native/Sources/DesignKit/ListSelection.swift) | func | macOS |
+| DesignKit | [View.neutralProminentActions](../native/Sources/DesignKit/QuietButtonStyle.swift) | func | macOS |
+| DesignKit | [View.plainMenuSymbols](../native/Sources/DesignKit/DetailFields.swift) | func | macOS |
+| DesignKit | [View.settingsNote](../native/Sources/DesignKit/SettingsControls.swift) | func | macOS |
+| DesignKit | [View.systemsCard](../native/Sources/DesignKit/SystemsDesign.swift) | func | macOS, iOS |
+| DesignKit | [View.systemsPageLayout](../native/Sources/DesignKit/SystemsDesign.swift) | func | macOS, iOS |
+| DesignKit | [View.toolbarPill](../native/Sources/DesignKit/PickerControls.swift) | func | macOS |
+| DesignKit | [View.workspaceAppearance](../native/Sources/DesignKit/AppFrame.swift) | func | macOS |
+| DesignKit | [View.workspaceDetail](../native/Sources/DesignKit/WorkspaceNavigation.swift) | func | macOS |
+| DesignKit | [View.workspaceField](../native/Sources/DesignKit/EditorSheet.swift) | func | macOS |
+| DesignKit | [View.workspaceFocusAndScrollRule](../native/Sources/DesignKit/MainWindowChrome.swift) | func | macOS |
+| DesignKit | [View.workspaceHeadingMargins](../native/Sources/DesignKit/WorkspaceFrame.swift) | func | macOS |
+| DesignKit | [View.workspacePanel](../native/Sources/DesignKit/WorkspaceFrame.swift) | func | macOS |
+| DesignKit | [View.workspacePopover](../native/Sources/DesignKit/MainWindowChrome.swift) | func | macOS |
+| DesignKit | [View.workspaceSettings](../native/Sources/DesignKit/WorkspaceSettings.swift) | func | macOS |
+| DesignKit | [View.workspaceSheet](../native/Sources/DesignKit/MainWindowChrome.swift) | func | macOS |
+| DesignKit | [View.workspaceWindow](../native/Sources/DesignKit/WorkspaceFrame.swift) | func | macOS |
+| DesignKit | [WarningMark](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
+| DesignKit | [WhatsNew](../native/Sources/DesignKit/WhatsNew.swift) | struct | macOS, iOS |
+| DesignKit | [WhatsNew.Release](../native/Sources/DesignKit/WhatsNew.swift) | struct | macOS, iOS |
+| DesignKit | [WhatsNew.bundled](../native/Sources/DesignKit/WhatsNew.swift) | func | macOS, iOS |
+| DesignKit | [WhatsNew.load](../native/Sources/DesignKit/WhatsNew.swift) | func | macOS, iOS |
+| DesignKit | [WhatsNew.release](../native/Sources/DesignKit/WhatsNew.swift) | func | macOS, iOS |
+| DesignKit | [WhatsNew.releases](../native/Sources/DesignKit/WhatsNew.swift) | func | macOS, iOS |
+| DesignKit | [WhatsNewEntry](../native/Sources/DesignKit/WhatsNew.swift) | struct | macOS, iOS |
+| DesignKit | [WhatsNewView](../native/Sources/DesignKit/AppFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceAppFooter](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceBackBar](../native/Sources/DesignKit/WorkspaceNavigation.swift) | struct | macOS |
+| DesignKit | [WorkspaceBackButton](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceHeading](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceHeadingKey](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceHeadingKey.reduce](../native/Sources/DesignKit/WorkspaceFrame.swift) | func | macOS |
+| DesignKit | [WorkspaceMetrics](../native/Sources/DesignKit/WorkspaceFrame.swift) | enum | macOS |
+| DesignKit | [WorkspaceMetrics.headingInset](../native/Sources/DesignKit/WorkspaceFrame.swift) | func | macOS |
+| DesignKit | [WorkspaceMetrics.sidebarTop](../native/Sources/DesignKit/WorkspaceFrame.swift) | func | macOS |
+| DesignKit | [WorkspacePageHeading](../native/Sources/DesignKit/WorkspacePageHeading.swift) | struct | macOS |
+| DesignKit | [WorkspacePageTitle](../native/Sources/DesignKit/WorkspacePageHeading.swift) | struct | macOS |
+| DesignKit | [WorkspacePane](../native/Sources/DesignKit/WorkspaceLayout.swift) | enum | macOS, iOS |
+| DesignKit | [WorkspacePane.collapses](../native/Sources/DesignKit/WorkspaceLayout.swift) | func | macOS, iOS |
+| DesignKit | [WorkspaceRow](../native/Sources/DesignKit/AppFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceRows](../native/Sources/DesignKit/WorkspaceRows.swift) | enum | macOS |
+| DesignKit | [WorkspaceRows.actions](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.identity](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.moreSymbol](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.note](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.row](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.section](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.switchRow](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.symbolMark](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceRows.working](../native/Sources/DesignKit/WorkspaceRows.swift) | func | macOS |
+| DesignKit | [WorkspaceSidebarFrame](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceSidebarState](../native/Sources/DesignKit/WorkspaceNavigation.swift) | class | macOS |
+| DesignKit | [WorkspaceSidebarState.resize](../native/Sources/DesignKit/WorkspaceNavigation.swift) | func | macOS |
+| DesignKit | [WorkspaceSnapshot](../native/Sources/DesignKit/WorkspaceCapture.swift) | enum | macOS (debug) |
+| DesignKit | [WorkspaceSnapshot.run](../native/Sources/DesignKit/WorkspaceCapture.swift) | func | macOS (debug) |
+| DesignKit | [WorkspaceUpdateProgress](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | class | macOS |
+| DesignKit | [WorkspaceUpdateProgress.begin](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.clear](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.download](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.expect](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.failed](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.found](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.receive](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.releaseNotes](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.upToDate](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateProgress.working](../native/Sources/DesignKit/WorkspaceUpdateProgress.swift) | func | macOS |
+| DesignKit | [WorkspaceUpdateRow](../native/Sources/DesignKit/WorkspaceFrame.swift) | struct | macOS |
+| DesignKit | [WorkspaceUpdateSettings](../native/Sources/DesignKit/WorkspaceUpdates.swift) | struct | macOS |
+| DesignKit | [WorkspaceUpdateSettings.Recovery](../native/Sources/DesignKit/WorkspaceUpdates.swift) | struct | macOS |

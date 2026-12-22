@@ -14,4 +14,4 @@ Set `DesignKitMentionScheme` in your app’s Info.plist to use an existing URL s
 
 Workspace captures require both the preview argument and a `WORKSPACE_VISUAL_RUN` directory. Set `DesignKitPreviewArgument` to the host’s fixture launch argument. The default is `-design-kit-preview`.
 
-Standard, Slate, Sage and Amber are sample palettes. Pass a custom `KitTheme` to `.kitTheme(_:)` to set a local accent, inset and radius.
+The [component guide](components.md) covers presentation roles, host data and platform availability. The [migration guide](migration.md) describes the changes since 0.2.0.

@@ -6,18 +6,19 @@ Swift 6 · macOS 14+ · iOS 17+ · [MIT](LICENSE)
 
 [Mac preview](docs/preview.md) · [Browse Swift API](docs/catalog.md) · [JSON catalog](docs/catalog.json) · [Agent guide](llms.txt) · [Contribute](CONTRIBUTING.md)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">
-  <img alt="Native Mac preview comparing the same SwiftUI controls across four themes" src="docs/images/playground-light.png">
-</picture>
-
 ## Find a component
+
+[Component guide](docs/components.md) · [Migration from 0.2.0](docs/migration.md)
+
+Version 1.0 adds local themes and moves storage, update decisions and interpretation of readings into your app. Read the migration guide before upgrading from 0.2.0.
 
 | I need to | Start here |
 |---|---|
+| Show field errors or a pending action | [FieldGroup and ActionButton](native/Sources/DesignKit/FormControls.swift) |
+| Compare readings or progress | [MetricGrid and MetricCard](rules/primitives/metrics.md) |
 | Organize preferences | [SettingsPage and SettingsGroup](native/Sources/DesignKit/SettingsControls.swift) |
 | Search a long menu | [SearchChooser](native/Sources/DesignKit/SearchChooser.swift) |
-| Style a choice or disclosure | [ChoiceGroup, Reveal and KitSurface](native/Sources/DesignKit/Primitives.swift) |
+| Style a choice or disclosure | [ChoiceGroup, MultiChoiceGroup, Reveal and KitSurface](native/Sources/DesignKit/Primitives.swift) |
 | Lay out a Mac sidebar and detail page | [App frame](rules/primitives/app-frame.md) |
 | Select and edit records | [Record lists](rules/primitives/record-list.md) |
 | Handle rich text, links and paste | [Formatted text](rules/primitives/formatted-text.md) |
@@ -30,7 +31,7 @@ In Xcode, choose **File → Add Package Dependencies** and paste `https://github
 For a Swift package, add this dependency to `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/babkin-dev/design-kit.git", exact: "0.2.0")
+.package(url: "https://github.com/babkin-dev/design-kit.git", exact: "1.0.0")
 ```
 
 Add `.product(name: "DesignKit", package: "design-kit")` to your target’s dependencies.

@@ -3,9 +3,11 @@
 > A SwiftUI component library for macOS and iOS. Build a settings panel, a record list or a searchable menu from native controls. Keep keyboard behavior and accessibility when you change their appearance.
 
 Swift 6. macOS 14+, iOS 17+. MIT. SwiftPM URL https://github.com/babkin-dev/design-kit.git
-Start with `import DesignKit`. Check platform guards in source. Each catalog entry has a module, type name, declaration kind and repository-relative source path.
+Start with `import DesignKit`. Check platform guards in source. Each catalog entry has a module, type name, declaration kind, supported platforms and repository-relative source path. Some declarations require a debug build. The catalog describes the current checkout. Check the tag before suggesting an API.
 
 ## Reference
+- [Choose a component](https://raw.githubusercontent.com/babkin-dev/design-kit/main/docs/components.md)
+- [Migration](https://raw.githubusercontent.com/babkin-dev/design-kit/main/docs/migration.md)
 - [Native Mac preview](https://raw.githubusercontent.com/babkin-dev/design-kit/main/docs/preview.md)
 - [Start here](https://raw.githubusercontent.com/babkin-dev/design-kit/main/README.md)
 - [Machine-readable Swift API](https://raw.githubusercontent.com/babkin-dev/design-kit/main/docs/catalog.json)

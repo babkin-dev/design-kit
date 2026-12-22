@@ -2,6 +2,17 @@
 import AppKit
 import SwiftUI
 
+extension EnvironmentValues {
+    @Entry var kitAppearance: Binding<AppAppearance>? = nil
+}
+
+public extension View {
+    /// Supply a binding to route appearance changes to the host's own settings store.
+    func workspaceAppearance(_ preference: Binding<AppAppearance>) -> some View {
+        environment(\.kitAppearance, preference)
+    }
+}
+
 public extension AppAppearance {
     /// `nil` hands the choice back to the system, so System follows it live.
     @MainActor func apply() {
@@ -16,6 +27,7 @@ public extension AppAppearance {
 /// A page, group or folder in a sidebar, and a pane in Settings: 8 pt in from the column's
 /// edges, one hover and one selected fill. Symbols share one 20 pt column so titles align.
 public struct WorkspaceRow: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     let symbol: String
     let color: Color?
@@ -37,28 +49,28 @@ public struct WorkspaceRow: View {
 
     public var body: some View {
         Button(action: action) {
-            HStack(spacing: DesignTokens.Space.row) {
+            HStack(spacing: theme.metrics.rowGap) {
                 Image(systemName: symbol)
                     .font(.system(size: compact ? DesignTokens.FontSize.caption : DesignTokens.FontSize.body, weight: .medium))
-                    .foregroundStyle(color ?? (selected ? Color.primary : Color.secondary))
+                    .foregroundStyle(color ?? (selected ? theme.colors.primary ?? Color.primary : theme.colors.secondary ?? Color.secondary))
                     .frame(width: DesignTokens.Workspace.symbolWidth)
                 Text(title).fontWeight(selected || disclosure != nil ? .medium : .regular).lineLimit(1)
                 Spacer(minLength: DesignTokens.Space.tight)
-                if let count { Text(count, format: .number).font(SystemsDesign.captionFont).monospacedDigit().foregroundStyle(.secondary) }
+                if let count { Text(count, format: .number).font(theme.type.captionFont).monospacedDigit().foregroundStyle(theme.secondaryStyle) }
                 if let disclosure {
                     Image(systemName: "chevron.right").font(.system(size: DesignTokens.FontSize.eyebrow, weight: .semibold)).foregroundStyle(.tertiary)
                         .rotationEffect(.degrees(disclosure ? 90 : 0))
                 }
             }
-            .font(SystemsDesign.bodyFont)
-            .padding(.horizontal, DesignTokens.Space.row)
-            .frame(height: compact ? DesignTokens.Workspace.compactRowHeight : DesignTokens.Workspace.rowHeight)
-            .background(selected ? SystemsDesign.selectedFill : hovered ? SystemsDesign.hoverFill : .clear, in: .rect(cornerRadius: SystemsDesign.controlRadius))
+            .font(theme.type.bodyFont)
+            .padding(.horizontal, theme.metrics.rowGap)
+            .frame(height: compact ? theme.metrics.compactRowHeight : theme.metrics.rowHeight)
+            .background(selected ? theme.colors.selectedFill : hovered ? theme.colors.hoverFill : .clear, in: .rect(cornerRadius: theme.metrics.controlRadius))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .onHover { hovered = $0 }
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.quick), value: disclosure)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.quick), value: disclosure)
         .contextMenu { if let menu { menu() } }
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityLabel(title)
@@ -71,11 +83,12 @@ public struct WorkspaceRow: View {
 /// What's New and the appearance switch (System, Light, Dark) as icons beside it. The
 /// whole row greys on hover.
 public struct SidebarFooterRow<Label: View>: View {
+    @Environment(\.kitTheme) private var theme
     let help: String
     let open: () -> Void
     let whatsNew: () -> Void
     @ViewBuilder let label: Label
-    @AppStorage(AppAppearance.key) private var stored = AppAppearance.system.rawValue
+    @Environment(\.kitAppearance) private var preference
     @State private var hovered = false
 
     public init(help: String, open: @escaping () -> Void, whatsNew: @escaping () -> Void, @ViewBuilder label: () -> Label) {
@@ -83,7 +96,6 @@ public struct SidebarFooterRow<Label: View>: View {
     }
 
     public var body: some View {
-        let current = AppAppearance(rawValue: stored) ?? .system
         HStack(spacing: DesignTokens.Space.tight) {
             Button(action: open) {
                 label.frame(maxHeight: .infinity).contentShape(Rectangle())
@@ -98,16 +110,18 @@ public struct SidebarFooterRow<Label: View>: View {
                 .buttonStyle(.plain).accessibilityHidden(true)
             FeedRowAction("What’s New", symbol: "sparkles", action: whatsNew)
                 .accessibilityIdentifier("workspace.whatsNew")
-            FeedRowAction("Appearance: \(current.title). Click for \(current.next.title).", symbol: current.symbol) {
-                stored = current.next.rawValue
-                current.next.apply()
+            if let preference {
+                let current = preference.wrappedValue
+                FeedRowAction("Appearance: \(current.title). Click for \(current.next.title).", symbol: current.symbol) {
+                    preference.wrappedValue = current.next
+                }
+                .accessibilityIdentifier("workspace.appearance")
             }
-            .accessibilityIdentifier("workspace.appearance")
         }
-        .padding(.leading, DesignTokens.Space.row)
+        .padding(.leading, theme.metrics.rowGap)
         .padding(.trailing, DesignTokens.Space.tight)
         .frame(height: DesignTokens.Workspace.footerHeight)
-        .background(hovered ? SystemsDesign.hoverFill : .clear, in: .rect(cornerRadius: SystemsDesign.controlRadius))
+        .background(hovered ? theme.colors.hoverFill : .clear, in: .rect(cornerRadius: theme.metrics.controlRadius))
         .onHover { hovered = $0 }
     }
 }
@@ -136,6 +150,7 @@ extension SettingsPanelSection: Sendable where Pane: Sendable {}
 /// them), the chosen pane beside them. The X, Esc or a click on the window beside it closes
 /// it. Present it as a sheet; it is sized to the window it sits on.
 public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: View>: View {
+    @Environment(\.kitTheme) private var theme
     @Environment(\.embeddedSettings) private var embedded
     let sections: [SettingsPanelSection<Pane>]
     @Binding var selection: Pane
@@ -162,7 +177,7 @@ public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: V
         let size = Self.size(in: available)
         VStack(spacing: 0) {
             HStack {
-                Text("Settings").font(SystemsDesign.titleFont).accessibilityAddTraits(.isHeader)
+                Text("Settings").font(theme.type.titleFont).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button(action: close) { Label("Close", systemImage: "xmark") }
                     .labelStyle(.iconOnly).buttonStyle(.quiet)
@@ -176,7 +191,7 @@ public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: V
                         lead
                         ForEach(sections) { section in
                             if let title = section.title {
-                                Text(title).font(SystemsDesign.captionFont.weight(.medium)).foregroundStyle(.secondary)
+                                Text(title).font(theme.type.captionFont.weight(.medium)).foregroundStyle(theme.secondaryStyle)
                                     .accessibilityAddTraits(.isHeader)
                                     .padding(.leading, 8).padding(.top, 8).padding(.bottom, 2)
                             }
@@ -190,14 +205,14 @@ public struct SettingsPanelShell<Pane: SettingsPanelPane, Lead: View, Content: V
                 }
                 .scrollIndicators(.never)
                 .frame(width: size.width < 760 ? 170 : 210)
-                .background(SystemsDesign.cardBackground)
-                Rectangle().fill(SystemsDesign.cardOutline).frame(width: 1)
+                .background(theme.colors.cardBackground)
+                Rectangle().fill(theme.colors.cardOutline).frame(width: 1)
                 content(selection).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
         }
         .frame(width: size.width, height: size.height)
-        .background(SystemsDesign.raisedBackground)
-        .clipShape(RoundedRectangle(cornerRadius: SystemsDesign.panelRadius, style: .continuous))
+        .background(theme.colors.raisedBackground)
+        .clipShape(RoundedRectangle(cornerRadius: theme.metrics.panelRadius, style: .continuous))
         .background {
             if !embedded { ClosesOnOutsideClick(close: close) }
         }
@@ -242,23 +257,27 @@ public struct ClosesOnOutsideClick: NSViewRepresentable {
 /// its notes under NEW, IMPROVED, FIXED and TO TRY, in plain language. `component` is the
 /// app's key in each note's versions ("macos").
 public struct WhatsNewView: View {
+    @Environment(\.kitTheme) private var theme
     let notes: WhatsNew?
     let component: String
+    let fallback: (key: String, title: String)?
     let product: String
     let available: CGSize?
     let close: () -> Void
 
-    public init(notes: WhatsNew?, component: String, product: String, available: CGSize?, close: @escaping () -> Void) {
+    public init(notes: WhatsNew?, component: String, product: String, available: CGSize?,
+                fallback: (key: String, title: String)? = nil, close: @escaping () -> Void) {
+        self.fallback = fallback
         self.notes = notes; self.component = component; self.product = product; self.available = available; self.close = close
     }
 
-    private var releases: [WhatsNew.Release] { notes?.releases(for: component) ?? [] }
+    private var releases: [WhatsNew.Release] { notes?.releases(for: component, fallback: fallback) ?? [] }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 // A panel's title, the same as Settings' and a sheet's.
-                Text("What’s new").font(SystemsDesign.titleFont).accessibilityAddTraits(.isHeader)
+                Text("What’s new").font(theme.type.titleFont).accessibilityAddTraits(.isHeader)
                 Spacer()
                 Button(action: close) { Label("Close", systemImage: "xmark") }
                     .labelStyle(.iconOnly).buttonStyle(.quiet)
@@ -284,7 +303,7 @@ public struct WhatsNewView: View {
             }
         }
         .frame(width: size.width, height: size.height)
-        .background(SystemsDesign.raisedBackground)
+        .background(theme.colors.raisedBackground)
     }
 
     /// 600 × 700 when it fits, else the window less a margin.
@@ -295,18 +314,19 @@ public struct WhatsNewView: View {
 }
 
 private struct WhatsNewRelease: View {
+    @Environment(\.kitTheme) private var theme
     let release: WhatsNew.Release
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstTextBaseline) {
-                Text(day).font(SystemsDesign.cardTitleFont)
+                Text(day).font(theme.type.cardTitleFont)
                 Spacer()
                 Text(release.version ?? "Not yet released")
-                    .font(SystemsDesign.captionFont.monospaced())
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, DesignTokens.Space.row).padding(.vertical, DesignTokens.Space.tight)
-                    .background(Capsule().fill(SystemsDesign.trackFill))
+                    .font(theme.type.captionFont.monospaced())
+                    .foregroundStyle(theme.secondaryStyle)
+                    .padding(.horizontal, theme.metrics.rowGap).padding(.vertical, DesignTokens.Space.tight)
+                    .background(Capsule().fill(theme.colors.trackFill))
                     .help(release.titles.joined(separator: "\n"))
             }
             section("New", release.new)
@@ -330,10 +350,10 @@ private struct WhatsNewRelease: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(title.uppercased())
                     .font(.caption.weight(.semibold)).tracking(0.6)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(theme.secondaryStyle)
                 ForEach(Array(items.enumerated()), id: \.offset) { _, item in
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text("•").foregroundStyle(.secondary)
+                        Text("•").foregroundStyle(theme.secondaryStyle)
                         HoverLinkText(Self.inline(item)).fixedSize(horizontal: false, vertical: true)
                     }
                     .font(.body)

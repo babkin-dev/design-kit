@@ -1,11 +1,12 @@
 import SwiftUI
 
 #if os(macOS)
-/// The Mac toolbar's segmented choice (Calendar's Day/Week/Month/Year, a page's time range).
+/// The Mac toolbar's segmented choice for discrete options.
 /// A flat toolbar item has no shared backing, and the stock segmented Picker then draws loose
 /// labels with uneven gaps, so this draws its own 30 pt track with evenly padded segments.
 /// VoiceOver still reads it as a picker.
 public struct ToolbarSegments<Value: Hashable>: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     @Binding var selection: Value
     let options: [(value: Value, title: String)]
@@ -24,8 +25,8 @@ public struct ToolbarSegments<Value: Hashable>: View {
                     Text(option.title)
                         .fontWeight(chosen ? .medium : .regular)
                         .monospacedDigit()
-                        .foregroundStyle(chosen ? .primary : .secondary)
-                        .trackSegment(fill: chosen ? SystemsDesign.selectedFill : .clear)
+                        .foregroundStyle(chosen ? theme.colors.primary ?? Color.primary : theme.colors.secondary ?? Color.secondary)
+                        .trackSegment(fill: chosen ? theme.colors.selectedFill : .clear)
                 }
                 .buttonStyle(.plain)
             }
@@ -53,7 +54,7 @@ public struct PeriodStepper: View {
     let next: () -> Void
 
     /// `unit` names the step for help and VoiceOver ("Week": "Previous Week").
-    /// `canGoForward` false stops › at the current period (Body's days: nothing is logged ahead).
+    /// `canGoForward` false stops › at the current period.
     public init(_ title: String = "Today", unit: String, isCurrent: Bool = false, canGoForward: Bool = true, shortcut: KeyboardShortcut? = nil,
                 previous: @escaping () -> Void, current: @escaping () -> Void, next: @escaping () -> Void) {
         self.title = title
@@ -87,6 +88,7 @@ public struct PeriodStepper: View {
 
 /// One target inside a 30 pt track: a segment's height, a grey capsule while hovered.
 private struct TrackButton<Label: View>: View {
+    @Environment(\.kitTheme) private var theme
     let help: String
     let action: () -> Void
     @ViewBuilder let label: Label
@@ -97,35 +99,39 @@ private struct TrackButton<Label: View>: View {
         Button(action: action) {
             label
                 .frame(minWidth: ControlMetrics.segmentHeight)
-                .trackSegment(fill: hovered ? SystemsDesign.hoverFill : .clear)
+                .trackSegment(fill: hovered ? theme.colors.hoverFill : .clear)
         }
         .buttonStyle(.plain)
         .onHover { hovered = $0 }
-        .animation(DesignMotion.respecting(reduceMotion, DesignMotion.hover), value: hovered)
+        .animation(DesignMotion.respecting(reduceMotion || !theme.animationsEnabled, DesignMotion.hover), value: hovered)
         .help(help)
         .accessibilityLabel(help)
     }
 }
 
 extension View {
-    /// A text action in the Mac toolbar (Calendar's Today): the same 30 pt track as `ToolbarSegments`,
+    /// A text action in the Mac toolbar: the same 30 pt track as `ToolbarSegments`,
     /// its words as far from the edge as "Today" inside a `PeriodStepper`.
     public func toolbarPill() -> some View {
-        font(SystemsDesign.bodyFont).fontWeight(.medium)
-            .padding(.horizontal, ControlMetrics.pillPadding)
-            .frame(height: ControlMetrics.trackHeight)
-            .background(SystemsDesign.trackFill, in: Capsule())
-            .contentShape(Capsule())
-            .padding(.horizontal, ControlMetrics.trackMargin)
+        ThemeReader { theme in
+            self.font(theme.type.bodyFont).fontWeight(.medium)
+                .padding(.horizontal, ControlMetrics.pillPadding)
+                .frame(height: ControlMetrics.trackHeight)
+                .background(theme.colors.trackFill, in: Capsule())
+                .contentShape(Capsule())
+                .padding(.horizontal, ControlMetrics.trackMargin)
+        }
     }
 
     /// The capsule every toolbar track shares, half the control gap on each side.
     fileprivate func toolbarTrack() -> some View {
-        font(SystemsDesign.bodyFont)
-            .padding(ControlMetrics.trackInset)
-            .background(SystemsDesign.trackFill, in: Capsule())
-            .fixedSize()
-            .padding(.horizontal, ControlMetrics.trackMargin)
+        ThemeReader { theme in
+            self.font(theme.type.bodyFont)
+                .padding(ControlMetrics.trackInset)
+                .background(theme.colors.trackFill, in: Capsule())
+                .fixedSize()
+                .padding(.horizontal, ControlMetrics.trackMargin)
+        }
     }
 
     /// One segment or step inside a track.
@@ -162,12 +168,13 @@ public struct DayNavigator: View {
     @Binding var day: Date
     /// `.day`, `.weekOfYear`, `.month` or `.year`.
     var unit: Calendar.Component = .day
-    /// Set by a page whose weeks start on a fixed weekday (Body's Monday weeks), not the locale's.
+    /// Set by a page whose weeks start on a fixed weekday, not the locale's.
     var current: Bool? = nil
     /// Whether › may move past the current day, week or month; by default only weeks and months may.
     var allowsFuture: Bool? = nil
-    /// The calendar that defines a week (Body's Monday weeks).
+    /// The calendar that defines a week.
     var calendar: Calendar = .current
+    let shortcuts: Bool
     @State private var choosing = false
     private var byDay: Bool { unit == .day }
     private var future: Bool { allowsFuture ?? !byDay }
@@ -186,7 +193,8 @@ public struct DayNavigator: View {
         }
     }
     public init(day: Binding<Date>, unit: Calendar.Component = .day, current: Bool? = nil,
-                allowsFuture: Bool? = nil, calendar: Calendar = .current) {
+                allowsFuture: Bool? = nil, calendar: Calendar = .current, shortcuts: Bool = true) {
+        self.shortcuts = shortcuts
         _day = day
         self.unit = unit
         self.current = current
@@ -197,13 +205,13 @@ public struct DayNavigator: View {
     public var body: some View {
         ControlGroup {
             Button { step(-1) } label: { Label("Previous \(unitName)", systemImage: "chevron.left") }
-                .keyboardShortcut(.leftArrow, modifiers: .command).help("Previous \(unitName.lowercased()) (⌘←)")
+                .keyboardShortcut(shortcuts ? KeyboardShortcut(.leftArrow, modifiers: .command) : nil).help("Previous \(unitName.lowercased())" + (shortcuts ? " (⌘←)" : ""))
             // The date itself opens a small calendar underneath.
             Button { choosing = true } label: { Text(title).monospacedDigit() }
                 .help(byDay ? "Choose a day" : "Choose a \(unitName.lowercased())")
                 .accessibilityLabel("Date: " + title)
             Button { step(1) } label: { Label("Next \(unitName)", systemImage: "chevron.right") }
-                .keyboardShortcut(.rightArrow, modifiers: .command).disabled(!future && isCurrent).help("Next \(unitName.lowercased()) (⌘→)")
+                .keyboardShortcut(shortcuts ? KeyboardShortcut(.rightArrow, modifiers: .command) : nil).disabled(!future && isCurrent).help("Next \(unitName.lowercased())" + (shortcuts ? " (⌘→)" : ""))
         }
         .fixedSize()
         .workspacePopover(isPresented: $choosing, arrowEdge: .bottom) {
@@ -224,7 +232,7 @@ public struct DayNavigator: View {
         }
         // ⌘T works without opening the menu.
         .background {
-            Button("Today") { day = .now }.keyboardShortcut("t", modifiers: .command).disabled(isCurrent)
+            Button("Today") { day = .now }.keyboardShortcut(shortcuts ? KeyboardShortcut("t", modifiers: .command) : nil).disabled(isCurrent)
                 .opacity(0).frame(width: 0, height: 0).accessibilityHidden(true)
         }
     }

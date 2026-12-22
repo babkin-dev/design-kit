@@ -6,19 +6,21 @@ import SwiftUI
 /// as plain `Text`. On macOS 14, which has no text renderer, links stay without the underline.
 public struct HoverLinkText: View {
     let value: AttributedString
-    let color: Color
+    @Environment(\.kitTheme) private var theme
+    private let linkColor: Color?
+    private var color: Color { linkColor ?? theme.colors.control }
     @State private var pointer: CGPoint?
 
-    public init(_ value: AttributedString, linkColor: Color = SystemsDesign.control) {
+    public init(_ value: AttributedString, linkColor: Color? = nil) {
         self.value = value
-        self.color = linkColor
+        self.linkColor = linkColor
     }
 
     public var body: some View {
         if #available(macOS 15, *), value.runs.contains(where: { $0.link != nil }) {
             Self.marked(value)
                 .textRenderer(LinkUnderline(pointer: pointer, color: color))
-                .onContinuousHover(coordinateSpace: .local) { phase in
+                .onContinuousHover { phase in
                     switch phase {
                     case .active(let point): pointer = point
                     case .ended: pointer = nil

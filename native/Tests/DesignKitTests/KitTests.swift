@@ -54,18 +54,6 @@ import XCTest
         XCTAssertEqual(DesignTokens.Duration.hover, 0.12, accuracy: 0.0001)
     }
 
-    /// Sleep and recovery are roles over the accent and series; the heart's rose is its own and
-    /// is neither a status tone nor another series colour.
-    func testBodyColoursKeepTheirRoles() {
-        func same(_ a: (light: UInt32, dark: UInt32), _ b: (light: UInt32, dark: UInt32)) -> Bool { a.light == b.light && a.dark == b.dark }
-        XCTAssertTrue(same(DesignTokens.Colour.bodySleep, DesignTokens.Colour.accentApps))
-        XCTAssertTrue(same(DesignTokens.Colour.bodyRecovery, DesignTokens.Colour.seriesSage))
-        for other in DesignTokens.Colour.series + [DesignTokens.Colour.statusFailed, DesignTokens.Colour.statusWarning] {
-            XCTAssertFalse(DesignTokens.Colour.bodyHeart.light == other.light || DesignTokens.Colour.bodyHeart.dark == other.dark)
-        }
-        XCTAssertEqual(NativePalette.bodyHeart.light, DesignTokens.Colour.bodyHeart.light >> 8)
-    }
-
     func testAFigureKeepsItsStatusBesideItsNote() {
         let fact = FactStrip.Fact(title: "Recovery", value: "72 %", note: "Sample", status: .init("Green", systemImage: "battery.100percent", tone: .success))
         XCTAssertEqual(fact.status?.title, "Green")

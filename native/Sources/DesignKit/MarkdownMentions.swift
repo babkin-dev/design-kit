@@ -2,7 +2,7 @@
 import AppKit
 import SwiftUI
 
-/// One thing "@" can mention in a note: a person, project, meeting or task.
+/// A named item that the host supplies for inline mentions.
 public struct MentionCandidate: Identifiable, Hashable, Sendable {
     public let url: URL
     public let title: String
@@ -33,6 +33,7 @@ public struct MentionCandidate: Identifiable, Hashable, Sendable {
 /// text and narrows it; ↑/↓ move, Return or Tab choose, Esc closes, a click chooses.
 @MainActor @Observable
 final class MentionMenuModel {
+    var theme = KitTheme.standard
     var candidates: [MentionCandidate] = []
     var highlighted = 0
     var query = ""
@@ -71,6 +72,7 @@ enum MentionMenuMetrics {
 }
 
 private struct MentionMenuView: View {
+    @Environment(\.kitTheme) private var theme
     let model: MentionMenuModel
 
     var body: some View {
@@ -90,29 +92,29 @@ private struct MentionMenuView: View {
                 }
             }
             Text("↑↓ to move  ·  ↩ to choose  ·  esc to close")
-                .font(.caption2).foregroundStyle(.secondary)
+                .font(.caption2).foregroundStyle(theme.secondaryStyle)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, DesignTokens.Space.row + DesignTokens.Space.tight)
                 .frame(height: MentionMenuMetrics.footer)
-                .overlay(alignment: .top) { Rectangle().fill(SystemsDesign.cardOutline).frame(height: 1) }
+                .overlay(alignment: .top) { Rectangle().fill(theme.colors.cardOutline).frame(height: 1) }
                 .accessibilityHidden(true)
         }
         .font(.callout)
         .frame(width: MentionMenuMetrics.width, height: MentionMenuMetrics.height(model.candidates))
-        .background(SystemsDesign.raisedBackground, in: .rect(cornerRadius: SystemsDesign.cardRadius))
-        .overlay { RoundedRectangle(cornerRadius: SystemsDesign.cardRadius).strokeBorder(SystemsDesign.cardOutline) }
-        .clipShape(.rect(cornerRadius: SystemsDesign.cardRadius))
+        .background(theme.colors.raisedBackground, in: .rect(cornerRadius: theme.metrics.cardRadius))
+        .overlay { RoundedRectangle(cornerRadius: theme.metrics.cardRadius).strokeBorder(theme.colors.cardOutline) }
+        .clipShape(.rect(cornerRadius: theme.metrics.cardRadius))
         .accessibilityIdentifier("mention-menu")
     }
 
     private func row(_ candidate: MentionCandidate, index: Int) -> some View {
         Button { model.choose(candidate) } label: {
             HStack(spacing: DesignTokens.Space.row) {
-                Image(systemName: candidate.symbol).frame(width: 18).foregroundStyle(.secondary)
+                Image(systemName: candidate.symbol).frame(width: 18).foregroundStyle(theme.secondaryStyle)
                 VStack(alignment: .leading, spacing: 0) {
                     Text(Self.title(candidate.title, matching: model.query)).lineLimit(1)
                     if let subtitle = candidate.subtitle {
-                        Text(subtitle).font(.caption).lineLimit(1).foregroundStyle(.secondary)
+                        Text(subtitle).font(.caption).lineLimit(1).foregroundStyle(theme.secondaryStyle)
                     }
                 }
                 Spacer(minLength: 0)
@@ -120,7 +122,7 @@ private struct MentionMenuView: View {
             .foregroundStyle(.primary)
             .padding(.horizontal, DesignTokens.Space.row)
             .frame(height: MentionMenuMetrics.rowHeight(candidate))
-            .background(index == model.highlighted ? ChooserStyle.highlight : .clear, in: .rect(cornerRadius: SystemsDesign.controlRadius))
+            .background(index == model.highlighted ? theme.colors.selectedFill : .clear, in: .rect(cornerRadius: theme.metrics.controlRadius))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -149,9 +151,15 @@ private final class MentionPanel: NSPanel {
 }
 
 /// Shows the mention list at the "@" without taking focus from the text.
+private struct MentionMenuHost: View {
+    let model: MentionMenuModel
+    var body: some View { MentionMenuView(model: model).kitTheme(model.theme) }
+}
+
 @MainActor
 final class MentionMenuController {
     private let model = MentionMenuModel()
+    func updateTheme(_ theme: KitTheme) { model.theme = theme }
     private var panel: MentionPanel?
     private weak var owner: NSView?
     private var anchor = NSRect.zero
@@ -172,7 +180,7 @@ final class MentionMenuController {
             panel.level = .popUpMenu
             panel.hidesOnDeactivate = true
             panel.isReleasedWhenClosed = false
-            panel.contentView = NSHostingView(rootView: MentionMenuView(model: model))
+            panel.contentView = NSHostingView(rootView: MentionMenuHost(model: model))
             window.addChildWindow(panel, ordered: .above)
             self.panel = panel
         }

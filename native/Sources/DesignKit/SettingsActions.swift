@@ -4,13 +4,14 @@ import SwiftUI
 /// Edit a replacement without giving the view access to the stored value.
 /// The host performs validation and storage and returns a message on failure.
 public struct SettingsSecretField: View {
+    @Environment(\.kitTheme) private var theme
     private let title: String
     private let hasValue: Bool
     private let prompt: String
     private let removalMessage: String
     @Binding private var requestFocus: Bool
     private let save: @MainActor (String) async -> String?
-    private let remove: () -> Void
+    private let remove: @MainActor () async -> String?
     @State private var editing = false
     @State private var confirming = false
     @State private var text = ""
@@ -21,13 +22,21 @@ public struct SettingsSecretField: View {
     public init(_ title: String, hasValue: Bool, prompt: String, removalMessage: String,
                 requestFocus: Binding<Bool> = .constant(false),
                 save: @escaping @MainActor (String) async -> String?, remove: @escaping () -> Void) {
+        self.init(title, hasValue: hasValue, prompt: prompt, removalMessage: removalMessage,
+                  requestFocus: requestFocus, save: save, removeWithResult: { remove(); return nil })
+    }
+
+    public init(_ title: String, hasValue: Bool, prompt: String, removalMessage: String,
+                requestFocus: Binding<Bool> = .constant(false),
+                save: @escaping @MainActor (String) async -> String?,
+                removeWithResult: @escaping @MainActor () async -> String?) {
         self.title = title
         self.hasValue = hasValue
         self.prompt = prompt
         self.removalMessage = removalMessage
         _requestFocus = requestFocus
         self.save = save
-        self.remove = remove
+        self.remove = removeWithResult
     }
 
     public var body: some View {
@@ -40,9 +49,10 @@ public struct SettingsSecretField: View {
                         .onAppear { if editing { focused = true } }
                     if saving { ProgressView().controlSize(.small) }
                     if hasValue { Button("Cancel", action: reset) }
-                    Button("Save", action: submit).disabled(trimmed.isEmpty)
+                    Button("Save", action: submit).disabled(text.isEmpty)
                 } else {
-                    Text("Saved").foregroundStyle(.secondary)
+                    if saving { ProgressView().controlSize(.small) }
+                    else { Text("Saved").foregroundStyle(theme.secondaryStyle) }
                     Button("Replace…") { editing = true }
                     Button("Remove…") { confirming = true }
                 }
@@ -51,7 +61,7 @@ public struct SettingsSecretField: View {
         }
         .buttonStyle(.quiet)
         .confirmationDialog("Remove \(title)?", isPresented: $confirming) {
-            Button("Remove", role: .destructive, action: remove)
+            Button("Remove", role: .destructive) { perform(remove) }
         } message: { Text(removalMessage) }
         .onChange(of: requestFocus, initial: true) { _, requested in
             if requested {
@@ -63,19 +73,23 @@ public struct SettingsSecretField: View {
         if let problem { StatusLabel(problem: problem).settingsNote() }
     }
 
-    private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
     private func reset() {
         editing = false
         text = ""
         problem = nil
     }
     private func submit() {
-        let value = trimmed
-        guard !saving, !value.isEmpty else { return }
+        let value = text
+        guard !value.isEmpty else { return }
+        perform { await save(value) }
+    }
+
+    private func perform(_ operation: @escaping @MainActor () async -> String?) {
+        guard !saving else { return }
         saving = true
         problem = nil
         Task {
-            problem = await save(value)
+            problem = await operation()
             saving = false
             if problem == nil { reset() }
         }
@@ -85,6 +99,7 @@ public struct SettingsSecretField: View {
 /// A preference, manual action and reported values share one group.
 /// The host supplies display labels and stable row identifiers.
 public struct SettingsAutomationGroup: View {
+    @Environment(\.kitTheme) private var theme
     public struct Item: Identifiable, Equatable, Sendable {
         public let id: String
         public let title: String
@@ -136,8 +151,8 @@ public struct SettingsAutomationGroup: View {
             }
             ForEach(items) { item in
                 SettingsRow(item.title, detail: item.detail) {
-                    Text(item.value).font(SystemsDesign.bodyFont).monospacedDigit()
-                        .foregroundStyle(.secondary).fixedSize(horizontal: true, vertical: false)
+                    Text(item.value).font(theme.type.bodyFont).monospacedDigit()
+                        .foregroundStyle(theme.secondaryStyle).fixedSize(horizontal: true, vertical: false)
                 }
             }
         }
@@ -146,6 +161,7 @@ public struct SettingsAutomationGroup: View {
 
 /// A single selection that stays usable with long names and narrow panes.
 public struct SettingsTabs<Value: Hashable>: View {
+    @Environment(\.kitTheme) private var theme
     private let title: String
     @Binding private var selection: Value
     private let options: [(Value, String)]
@@ -168,7 +184,7 @@ public struct SettingsTabs<Value: Hashable>: View {
             .accessibilityLabel(title)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, DesignTokens.Space.item)
+        .padding(.top, theme.metrics.itemGap)
     }
 }
 #endif

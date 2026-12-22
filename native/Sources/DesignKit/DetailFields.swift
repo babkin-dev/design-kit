@@ -7,6 +7,7 @@ import SwiftUI
 /// (`PlainValueMenu`, `PlainDateValue`, text): never a tinted pop-up button,
 /// capsule or bordered control.
 public struct DetailFieldRow<Value: View>: View {
+    @Environment(\.kitTheme) private var theme
     let name: String
     let symbol: String
     @ViewBuilder let value: Value
@@ -22,7 +23,7 @@ public struct DetailFieldRow<Value: View>: View {
                 Image(systemName: symbol).frame(width: 18, alignment: .center).accessibilityHidden(true)
                 Text(name)
             }
-            .foregroundStyle(.secondary)
+            .foregroundStyle(theme.secondaryStyle)
             .frame(width: Self.labelWidth, alignment: .leading)
             value.frame(maxWidth: .infinity, alignment: .leading)
         }

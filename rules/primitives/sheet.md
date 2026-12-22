@@ -7,15 +7,12 @@ Create, edit and import on the Mac. Present one `EditorSheet` per flow with [`wo
   at most 680 pt tall, at least 260 pt.
 - **Footer:** the problem line on the left (invalid value or failed save, word and symbol), Cancel and the
   one filled action on the right.
-- The filled action uses the neutral tint and the card background for its label in both appearances. A window opts back into the accent with `.neutralProminentActions(false)` (a call to join, a purchase); nothing else does.
+- The filled action uses the neutral tint and the card background for its label in both appearances. A window opts back into the accent with `.neutralProminentActions(false)`; nothing else does.
 - **Keys:** Esc is Cancel; ⌘Return is the action when it is valid.
 - **Saving:** pass `saving`; both buttons and dismissal wait, so a save never runs twice.
 - **Failure:** the sheet stays open with every value kept and the reason in the footer.
 - **Outside click** closes it as Cancel would, except while saving.
 - **Delete** lives in the sheet or the row's menu, behind a confirmation that names what goes.
-
-Checked on Training (Nov 29 2026): add, edit, strength and measurement sheets in a 560 pt window, light
-and dark: invalid value, failed save, success, Esc.
 
 ## Other sheet content
 

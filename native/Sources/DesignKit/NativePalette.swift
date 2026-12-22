@@ -9,9 +9,6 @@ public enum NativePalette {
     public static let ok: (light: UInt32, dark: UInt32) = (0x18995A, 0x3FCF8E)
     public static let warning: (light: UInt32, dark: UInt32) = (0xC07800, 0xF0B14A)
     public static let failed: (light: UInt32, dark: UInt32) = (0xD7392F, 0xFF6B5E)
-    public static let bodySleep: (light: UInt32, dark: UInt32) = (0x1F6FEB, 0x3D8BFF)
-    public static let bodyRecovery: (light: UInt32, dark: UInt32) = (0x5E8C7A, 0x8CB8A6)
-    public static let bodyHeart: (light: UInt32, dark: UInt32) = (0xB3566D, 0xDC8FA2)
     public static let control: (light: UInt32, dark: UInt32) = accent
     public static let series: [(light: UInt32, dark: UInt32)] = [
         (0x4F6D9A, 0x8AA6CF),

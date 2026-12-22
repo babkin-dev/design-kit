@@ -32,12 +32,6 @@ public enum DesignTokens {
         public static let seriesPlum: (light: UInt32, dark: UInt32) = (0x876C9EFF, 0xB09BC6FF)
         public static let seriesSteel: (light: UInt32, dark: UInt32) = (0x6B7A89FF, 0x9DABB8FF)
         public static let seriesClay: (light: UInt32, dark: UInt32) = (0xA86F62FF, 0xCC9D90FF)
-        public static let bodySleep: (light: UInt32, dark: UInt32) = (0x1F6FEBFF, 0x3D8BFFFF)
-        public static let bodyRecovery: (light: UInt32, dark: UInt32) = (0x5E8C7AFF, 0x8CB8A6FF)
-        public static let bodyHeart: (light: UInt32, dark: UInt32) = (0xB3566DFF, 0xDC8FA2FF)
-        public static let agentClaude: (light: UInt32, dark: UInt32) = (0xCC7C5EFF, 0xCC7C5EFF)
-        public static let agentCodex: (light: UInt32, dark: UInt32) = (0x49A3B0FF, 0x49A3B0FF)
-        public static let agentGemini: (light: UInt32, dark: UInt32) = (0xAB87EAFF, 0xAB87EAFF)
         /// The six chart series in order.
         public static let series: [(light: UInt32, dark: UInt32)] = [seriesSlate, seriesSage, seriesSand, seriesPlum, seriesSteel, seriesClay]
     }
@@ -98,7 +92,7 @@ public enum DesignTokens {
         public static let quick: Double = 0.2
         public static let standard: Double = 0.25
         public static let slow: Double = 0.55
-        public static let calendarScroll: Double = 0.35
-        public static let calendarZoom: Double = 0.4
+        public static let pan: Double = 0.35
+        public static let zoom: Double = 0.4
     }
 }

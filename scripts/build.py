@@ -124,8 +124,7 @@ def swift(tokens: dict) -> dict[Path, str]:
     for name, token in [("chrome", c["surface"]["chrome"]), ("page", c["surface"]["page"]), ("card", c["surface"]["card"]),
                         ("raised", c["surface"]["raised"]), ("accent", resolve(tokens, tokens["themes"]["apps"]["accent"])),
                         ("neutral", c["accent"]["neutral"]),
-                        ("ok", c["status"]["ok"]), ("warning", c["status"]["warning"]), ("failed", c["status"]["failed"]),
-                        ("bodySleep", c["body"]["sleep"]), ("bodyRecovery", c["body"]["recovery"]), ("bodyHeart", c["body"]["heart"])]:
+                        ("ok", c["status"]["ok"]), ("warning", c["status"]["warning"]), ("failed", c["status"]["failed"])]:
         palette.append(f"    public static let {name}: (light: UInt32, dark: UInt32) = {pair(token)}")
     palette.append("    public static let control: (light: UInt32, dark: UInt32) = accent")
     palette.append("    public static let series: [(light: UInt32, dark: UInt32)] = [")

@@ -72,10 +72,10 @@ public enum DesignMotion {
     public static let standard = Animation.smooth(duration: DesignTokens.Duration.standard)
     /// The sidebar collapsing.
     public static let slow = Animation.smooth(duration: DesignTokens.Duration.slow)
-    /// The iPhone calendar gliding to another day.
-    public static let calendarScroll = Animation.smooth(duration: DesignTokens.Duration.calendarScroll)
-    /// The iPhone calendar changing how many days it shows.
-    public static let calendarZoom = Animation.smooth(duration: DesignTokens.Duration.calendarZoom)
+    /// Gliding between adjacent items.
+    public static let pan = Animation.smooth(duration: DesignTokens.Duration.pan)
+    /// Changing the visible scale.
+    public static let zoom = Animation.smooth(duration: DesignTokens.Duration.zoom)
 
     /// The animation, or nil when the person asked for reduced motion.
     public static func respecting(_ reduceMotion: Bool, _ animation: Animation) -> Animation? {

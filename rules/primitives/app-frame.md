@@ -1,18 +1,18 @@
 # App frame
 
 The window frame keeps navigation, settings and content aligned across Mac apps.
-Change them here, never in an app.
+Use a local theme to customize one window.
 
 - `MainWindowChrome` hides automatic focus outlines on launch and during pointer use. Tab or Shift-Tab restores the system focus indicator. `workspaceSheet` and `workspacePopover` apply the same `KeyboardFocusEffect` inside each presentation, because a presentation does not inherit it. A surface the kit does not present (a stock `.sheet`, a menu-bar panel, a separate window) calls `.workspaceFocusAndScrollRule()`. Keyboard events pass through unchanged.
-- `MainWindowChrome` hides horizontal and vertical scrollbars on Mac. Use `workspaceSheet` and `workspacePopover` for presentations. They reapply the window rule [inside each presentation](../../docs/lessons.md#swiftui-sheets-reset-scroll-indicator-visibility). Keep scrolling enabled. Apply the same rule to separate menu windows and native editors. Only `WhatsNewView` shows a vertical scrollbar for its release list, following the Mac’s scrollbar preference. Verify with Show scroll bars set to Always and enough content to overflow.
+- `MainWindowChrome` hides horizontal and vertical scrollbars on Mac. Use `workspaceSheet` and `workspacePopover` for presentations. They reapply the window rule inside each presentation. Keep scrolling enabled. Apply the same rule to separate menu windows and native editors. Only `WhatsNewView` shows a vertical scrollbar for its release list, following the Mac’s scrollbar preference. Verify with Show scroll bars set to Always and enough content to overflow.
 - The update card underlines its What’s New action in the neutral tint. A window that opts back into the accent (`neutralProminentActions(false)`) uses the system link style. Its filled action is `QuietButtonStyle(.prominent)`, its other actions quiet, on a faint well with a 1 pt outline.
 
 ## Mac workspace
 
 The Swift source is `WorkspaceFrame.swift`. Edit the native workspace dimensions in
-`tokens/tokens.json`, run the generator and sync the kit to all three apps. Keep the
+`tokens/tokens.json`, run the generator and update the package pin in each host. Keep the
 window controls in the unified toolbar in windowed mode. Every app uses
-`workspaceWindow(sidebarShown:)`. It [hides the toolbar](../../docs/lessons.md#inspect-the-toolbar-as-well-as-the-window)
+`workspaceWindow(sidebarShown:)`. It hides the toolbar
 after full-screen entry and restores it on exit. Use View → Show/Hide Sidebar (⌃⌘S).
 
 | Window state | Panel origin | Heading origin | Body left | First row origin |
@@ -44,7 +44,7 @@ Verify the first button’s frame and the heading’s text frame separately.
   column, an 8 pt gap and 13 pt text. Nested compact rows are 26 pt high.
 - `WorkspaceAppFooter` keeps the app icon, name and 12 pt version below a divider.
   Clicking the identity opens Settings. Sparkles opens What’s New on demand.
-  The appearance icon cycles System, Light and Dark. `WorkspaceUpdateRow` shows
+  When the host supplies a preference, the appearance icon cycles System, Light and Dark. `WorkspaceUpdateRow` shows
   the install action above the app identity. The app owns update checks, progress
   and safe installation.
 
@@ -70,7 +70,7 @@ Nested dialogs still use workspaceSheet.
 
 ## Software updates
 
-Show one WorkspaceUpdateRow above the app identity only after verification. Use WorkspaceUpdateSettings in the Updates pane. Automatic checks may fetch a release but only an explicit Install choice consumes WorkspaceInstall. Each product keeps its feed, signing validation, work-in-progress checks and previous copy. Reveal that copy in Finder for recovery. What’s New opens from the footer on request. Keep credentials in a separate section.
+Place a `WorkspaceUpdateRow` above the app identity and use `WorkspaceUpdateSettings` for preferences. The host checks for releases, verifies downloads, decides when to install, and owns cancellation and rollback. Supply a recovery action only if a previous version is available. Use `workspaceAppearance` with a binding if the footer should expose an appearance switch.
 
 WorkspaceUpdateProgress tracks user-requested checks, download progress,
 cancellation and recovery. Keep the ready action compact. Pass notes and a skip

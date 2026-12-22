@@ -79,7 +79,7 @@ public struct ChooserSearchField: NSViewRepresentable {
     }
 }
 
-/// A searchable list in a popover (Repository, an Add Task's Meeting): the
+/// A searchable list in a popover: the
 /// native search field focused on top, then the caller's rows in an inset List;
 /// ↑/↓ move the highlight and Return chooses it. `status` covers the list while
 /// it loads, failed, or nothing matches.
@@ -133,9 +133,9 @@ public struct SearchChooser<Rows: View>: View {
 public enum SearchChooserStatus { case loading, failed(String), noMatches(String) }
 
 public enum ChooserStyle {
-    /// The keyboard highlight on a chooser row, and on Calendar's invitee suggestions.
+    /// The keyboard highlight on a chooser row.
     public static var highlight: Color { SystemsDesign.selectedFill }
-    /// Every chooser popover's size (Repository, Meeting, invitees): wider than a menu so a
+    /// Every chooser popover's size: wider than a menu so a
     /// caption fits on one line, and about ten rows tall.
     public static let width: CGFloat = 360
     public static let height: CGFloat = 420
@@ -146,6 +146,7 @@ public enum ChooserStyle {
 /// One choice in a `SearchChooser`: its title over an optional caption, a check
 /// on the chosen one, the keyboard highlight behind it.
 public struct ChooserRow<Caption: View>: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     let chosen: Bool
     let index: Int
@@ -167,8 +168,8 @@ public struct ChooserRow<Caption: View>: View {
         Button(action: choose) {
             HStack(spacing: DesignTokens.Space.row) {
                 VStack(alignment: .leading, spacing: SystemsDesign.titleCaptionGap) {
-                    Text(title).font(SystemsDesign.bodyFont).lineLimit(1)
-                    caption.font(SystemsDesign.captionFont).foregroundStyle(.secondary).lineLimit(1)
+                    Text(title).font(theme.type.bodyFont).lineLimit(1)
+                    caption.font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle).lineLimit(1)
                 }
                 Spacer(minLength: DesignTokens.Space.row)
                 if chosen { Image(systemName: "checkmark").foregroundStyle(.primary) }
@@ -176,7 +177,7 @@ public struct ChooserRow<Caption: View>: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .listRowBackground(highlighted ? ChooserStyle.highlight : Color.clear)
+        .listRowBackground(highlighted ? theme.colors.selectedFill : Color.clear)
         .id(index)
         .accessibilityAddTraits(chosen ? .isSelected : [])
     }
@@ -190,8 +191,7 @@ extension ChooserRow where Caption == EmptyView {
 
 /// The value of a Form row that opens a `SearchChooser` (in a `.plain` Button):
 /// the chosen value in primary text and the up-down chevron, like the menu
-/// pickers beside it, so Repository and Meeting read as values in the same
-/// column as Owner and Project rather than as a bordered push button.
+/// pickers beside it. Align values in the same column.
 public struct ChooserValueLabel: View {
     let text: String
     var locked = false

@@ -23,20 +23,22 @@ public struct WorkspaceBackButton: View {
 /// use the full width below the title without duplicating popover or focus state.
 private struct HeadingLayout: Layout {
     let inset: CGFloat
+    let itemGap: CGFloat
+    let rowGap: CGFloat
 
     private func frames(width: CGFloat, views: Subviews) -> (title: CGRect, actions: CGRect) {
         let actions = views[1].sizeThatFits(.unspecified)
         let room = max(0, width - inset)
-        let beside = room - actions.width - SystemsDesign.itemGap
+        let beside = room - actions.width - itemGap
         let wrap = actions.width > 0 && beside < min(140, views[0].sizeThatFits(.unspecified).width)
         let title = views[0].sizeThatFits(.init(width: wrap ? room : max(0, beside), height: nil))
         let height = wrap ? title.height : max(title.height, actions.height)
         return (CGRect(origin: CGPoint(x: inset, y: (height - title.height) / 2), size: title),
-                CGRect(origin: CGPoint(x: width - actions.width, y: wrap ? height + DesignTokens.Space.row : (height - actions.height) / 2), size: actions))
+                CGRect(origin: CGPoint(x: width - actions.width, y: wrap ? height + rowGap : (height - actions.height) / 2), size: actions))
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? inset + subviews[0].sizeThatFits(.unspecified).width + SystemsDesign.itemGap + subviews[1].sizeThatFits(.unspecified).width
+        let width = proposal.width ?? inset + subviews[0].sizeThatFits(.unspecified).width + itemGap + subviews[1].sizeThatFits(.unspecified).width
         let layout = frames(width: width, views: subviews)
         return CGSize(width: width, height: max(layout.title.maxY, layout.actions.maxY))
     }
@@ -60,6 +62,7 @@ public struct WorkspaceHeadingKey: PreferenceKey {
 }
 
 public struct WorkspaceHeading<Identity: View, Controls: View>: View {
+    @Environment(\.kitTheme) private var theme
     let identity: Identity
     let controls: Controls
     @Environment(\.workspaceHeadingInset) private var inset
@@ -70,9 +73,9 @@ public struct WorkspaceHeading<Identity: View, Controls: View>: View {
     }
 
     public var body: some View {
-        HeadingLayout(inset: inset) {
-            identity.font(SystemsDesign.pageTitleFont)
-            HStack(spacing: SystemsDesign.rowGap) { controls }.fixedSize()
+        HeadingLayout(inset: inset, itemGap: theme.metrics.itemGap, rowGap: theme.metrics.rowGap) {
+            identity.font(theme.type.pageTitleFont)
+            HStack(spacing: theme.metrics.rowGap) { controls }.fixedSize()
         }
         .workspaceHeadingMargins()
     }
@@ -91,12 +94,15 @@ public enum WorkspaceMetrics {
 }
 
 public extension View {
-    func workspaceHeadingMargins(trailing: CGFloat = WorkspaceMetrics.headingMargin) -> some View {
-        padding(.leading, WorkspaceMetrics.headingMargin)
-            .padding(.trailing, trailing)
-            .padding(.top, DesignTokens.Space.item)
-            .padding(.bottom, DesignTokens.Space.row)
-            .preference(key: WorkspaceHeadingKey.self, value: true)
+    func workspaceHeadingMargins(trailing: CGFloat? = nil) -> some View {
+        ThemeReader { theme in
+            let margin = theme.metrics.pageInset + DesignTokens.Space.tight
+            self.padding(.leading, margin)
+                .padding(.trailing, trailing ?? margin)
+                .padding(.top, DesignTokens.Space.item)
+                .padding(.bottom, DesignTokens.Space.row)
+                .preference(key: WorkspaceHeadingKey.self, value: true)
+        }
     }
 
     func workspaceWindow(sidebarShown: Bool) -> some View {
@@ -104,10 +110,12 @@ public extension View {
     }
 
     func workspaceWindow(sidebarShown: Bool, fullScreen: Bool) -> some View {
-        environment(\.workspaceHeadingInset, WorkspaceMetrics.headingInset(sidebarShown: sidebarShown, fullScreen: fullScreen))
-            .environment(\.workspaceFullScreen, fullScreen)
-            .background(SystemsDesign.chromeBackground)
-            .ignoresSafeArea(.container, edges: .top)
+        ThemeReader { theme in
+            self.environment(\.workspaceHeadingInset, WorkspaceMetrics.headingInset(sidebarShown: sidebarShown, fullScreen: fullScreen))
+                .environment(\.workspaceFullScreen, fullScreen)
+                .background(theme.colors.chromeBackground)
+                .ignoresSafeArea(.container, edges: .top)
+        }
     }
 
     func workspacePanel(sidebarShown: Bool) -> some View {
@@ -170,12 +178,13 @@ private struct FullScreenHidesToolbar: NSViewRepresentable {
 }
 
 private struct WorkspacePanel: ViewModifier {
+    @Environment(\.kitTheme) private var theme
     let sidebarShown: Bool
     @State private var hasHeading = false
     @Environment(\.workspaceHeadingInset) private var inset
 
     func body(content: Content) -> some View {
-        let shape = RoundedRectangle(cornerRadius: SystemsDesign.panelRadius, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: theme.metrics.panelRadius, style: .continuous)
         // Scrolling details without a pinned heading must clear the window buttons throughout a scroll.
         Group {
             #if DEBUG
@@ -189,8 +198,8 @@ private struct WorkspacePanel: ViewModifier {
             .padding(.top, inset > 0 && !hasHeading ? DesignTokens.Workspace.toolbarHeight : 0)
             .onPreferenceChange(WorkspaceHeadingKey.self) { hasHeading = $0 }
             .frame(minWidth: 0, maxWidth: .infinity, maxHeight: .infinity)
-            .background(SystemsDesign.pageBackground, in: shape)
-            .overlay { shape.strokeBorder(SystemsDesign.cardOutline.opacity(0.8)).allowsHitTesting(false) }
+            .background(theme.colors.pageBackground, in: shape)
+            .overlay { shape.strokeBorder(theme.colors.cardOutline.opacity(0.8)).allowsHitTesting(false) }
             .clipShape(shape)
             .padding([.top, .trailing, .bottom], SystemsDesign.panelInset)
             .padding(.leading, sidebarShown ? 0 : SystemsDesign.panelInset)
@@ -198,6 +207,7 @@ private struct WorkspacePanel: ViewModifier {
 }
 
 public struct WorkspaceSidebarFrame<Rows: View, Footer: View>: View {
+    @Environment(\.kitTheme) private var theme
     let rows: Rows
     let footer: Footer
     @Environment(\.workspaceFullScreen) private var fullScreen
@@ -211,13 +221,13 @@ public struct WorkspaceSidebarFrame<Rows: View, Footer: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: DesignTokens.Space.tight) { rows }
-                    .padding(DesignTokens.Space.row)
+                    .padding(theme.metrics.rowGap)
             }
             .scrollIndicators(.never)
             VStack(alignment: .leading, spacing: DesignTokens.Space.tight) { footer }
-                .padding([.horizontal, .bottom], DesignTokens.Space.row)
+                .padding([.horizontal, .bottom], theme.metrics.rowGap)
         }
-        .frame(width: SystemsDesign.sidebarWidth)
+        .frame(width: theme.metrics.sidebarWidth)
         .padding(.top, WorkspaceMetrics.sidebarTop(fullScreen: fullScreen))
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Sidebar")
@@ -225,6 +235,7 @@ public struct WorkspaceSidebarFrame<Rows: View, Footer: View>: View {
 }
 
 public struct WorkspaceAppFooter<Update: View>: View {
+    @Environment(\.kitTheme) private var theme
     let name: String
     let version: String
     let attention: String?
@@ -243,19 +254,19 @@ public struct WorkspaceAppFooter<Update: View>: View {
     }
 
     public var body: some View {
-        SystemsHairline().padding(.horizontal, DesignTokens.Space.row).padding(.bottom, DesignTokens.Space.row)
+        SystemsHairline().padding(.horizontal, theme.metrics.rowGap).padding(.bottom, theme.metrics.rowGap)
         update
         SidebarFooterRow(help: attention ?? "Settings", open: open, whatsNew: whatsNew) {
-            HStack(spacing: SystemsDesign.rowGap) {
+            HStack(spacing: theme.metrics.rowGap) {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable().interpolation(.high)
                     .frame(width: DesignTokens.Workspace.footerIcon, height: DesignTokens.Workspace.footerIcon)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(name).font(SystemsDesign.bodyFont.weight(.medium))
-                    if !version.isEmpty { Text(version).font(SystemsDesign.captionFont).foregroundStyle(.secondary) }
+                    Text(name).font(theme.type.bodyFont.weight(.medium))
+                    if !version.isEmpty { Text(version).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle) }
                 }
                 if attention != nil {
-                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(SystemsDesign.warning).imageScale(.small)
+                    Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(theme.colors.warning).imageScale(.small)
                 }
             }
             .lineLimit(1)
@@ -266,6 +277,7 @@ public struct WorkspaceAppFooter<Update: View>: View {
 }
 
 public struct WorkspaceUpdateRow: View {
+    @Environment(\.kitTheme) private var theme
     let app: String
     let version: String
     let detail: String?
@@ -295,9 +307,9 @@ public struct WorkspaceUpdateRow: View {
                 .accessibilityHint(detail ?? title)
                 .accessibilityIdentifier("workspace.update")
             if let detail {
-                Text(detail).font(SystemsDesign.captionFont).foregroundStyle(.secondary)
+                Text(detail).font(theme.type.captionFont).foregroundStyle(theme.secondaryStyle)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, DesignTokens.Space.row)
+                    .padding(.horizontal, theme.metrics.rowGap)
             }
         }
         .contextMenu {

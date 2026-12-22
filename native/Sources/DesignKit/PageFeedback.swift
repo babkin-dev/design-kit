@@ -3,7 +3,7 @@ import SwiftUI
 #if os(macOS)
 
 /// The one look for a page or panel with nothing to show: still loading, empty, or failed.
-/// Inline "showing older data" notices stay `SystemsEmptyPanel`.
+/// Inline "showing older data" notices use `StatusLabel`.
 public struct PageStatus: View {
     public enum Kind { case loading, empty, failed }
     let kind: Kind
@@ -11,7 +11,7 @@ public struct PageStatus: View {
     var detail: String? = nil
     var symbol: String? = nil
     var retry: (() -> Void)? = nil
-    /// The one next step an empty state offers ("Show 1 Year", "Log This Day").
+    /// The one next step an empty state offers.
     var actionTitle: String? = nil
     var action: (() -> Void)? = nil
 
@@ -44,25 +44,30 @@ public struct PageStatus: View {
     }
 }
 
+#endif
+
 /// One history control in the native toolbar for every section that has a range: `ToolbarSegments` on the Mac, a stock segmented Picker on the iPhone.
 public struct HistoryRangePicker: View {
     @Binding var selection: String
     var options: [String]
     var loading: Bool
+    let label: (String) -> String
 
-    public init(selection: Binding<String>, options: [String], loading: Bool = false) {
+    public init(selection: Binding<String>, options: [String], loading: Bool = false,
+                label: @escaping (String) -> String = HistoryRangePicker.title) {
+        self.label = label
         _selection = selection
         self.options = options
         self.loading = loading
     }
     public var body: some View {
         #if os(macOS)
-        ToolbarSegments("History range", selection: $selection, options: options.map { ($0, Self.title($0)) })
+        ToolbarSegments("History range", selection: $selection, options: options.map { ($0, label($0)) })
             .help("Time range shown on this page")
             .overlay(alignment: .leading) { if loading { ProgressView().controlSize(.small).offset(x: -24).accessibilityLabel("Loading history") } }
         #else
         Picker("History range", selection: $selection) {
-            ForEach(options, id: \.self) { option in Text(Self.title(option)).tag(option) }
+            ForEach(options, id: \.self) { option in Text(label(option)).tag(option) }
         }
         .pickerStyle(.segmented).labelsHidden().fixedSize()
         .help("Time range shown on this page")
@@ -70,8 +75,8 @@ public struct HistoryRangePicker: View {
         #endif
     }
 
-    /// The range in words, as Calendar names its scale: "7d" is Week, "30d" Month, "1y" Year.
-    public static func title(_ option: String) -> String {
+    /// The range in words, using the default short labels: "7d" is Week, "30d" Month, "1y" Year.
+    public nonisolated static func title(_ option: String) -> String {
         switch option {
         case "24h": "Day"
         case "7d": "Week"
@@ -83,19 +88,19 @@ public struct HistoryRangePicker: View {
     }
 }
 
-#endif
-
 /// Presentation severity shared by apps. Each domain supplies its own state and wording.
 public enum StatusTone: Sendable {
     case success, warning, failure, accent, neutral
 
-    public var color: Color {
+    public var color: Color { color(in: .standard) }
+
+    public func color(in theme: KitTheme) -> Color {
         switch self {
-        case .success: SystemsDesign.ok
-        case .warning: SystemsDesign.warning
-        case .failure: SystemsDesign.failed
-        case .accent: SystemsDesign.control
-        case .neutral: .secondary
+        case .success: theme.colors.ok
+        case .warning: theme.colors.warning
+        case .failure: theme.colors.failed
+        case .accent: theme.colors.control
+        case .neutral: theme.colors.secondary ?? .secondary
         }
     }
 
@@ -104,6 +109,7 @@ public enum StatusTone: Sendable {
 
 /// The symbol always carries the tone. The words carry it only for problems.
 public struct StatusLabel: View {
+    @Environment(\.kitTheme) private var theme
     let title: String
     let systemImage: String
     let tone: StatusTone
@@ -124,9 +130,9 @@ public struct StatusLabel: View {
 
     public var body: some View {
         Label {
-            if tone.isProblem { Text(title).foregroundStyle(tone.color) } else { Text(title) }
+            if tone.isProblem { Text(title).foregroundStyle(tone.color(in: theme)) } else { Text(title) }
         } icon: {
-            Image(systemName: systemImage).foregroundStyle(tone.color)
+            Image(systemName: systemImage).foregroundStyle(tone.color(in: theme))
                 .opacity(showsIcon ? 1 : 0).frame(width: iconWidth)
                 .accessibilityHidden(true)
         }
