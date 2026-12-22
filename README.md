@@ -4,11 +4,11 @@ A SwiftUI component library for macOS and iOS. Build a settings panel, a record 
 
 Swift 6 · macOS 14+ · iOS 17+ · [MIT](LICENSE)
 
-[Interactive playground](https://babkin-dev.github.io/design-kit/) · [Browse Swift API](docs/catalog.md) · [JSON catalog](docs/catalog.json) · [Agent guide](llms.txt) · [Contribute](CONTRIBUTING.md)
+[Mac preview](docs/preview.md) · [Browse Swift API](docs/catalog.md) · [JSON catalog](docs/catalog.json) · [Agent guide](llms.txt) · [Contribute](CONTRIBUTING.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/playground-dark.png">
-  <img alt="DesignKit playground comparing the same SwiftUI controls across four themes" src="docs/images/playground-light.png">
+  <img alt="Native Mac preview comparing the same SwiftUI controls across four themes" src="docs/images/playground-light.png">
 </picture>
 
 ## Find a component
