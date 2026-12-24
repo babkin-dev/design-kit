@@ -10,7 +10,7 @@
 
 ### Fixed
 
-- `WorkspaceBackBar` and the controls in a page heading answer clicks in a window with a toolbar. A scroll view below them reached under the toolbar and took the click. The click tests measure where a control is before clicking it.
+- `WorkspaceBackBar` and the controls in a page heading answer clicks in a window with a toolbar. A scroll view below them reached under the toolbar and took the click. On macOS 15 and earlier the system toolbar itself still covers heading controls.
 
 ## [1.0.0] - 2026-12-22
 

@@ -84,7 +84,12 @@ import Testing
         #expect(!screen.showsDetail)
     }
 
-    @Test func aHeadingControlAnswersAClickUnderAWindowToolbar() async throws {
+    /// Before macOS 26 the toolbar's own view covers its whole band and takes these clicks,
+    /// whatever the content's order.
+    private nonisolated static var toolbarPassesClicks: Bool { if #available(macOS 26, *) { true } else { false } }
+
+    @Test(.enabled(if: toolbarPassesClicks, "the system toolbar takes the click before macOS 26"))
+    func aHeadingControlAnswersAClickUnderAWindowToolbar() async throws {
         let screen = Screen(showsDetail: false), window = try await window(screen)
         defer { window.close() }
         try #require(!screen.control.isEmpty)
