@@ -54,9 +54,9 @@ import Testing
         return window
     }
 
-    /// Clicks down a column of the toolbar's band until something answers.
+    /// Clicks down a column until something answers; where the heading sits differs by macOS version.
     private func click(_ window: NSWindow, x: CGFloat, until answered: () -> Bool) async throws {
-        for y in stride(from: 20.0, through: 64, by: 4) where !answered() {
+        for y in stride(from: 20.0, through: 120, by: 4) where !answered() {
             for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
                 let event = try #require(NSEvent.mouseEvent(with: type, location: NSPoint(x: x, y: Self.size.height - y), modifierFlags: [],
                                                             timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
@@ -77,7 +77,7 @@ import Testing
     @Test func aHeadingControlAnswersAClickUnderAWindowToolbar() async throws {
         let screen = Screen(showsDetail: false), window = try await window(screen)
         defer { window.close() }
-        try await click(window, x: Self.size.width - 70) { screen.refreshed }
+        for inset in [70.0, 50, 90] { try await click(window, x: Self.size.width - inset) { screen.refreshed } }
         #expect(screen.refreshed)
     }
 }
