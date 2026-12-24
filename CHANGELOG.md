@@ -10,7 +10,7 @@
 
 ### Fixed
 
-- `WorkspaceBackBar` and the controls in a page heading answer clicks in a window with a toolbar. A scroll view below them reached under the toolbar and took the click. Click tests find these controls wherever each macOS version places them.
+- `WorkspaceBackBar` and the controls in a page heading answer clicks in a window with a toolbar. A scroll view below them reached under the toolbar and took the click. The click tests measure where a control is before clicking it.
 
 ## [1.0.0] - 2026-12-22
 

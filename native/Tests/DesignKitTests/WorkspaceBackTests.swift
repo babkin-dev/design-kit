@@ -10,6 +10,8 @@ import Testing
     @Observable final class Screen {
         var showsDetail: Bool
         var refreshed = false
+        /// Where the heading control is, from the window's top left.
+        @ObservationIgnored var control = CGRect.zero
         init(showsDetail: Bool) { self.showsDetail = showsDetail }
     }
 
@@ -21,6 +23,7 @@ import Testing
                 VStack(spacing: 0) {
                     WorkspacePageHeading(title: "Library", subtitle: nil) {
                         Button("Refresh") { screen.refreshed = true }.buttonStyle(.quiet)
+                            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { screen.control = $0 }
                     }
                     rows
                 }
@@ -54,9 +57,9 @@ import Testing
         return window
     }
 
-    /// Clicks down a column until something answers; where the heading sits differs by macOS version.
-    private func click(_ window: NSWindow, x: CGFloat, until answered: () -> Bool) async throws {
-        for y in stride(from: 20.0, through: 120, by: 4) where !answered() {
+    /// Clicks down a column until something answers.
+    private func click(_ window: NSWindow, x: CGFloat, from top: CGFloat = 20, to bottom: CGFloat = 64, until answered: () -> Bool) async throws {
+        for y in stride(from: top, through: bottom, by: 4) where !answered() {
             for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
                 let event = try #require(NSEvent.mouseEvent(with: type, location: NSPoint(x: x, y: Self.size.height - y), modifierFlags: [],
                                                             timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
@@ -65,6 +68,13 @@ import Testing
             }
             try await Task.sleep(for: .milliseconds(50))
         }
+    }
+
+    /// What AppKit gives a click at this point, for a failure's message.
+    private func target(_ window: NSWindow, _ point: CGPoint) -> String {
+        guard let frame = window.contentView?.superview else { return "no window frame" }
+        let hit = frame.hitTest(NSPoint(x: point.x, y: Self.size.height - point.y))
+        return sequence(first: hit, next: { $0?.superview }).prefix(6).compactMap { $0.map { String(describing: type(of: $0)).prefix(60) + " \($0.convert($0.bounds, to: nil))" } }.joined(separator: " < ")
     }
 
     @Test func backAnswersAClickUnderAWindowToolbar() async throws {
@@ -77,8 +87,10 @@ import Testing
     @Test func aHeadingControlAnswersAClickUnderAWindowToolbar() async throws {
         let screen = Screen(showsDetail: false), window = try await window(screen)
         defer { window.close() }
-        for inset in [70.0, 50, 90] { try await click(window, x: Self.size.width - inset) { screen.refreshed } }
-        #expect(screen.refreshed)
+        try #require(!screen.control.isEmpty)
+        let center = CGPoint(x: screen.control.midX, y: screen.control.midY)
+        try await click(window, x: center.x, from: center.y - 4, to: center.y + 4) { screen.refreshed }
+        #expect(screen.refreshed, "\(screen.control) in \(window.frame.size): \(target(window, center))")
     }
 }
 #endif
