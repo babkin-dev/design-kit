@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-23
+
+### Added
+
+- Added `SuggestionField`, a plain Mac text field that offers matches under it with the mention list's look and keys.
+
+### Fixed
+
+- `WorkspaceBackBar` and the controls in a page heading answer clicks in a window with a toolbar. A scroll view below them reached under the toolbar and took the click. On macOS 15 and earlier the system toolbar itself still covers heading controls.
+
 ## [1.0.0] - 2026-12-22
 
 ### Added
