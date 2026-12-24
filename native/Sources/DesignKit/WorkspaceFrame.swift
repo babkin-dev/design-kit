@@ -78,6 +78,7 @@ public struct WorkspaceHeading<Identity: View, Controls: View>: View {
             HStack(spacing: theme.metrics.rowGap) { controls }.fixedSize()
         }
         .workspaceHeadingMargins()
+        .aboveScrollingContent()
     }
 }
 
@@ -91,6 +92,12 @@ public enum WorkspaceMetrics {
     public static func sidebarTop(fullScreen: Bool) -> CGFloat {
         fullScreen ? DesignTokens.Space.row : DesignTokens.Workspace.toolbarHeight - DesignTokens.Space.row
     }
+}
+
+extension View {
+    /// Under a window toolbar a scroll view reaches up to the window's top edge, past its own
+    /// frame, and takes the clicks meant for a row pinned above it. Keep that row in front.
+    func aboveScrollingContent() -> some View { zIndex(1) }
 }
 
 public extension View {

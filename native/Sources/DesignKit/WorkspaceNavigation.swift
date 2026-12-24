@@ -56,6 +56,7 @@ public struct WorkspaceBackBar: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .preference(key: WorkspaceHeadingKey.self, value: true)
             .accessibilityIdentifier("workspace.back")
+            .aboveScrollingContent()
     }
 }
 

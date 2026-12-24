@@ -8,6 +8,13 @@
 - Menu item symbols draw in the text colour, never the window's tint.
 - Keyboard-highlighted choices use `SystemsDesign.selectedFill`. A chosen value has a primary-colour checkmark.
 
+## Suggestions while typing (`SuggestionField`)
+
+- A field whose value comes from a long, searchable set (a place, a book, a colleague) offers matches under it, in the list and with the keys an editor's mentions use.
+- The host searches as the text changes and supplies the candidates: a name, a line that tells two alike apart, and a symbol. Debounce a remote search.
+- Return, Tab or a click takes the highlighted match and moves to the next field. Esc closes the list first; a second Esc reaches the form.
+- Text set from code never opens the list. Say what is wrong in the form's problem line when nothing was chosen.
+
 ## Period controls (`PeriodStepper`, `ToolbarSegments`)
 
 - ‹ Today › is one `PeriodStepper`, never three loose buttons: previous, back to now, next on one 30 pt track.

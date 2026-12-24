@@ -191,6 +191,12 @@ Browse the [component guide](components.md) for examples. This index lists types
 | DesignKit | [StatusLabel](../native/Sources/DesignKit/PageFeedback.swift) | struct | macOS, iOS |
 | DesignKit | [StatusTone](../native/Sources/DesignKit/PageFeedback.swift) | enum | macOS, iOS |
 | DesignKit | [StatusTone.color](../native/Sources/DesignKit/PageFeedback.swift) | func | macOS, iOS |
+| DesignKit | [SuggestionField](../native/Sources/DesignKit/SuggestionField.swift) | struct | macOS |
+| DesignKit | [SuggestionField.Coordinator](../native/Sources/DesignKit/SuggestionField.swift) | class | macOS |
+| DesignKit | [SuggestionField.dismantleNSView](../native/Sources/DesignKit/SuggestionField.swift) | func | macOS |
+| DesignKit | [SuggestionField.makeCoordinator](../native/Sources/DesignKit/SuggestionField.swift) | func | macOS |
+| DesignKit | [SuggestionField.makeNSView](../native/Sources/DesignKit/SuggestionField.swift) | func | macOS |
+| DesignKit | [SuggestionField.updateNSView](../native/Sources/DesignKit/SuggestionField.swift) | func | macOS |
 | DesignKit | [SymbolTile](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
 | DesignKit | [SystemsCardGrid](../native/Sources/DesignKit/ContentComponents.swift) | struct | macOS, iOS |
 | DesignKit | [SystemsCardGrid.placeSubviews](../native/Sources/DesignKit/ContentComponents.swift) | func | macOS, iOS |

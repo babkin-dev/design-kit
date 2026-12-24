@@ -1813,6 +1813,60 @@
     {
       "module": "DesignKit",
       "kind": "struct",
+      "name": "SuggestionField",
+      "source": "native/Sources/DesignKit/SuggestionField.swift",
+      "platforms": [
+        "macOS"
+      ]
+    },
+    {
+      "module": "DesignKit",
+      "kind": "class",
+      "name": "SuggestionField.Coordinator",
+      "source": "native/Sources/DesignKit/SuggestionField.swift",
+      "platforms": [
+        "macOS"
+      ]
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SuggestionField.dismantleNSView",
+      "source": "native/Sources/DesignKit/SuggestionField.swift",
+      "platforms": [
+        "macOS"
+      ]
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SuggestionField.makeCoordinator",
+      "source": "native/Sources/DesignKit/SuggestionField.swift",
+      "platforms": [
+        "macOS"
+      ]
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SuggestionField.makeNSView",
+      "source": "native/Sources/DesignKit/SuggestionField.swift",
+      "platforms": [
+        "macOS"
+      ]
+    },
+    {
+      "module": "DesignKit",
+      "kind": "func",
+      "name": "SuggestionField.updateNSView",
+      "source": "native/Sources/DesignKit/SuggestionField.swift",
+      "platforms": [
+        "macOS"
+      ]
+    },
+    {
+      "module": "DesignKit",
+      "kind": "struct",
       "name": "SymbolTile",
       "source": "native/Sources/DesignKit/ContentComponents.swift",
       "platforms": [

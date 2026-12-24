@@ -12,6 +12,7 @@ Use the smallest part that handles the interaction you need. You can import the 
 | Compare series or parts of a total | [DotBars, BarList, Sparkline and ProportionBar](../rules/primitives/charts.md) | Order, labels, values and accessible descriptions |
 | Show a state in context | [StatusLabel and WarningMark](../rules/primitives/figures.md) | The meaning, severity and words |
 | Build a desktop search or date toolbar | [SearchChooser and DayNavigator](../rules/primitives/choosers.md) | Search results, selection and calendar |
+| Fill a field from a searchable set | [SuggestionField](../rules/primitives/choosers.md) | The text, matching candidates and what a choice does |
 | Build a desktop preferences panel | [SettingsPanelShell, SettingsPage and SettingsRow](../rules/primitives/app-frame.md) | Panes, bindings, validation and actions |
 | Navigate a desktop workspace | [WorkspaceSidebarFrame, WorkspaceHeading and WorkspaceBackButton](../rules/primitives/app-frame.md) | Routes, navigation history and persistence |
 | Edit formatted text | [MarkdownText and MarkdownEditor](../rules/primitives/formatted-text.md) | Documents, links and mention candidates |
