@@ -40,16 +40,19 @@ import Testing
 
     private static let size = NSSize(width: 900, height: 600)
 
-    private func window(_ screen: Screen) async throws -> NSWindow {
+    private func window(_ screen: Screen, toolbar: NSToolbar? = NSToolbar(identifier: "WorkspaceBackTests")) async throws -> NSWindow {
         let controller = NSHostingController(rootView: Page(screen: screen))
         controller.sizingOptions = []
         controller.sceneBridgingOptions = []
-        let window = NSWindow(contentViewController: controller)
-        window.styleMask = [.titled, .closable, .resizable, .fullSizeContentView]
-        window.toolbarStyle = .unified
-        window.titlebarAppearsTransparent = true
-        window.titleVisibility = .hidden
-        window.toolbar = NSToolbar(identifier: "WorkspaceBackTests")
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: Self.size), styleMask: [.titled], backing: .buffered, defer: false)
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
+        if let toolbar {
+            window.toolbarStyle = .unified
+            window.titlebarAppearsTransparent = true
+            window.titleVisibility = .hidden
+            window.toolbar = toolbar
+        }
+        window.contentViewController = controller
         window.isReleasedWhenClosed = false
         window.setContentSize(Self.size)
         window.orderBack(nil)
@@ -75,6 +78,28 @@ import Testing
         guard let frame = window.contentView?.superview else { return "no window frame" }
         let hit = frame.hitTest(NSPoint(x: point.x, y: Self.size.height - point.y))
         return sequence(first: hit, next: { $0?.superview }).prefix(6).compactMap { $0.map { String(describing: type(of: $0)).prefix(60) + " \($0.convert($0.bounds, to: nil))" } }.joined(separator: " < ")
+    }
+
+    @Test func anEmptyWorkspaceMatchesNativeUnifiedWindowButtons() async throws {
+        let toolbar = NSToolbar(identifier: "Reference")
+        let reference = try await window(Screen(showsDetail: false), toolbar: toolbar)
+        defer { reference.close() }
+        let empty = try await window(Screen(showsDetail: false), toolbar: nil)
+        defer { empty.close() }
+        #expect(reference.toolbar === toolbar)
+        #expect(empty.toolbar?.isVisible == true)
+        #expect(empty.toolbarStyle == .unified)
+        if #unavailable(macOS 15) { #expect(empty.toolbar?.showsBaselineSeparator == false) }
+        func origin(_ window: NSWindow, _ kind: NSWindow.ButtonType) throws -> CGPoint {
+            let button = try #require(window.standardWindowButton(kind))
+            let rect = button.convert(button.bounds, to: nil)
+            return CGPoint(x: rect.minX, y: window.frame.height - rect.maxY)
+        }
+        for kind in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
+            let expected = try origin(reference, kind)
+            let actual = try origin(empty, kind)
+            #expect(actual == expected)
+        }
     }
 
     @Test func backAnswersAClickUnderAWindowToolbar() async throws {
