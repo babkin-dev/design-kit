@@ -162,6 +162,15 @@ private struct FullScreenHidesToolbar: NSViewRepresentable {
             super.viewDidMoveToWindow()
             NotificationCenter.default.removeObserver(self)
             guard let window else { return }
+            // A style alone leaves an item-free window with compact title-bar controls.
+            if window.styleMask.contains(.titled), window.toolbar == nil {
+                window.toolbarStyle = .unified
+                window.titlebarAppearsTransparent = true
+                window.titleVisibility = .hidden
+                let toolbar = NSToolbar(identifier: "DesignKit.Workspace")
+                if #unavailable(macOS 15) { toolbar.showsBaselineSeparator = false }
+                window.toolbar = toolbar
+            }
             let center = NotificationCenter.default
             center.addObserver(self, selector: #selector(hide), name: NSWindow.didEnterFullScreenNotification, object: window)
             center.addObserver(self, selector: #selector(show), name: NSWindow.willExitFullScreenNotification, object: window)

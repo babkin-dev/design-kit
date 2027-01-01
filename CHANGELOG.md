@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.1.1] - 2027-01-02
+
+### Fixed
+
+- A [Mac workspace](rules/primitives/app-frame.md#mac-workspace) without toolbar items keeps the close, minimize and zoom buttons aligned with windows that have a unified toolbar.
+
 ## [1.1.0] - 2026-12-23
 
 ### Added

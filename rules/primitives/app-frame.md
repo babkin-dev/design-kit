@@ -12,8 +12,12 @@ Use a local theme to customize one window.
 The Swift source is `WorkspaceFrame.swift`. Edit the native workspace dimensions in
 `tokens/tokens.json`, run the generator and update the package pin in each host. Keep the
 window controls in the unified toolbar in windowed mode. Every app uses
-`workspaceWindow(sidebarShown:)`. It hides the toolbar
-after full-screen entry and restores it on exit. Use View → Show/Hide Sidebar (⌃⌘S).
+`workspaceWindow(sidebarShown:)`. In a titled window with no toolbar, it installs
+an empty unified toolbar so macOS places all three window controls at the same
+inset as a populated unified toolbar. Setting the style alone leaves the compact
+title bar. Let macOS position the controls. Supply a unified toolbar if the app
+has its own items. The workspace keeps that toolbar, hides it after full-screen
+entry and restores it on exit. Use View → Show/Hide Sidebar (⌃⌘S).
 
 | Window state | Panel origin | Heading origin | Body left | First row origin |
 | --- | --- | --- | --- | --- |
