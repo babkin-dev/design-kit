@@ -39,7 +39,7 @@ Verify the first button’s frame and the heading’s text frame separately.
   Use 16 pt between cards. Use WorkspacePageHeading for the title and actions, or
   WorkspacePageTitle inside a custom heading. Keep the Back bar above the scroll
   view on detail pages. Use workspaceDetail to preserve list position and enable
-  Command–[ and the mouse Back button. Disable its shortcuts under modal content.
+  Command–[ and the mouse Back button. It clips the detail below the Back bar. Disable its shortcuts under modal content.
 - WorkspaceSidebarState folds the sidebar below 900 pt by default. A manual
   choice at narrow widths lasts until the window widens. Only wide-window choices
   go to the host’s preference store.
