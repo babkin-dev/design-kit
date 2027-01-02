@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- A [workspace detail](rules/primitives/app-frame.md#mac-workspace) clips its scrolling content below the Back bar, so a host no longer adds the clipping to each detail page.
+
 ## [1.1.1] - 2027-01-02
 
 ### Fixed

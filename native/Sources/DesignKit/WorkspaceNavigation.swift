@@ -76,7 +76,11 @@ public extension View {
                         WorkspaceBackBar(title: backTitle, action: close)
                             .keyboardShortcut("[", modifiers: .command)
                             .disabled(!enabled)
+                        // AppKit extends a scroll view into the title bar unless the detail clips its own bounds.
                         detail().environment(\.workspaceHeadingInset, 0)
+                            .clipped()
+                            .background(SystemsDesign.pageBackground)
+                            .modifier(PageToolbarEdge())
                     }
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                     .background(BackMouseButton(enabled: enabled, action: close))
